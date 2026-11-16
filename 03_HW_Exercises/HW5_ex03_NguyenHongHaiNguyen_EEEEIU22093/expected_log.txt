@@ -1,0 +1,10 @@
+#  18 ns |   clk  pre=0 ce=1 d=0 | q_gate=0 q_df=0 q_bh=0 |       OK
+#  38 ns |   clk  pre=0 ce=1 d=a | q_gate=a q_df=a q_bh=a |       OK
+#  58 ns |   clk  pre=0 ce=1 d=5 | q_gate=5 q_df=5 q_bh=5 |       OK
+#  67 ns |  async pre=1 ce=0 d=3 | q_gate=f q_df=f q_bh=f |       OK
+#  78 ns |   clk  pre=0 ce=0 d=3 | q_gate=f q_df=f q_bh=f |       OK
+#  98 ns |   clk  pre=0 ce=1 d=c | q_gate=c q_df=c q_bh=c |       OK
+# 118 ns |   clk  pre=0 ce=1 d=9 | q_gate=9 q_df=9 q_bh=9 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(37)
+#    Time: 120 ns  Iteration: 0  Instance: /tb

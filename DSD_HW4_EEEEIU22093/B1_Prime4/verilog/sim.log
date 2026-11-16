@@ -1,0 +1,22 @@
+VCD info: dumpfile dump.vcd opened for output.
+DSD_HW4_EEEEIU22093_P1_V | Nguyen Hong Hai Nguyen (EEEEIU22093)
+ dec  bin  | exp | str df beh | status
+  0  0000 |  0  |  0  0   0  | PASS
+  1  0001 |  0  |  0  0   0  | PASS
+  2  0010 |  1  |  1  1   1  | PASS
+  3  0011 |  1  |  1  1   1  | PASS
+  4  0100 |  0  |  0  0   0  | PASS
+  5  0101 |  1  |  1  1   1  | PASS
+  6  0110 |  0  |  0  0   0  | PASS
+  7  0111 |  1  |  1  1   1  | PASS
+  8  1000 |  0  |  0  0   0  | PASS
+  9  1001 |  0  |  0  0   0  | PASS
+ 10  1010 |  0  |  0  0   0  | PASS
+ 11  1011 |  1  |  1  1   1  | PASS
+ 12  1100 |  0  |  0  0   0  | PASS
+ 13  1101 |  1  |  1  1   1  | PASS
+ 14  1110 |  0  |  0  0   0  | PASS
+ 15  1111 |  0  |  0  0   0  | PASS
+checked 16 input combinations
+Errors = 0
+testbench.sv:38: $finish called at 160000 (1ps)

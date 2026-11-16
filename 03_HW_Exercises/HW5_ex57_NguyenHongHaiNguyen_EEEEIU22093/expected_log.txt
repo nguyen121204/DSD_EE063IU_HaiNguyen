@@ -1,0 +1,23 @@
+#  18 ns | en=1 addr(sampled)= 0 | data gate=0010 df=0010 bh=0010 |         OK
+#  38 ns | en=1 addr(sampled)= 0 | data gate=0010 df=0010 bh=0010 |         OK
+#  58 ns | en=1 addr(sampled)= 1 | data gate=0010 df=0010 bh=0010 |         OK
+#  78 ns | en=1 addr(sampled)= 2 | data gate=1110 df=1110 bh=1110 |         OK
+#  98 ns | en=1 addr(sampled)= 3 | data gate=0010 df=0010 bh=0010 |         OK
+# 118 ns | en=1 addr(sampled)= 4 | data gate=0100 df=0100 bh=0100 |         OK
+# 138 ns | en=1 addr(sampled)= 5 | data gate=1010 df=1010 bh=1010 |         OK
+# 158 ns | en=1 addr(sampled)= 6 | data gate=1100 df=1100 bh=1100 |         OK
+# 178 ns | en=1 addr(sampled)= 7 | data gate=0000 df=0000 bh=0000 |         OK
+# 198 ns | en=1 addr(sampled)= 8 | data gate=1010 df=1010 bh=1010 |         OK
+# 218 ns | en=1 addr(sampled)= 9 | data gate=0010 df=0010 bh=0010 |         OK
+# 238 ns | en=1 addr(sampled)=10 | data gate=1110 df=1110 bh=1110 |         OK
+# 258 ns | en=1 addr(sampled)=11 | data gate=0010 df=0010 bh=0010 |         OK
+# 278 ns | en=1 addr(sampled)=12 | data gate=0100 df=0100 bh=0100 |         OK
+# 298 ns | en=1 addr(sampled)=13 | data gate=1010 df=1010 bh=1010 |         OK
+# 318 ns | en=1 addr(sampled)=14 | data gate=1100 df=1100 bh=1100 |         OK
+# 338 ns | en=1 addr(sampled)=15 | data gate=0000 df=0000 bh=0000 |         OK
+# 358 ns | en=0 addr(sampled)= 3 | data gate=0000 df=0000 bh=0000 |         OK
+# 378 ns | en=1 addr(sampled)=20 | data gate=0100 df=0100 bh=xxxx | don't care
+# 398 ns | en=1 addr(sampled)= 6 | data gate=1100 df=1100 bh=1100 |         OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(33)
+#    Time: 400 ns  Iteration: 0  Instance: /tb

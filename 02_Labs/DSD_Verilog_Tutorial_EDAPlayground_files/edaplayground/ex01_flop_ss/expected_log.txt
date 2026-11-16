@@ -1,0 +1,12 @@
+#   time | inputs  | gate / dataflow / behavioral | check
+#  18 ns | s=0 d=0 | q_gate=0 q_df=0 q_bh=0 |       OK
+#  38 ns | s=0 d=1 | q_gate=1 q_df=1 q_bh=1 |       OK
+#  58 ns | s=0 d=0 | q_gate=0 q_df=0 q_bh=0 |       OK
+#  78 ns | s=1 d=0 | q_gate=1 q_df=1 q_bh=1 |       OK
+#  98 ns | s=0 d=0 | q_gate=0 q_df=0 q_bh=0 |       OK
+# 118 ns | s=0 d=1 | q_gate=1 q_df=1 q_bh=1 |       OK
+# 138 ns | s=1 d=0 | q_gate=1 q_df=1 q_bh=1 |       OK
+# 158 ns | s=0 d=0 | q_gate=0 q_df=0 q_bh=0 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(34)
+#    Time: 160 ns  Iteration: 0  Instance: /tb

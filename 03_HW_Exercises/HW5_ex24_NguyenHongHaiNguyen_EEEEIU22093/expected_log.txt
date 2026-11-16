@@ -1,0 +1,20 @@
+#  18 ns |  clk  sload=1 d=b4 | tmp=10110100 | so: gate=1 df=1 bh=1 |       OK
+#  38 ns |  clk  sload=0 d=b4 | tmp=01101000 | so: gate=0 df=0 bh=0 |       OK
+#  58 ns |  clk  sload=0 d=b4 | tmp=11010000 | so: gate=1 df=1 bh=1 |       OK
+#  78 ns |  clk  sload=0 d=b4 | tmp=10100000 | so: gate=1 df=1 bh=1 |       OK
+#  98 ns |  clk  sload=0 d=b4 | tmp=01000000 | so: gate=0 df=0 bh=0 |       OK
+# 118 ns |  clk  sload=0 d=b4 | tmp=10000000 | so: gate=1 df=1 bh=1 |       OK
+# 138 ns |  clk  sload=0 d=b4 | tmp=00000000 | so: gate=0 df=0 bh=0 |       OK
+# 158 ns |  clk  sload=0 d=b4 | tmp=00000000 | so: gate=0 df=0 bh=0 |       OK
+# 178 ns |  clk  sload=1 d=5a | tmp=01011010 | so: gate=0 df=0 bh=0 |       OK
+# 198 ns |  clk  sload=0 d=5a | tmp=10110100 | so: gate=1 df=1 bh=1 |       OK
+# 218 ns |  clk  sload=0 d=5a | tmp=01101000 | so: gate=0 df=0 bh=0 |       OK
+# 238 ns |  clk  sload=0 d=5a | tmp=11010000 | so: gate=1 df=1 bh=1 |       OK
+# 258 ns |  clk  sload=0 d=5a | tmp=10100000 | so: gate=1 df=1 bh=1 |       OK
+# 278 ns |  clk  sload=0 d=5a | tmp=01000000 | so: gate=0 df=0 bh=0 |       OK
+# 298 ns |  clk  sload=0 d=5a | tmp=10000000 | so: gate=1 df=1 bh=1 |       OK
+# 318 ns |  clk  sload=0 d=5a | tmp=00000000 | so: gate=0 df=0 bh=0 |       OK
+# 338 ns |  clk  sload=0 d=5a | tmp=00000000 | so: gate=0 df=0 bh=0 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(36)
+#    Time: 340 ns  Iteration: 0  Instance: /tb

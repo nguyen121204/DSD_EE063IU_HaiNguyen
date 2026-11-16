@@ -1,0 +1,22 @@
+#  18 ns | reset=0 x1=0 | state=s1 | outp gate=1 df=1 bh=1 |       OK
+#  38 ns | reset=0 x1=1 | state=s2 | outp gate=1 df=1 bh=1 |       OK
+#  58 ns | reset=0 x1=0 | state=s4 | outp gate=0 df=0 bh=0 |       OK
+#  78 ns | reset=0 x1=1 | state=s1 | outp gate=1 df=1 bh=1 |       OK
+#  98 ns | reset=0 x1=0 | state=s3 | outp gate=0 df=0 bh=0 |       OK
+# 118 ns | reset=0 x1=0 | state=s4 | outp gate=0 df=0 bh=0 |       OK
+# 138 ns | reset=0 x1=1 | state=s1 | outp gate=1 df=1 bh=1 |       OK
+# 158 ns | reset=0 x1=1 | state=s2 | outp gate=1 df=1 bh=1 |       OK
+# 178 ns | reset=0 x1=0 | state=s4 | outp gate=0 df=0 bh=0 |       OK
+# 198 ns | reset=0 x1=1 | state=s1 | outp gate=1 df=1 bh=1 |       OK
+# 218 ns | reset=0 x1=1 | state=s2 | outp gate=1 df=1 bh=1 |       OK
+# 238 ns | reset=0 x1=0 | state=s4 | outp gate=0 df=0 bh=0 |       OK
+# 258 ns | reset=0 x1=0 | state=s1 | outp gate=1 df=1 bh=1 |       OK
+# 278 ns | reset=0 x1=1 | state=s2 | outp gate=1 df=1 bh=1 |       OK
+# 298 ns | reset=0 x1=0 | state=s4 | outp gate=0 df=0 bh=0 |       OK
+# 318 ns | reset=0 x1=1 | state=s1 | outp gate=1 df=1 bh=1 |       OK
+# 338 ns | reset=0 x1=1 | state=s2 | outp gate=1 df=1 bh=1 |       OK
+# 358 ns | reset=0 x1=1 | state=s4 | outp gate=0 df=0 bh=0 |       OK
+# 378 ns | reset=0 x1=1 | state=s1 | outp gate=1 df=1 bh=1 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(36)
+#    Time: 380 ns  Iteration: 0  Instance: /tb

@@ -1,0 +1,30 @@
+VCD info: dumpfile dump.vcd opened for output.
+DSD_HW4_EEEEIU22093_P6_V | Nguyen Hong Hai Nguyen (EEEEIU22093)
+bit | x | hist | exp | str df beh | status
+  0 | 1 | 0001 |  0  |  0  0   0  | PASS
+  1 | 1 | 0011 |  0  |  0  0   0  | PASS
+  2 | 0 | 0110 |  0  |  0  0   0  | PASS
+  3 | 1 | 1101 |  1  |  1  1   1  | PASS
+  4 | 1 | 1011 |  0  |  0  0   0  | PASS
+  5 | 0 | 0110 |  0  |  0  0   0  | PASS
+  6 | 1 | 1101 |  1  |  1  1   1  | PASS
+  7 | 1 | 1011 |  0  |  0  0   0  | PASS
+  8 | 0 | 0110 |  0  |  0  0   0  | PASS
+  9 | 1 | 1101 |  1  |  1  1   1  | PASS
+ 10 | 0 | 1010 |  0  |  0  0   0  | PASS
+ 11 | 1 | 0101 |  0  |  0  0   0  | PASS
+ 12 | 1 | 1011 |  0  |  0  0   0  | PASS
+ 13 | 1 | 0111 |  0  |  0  0   0  | PASS
+ 14 | 0 | 1110 |  0  |  0  0   0  | PASS
+ 15 | 1 | 1101 |  1  |  1  1   1  | PASS
+ 16 | 1 | 1011 |  0  |  0  0   0  | PASS
+ 17 | 1 | 0111 |  0  |  0  0   0  | PASS
+ 18 | 0 | 1110 |  0  |  0  0   0  | PASS
+ 19 | 0 | 1100 |  0  |  0  0   0  | PASS
+ 20 | 1 | 1001 |  0  |  0  0   0  | PASS
+ 21 | 1 | 0011 |  0  |  0  0   0  | PASS
+ 22 | 0 | 0110 |  0  |  0  0   0  | PASS
+ 23 | 1 | 1101 |  1  |  1  1   1  | PASS
+Total detections = 5 (expected 5)
+Errors = 0
+testbench.sv:45: $finish called at 250000 (1ps)

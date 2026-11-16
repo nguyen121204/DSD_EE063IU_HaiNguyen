@@ -1,0 +1,19 @@
+#  18 ns |  clk  lr=0 si=1 | tmp=xxxxxxx1 | po: gate=xxxxxxx1 df=zzzzzzz1 bh=xxxxxxx1 |       OK
+#  38 ns |  clk  lr=0 si=1 | tmp=xxxxxx11 | po: gate=xxxxxx11 df=zzzzzz11 bh=xxxxxx11 |       OK
+#  58 ns |  clk  lr=0 si=0 | tmp=xxxxx110 | po: gate=xxxxx110 df=zzzzz110 bh=xxxxx110 |       OK
+#  78 ns |  clk  lr=0 si=0 | tmp=xxxx1100 | po: gate=xxxx1100 df=zzzz1100 bh=xxxx1100 |       OK
+#  98 ns |  clk  lr=0 si=1 | tmp=xxx11001 | po: gate=xxx11001 df=zzz11001 bh=xxx11001 |       OK
+# 118 ns |  clk  lr=0 si=1 | tmp=xx110011 | po: gate=xx110011 df=zz110011 bh=xx110011 |       OK
+# 138 ns |  clk  lr=0 si=0 | tmp=x1100110 | po: gate=x1100110 df=z1100110 bh=x1100110 |       OK
+# 158 ns |  clk  lr=0 si=1 | tmp=11001101 | po: gate=11001101 df=11001101 bh=11001101 |       OK
+# 178 ns |  clk  lr=0 si=0 | tmp=10011010 | po: gate=10011010 df=10011010 bh=10011010 |       OK
+# 198 ns |  clk  lr=1 si=0 | tmp=01001101 | po: gate=01001101 df=01001101 bh=01001101 |       OK
+# 218 ns |  clk  lr=1 si=0 | tmp=00100110 | po: gate=00100110 df=00100110 bh=00100110 |       OK
+# 238 ns |  clk  lr=1 si=0 | tmp=00010011 | po: gate=00010011 df=00010011 bh=00010011 |       OK
+# 258 ns |  clk  lr=1 si=0 | tmp=00001001 | po: gate=00001001 df=00001001 bh=00001001 |       OK
+# 278 ns |  clk  lr=0 si=0 | tmp=00010010 | po: gate=00010010 df=00010010 bh=00010010 |       OK
+# 298 ns |  clk  lr=0 si=0 | tmp=00100100 | po: gate=00100100 df=00100100 bh=00100100 |       OK
+# 318 ns |  clk  lr=0 si=0 | tmp=01001000 | po: gate=01001000 df=01001000 bh=01001000 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(37)
+#    Time: 320 ns  Iteration: 0  Instance: /tb

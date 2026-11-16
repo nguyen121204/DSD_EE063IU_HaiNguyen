@@ -1,0 +1,20 @@
+#  28 ns |  clk  ce=1 si=1 | tmp=xxxxxxx1 | so: gate=x df=z bh=x |       OK
+#  48 ns |  clk  ce=1 si=0 | tmp=xxxxxx10 | so: gate=x df=z bh=x |       OK
+#  68 ns |  clk  ce=1 si=1 | tmp=xxxxx101 | so: gate=x df=z bh=x |       OK
+#  88 ns |  clk  ce=1 si=1 | tmp=xxxx1011 | so: gate=x df=z bh=x |       OK
+# 108 ns |  clk  ce=1 si=0 | tmp=xxx10110 | so: gate=x df=z bh=x |       OK
+# 128 ns |  clk  ce=1 si=0 | tmp=xx101100 | so: gate=x df=z bh=x |       OK
+# 148 ns |  clk  ce=1 si=1 | tmp=x1011001 | so: gate=x df=z bh=x |       OK
+# 168 ns |  clk  ce=1 si=0 | tmp=10110010 | so: gate=1 df=1 bh=1 |       OK
+# 188 ns |  clk  ce=1 si=1 | tmp=01100101 | so: gate=0 df=0 bh=0 |       OK
+# 208 ns |  clk  ce=0 si=1 | tmp=01100101 | so: gate=0 df=0 bh=0 |       OK
+# 228 ns |  clk  ce=0 si=1 | tmp=01100101 | so: gate=0 df=0 bh=0 |       OK
+# 248 ns |  clk  ce=1 si=1 | tmp=11001011 | so: gate=1 df=1 bh=1 |       OK
+# 268 ns |  clk  ce=1 si=0 | tmp=10010110 | so: gate=1 df=1 bh=1 |       OK
+# 288 ns |  clk  ce=1 si=0 | tmp=00101100 | so: gate=0 df=0 bh=0 |       OK
+# 308 ns |  clk  ce=1 si=0 | tmp=01011000 | so: gate=0 df=0 bh=0 |       OK
+# 328 ns |  clk  ce=1 si=0 | tmp=10110000 | so: gate=1 df=1 bh=1 |       OK
+# 348 ns |  clk  ce=1 si=0 | tmp=01100000 | so: gate=0 df=0 bh=0 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(36)
+#    Time: 350 ns  Iteration: 0  Instance: /tb

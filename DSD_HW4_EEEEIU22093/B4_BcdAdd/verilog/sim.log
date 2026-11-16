@@ -1,0 +1,26 @@
+VCD info: dumpfile dump.vcd opened for output.
+DSD_HW4_EEEEIU22093_P4_V | Nguyen Hong Hai Nguyen (EEEEIU22093)
+ a  b cin | exp(c s) | str(c s) df(c s) beh(c s) | status
+ 0  0  0  |   0 0   |   0 0     0 0     0 0    | PASS
+ 0  0  1  |   0 1   |   0 1     0 1     0 1    | PASS
+ 1  1  0  |   0 2   |   0 2     0 2     0 2    | PASS
+ 1  1  1  |   0 3   |   0 3     0 3     0 3    | PASS
+ 2  2  0  |   0 4   |   0 4     0 4     0 4    | PASS
+ 2  2  1  |   0 5   |   0 5     0 5     0 5    | PASS
+ 3  3  0  |   0 6   |   0 6     0 6     0 6    | PASS
+ 3  3  1  |   0 7   |   0 7     0 7     0 7    | PASS
+ 4  4  0  |   0 8   |   0 8     0 8     0 8    | PASS
+ 4  4  1  |   0 9   |   0 9     0 9     0 9    | PASS
+ 5  5  0  |   1 0   |   1 0     1 0     1 0    | PASS
+ 5  5  1  |   1 1   |   1 1     1 1     1 1    | PASS
+ 6  6  0  |   1 2   |   1 2     1 2     1 2    | PASS
+ 6  6  1  |   1 3   |   1 3     1 3     1 3    | PASS
+ 7  7  0  |   1 4   |   1 4     1 4     1 4    | PASS
+ 7  7  1  |   1 5   |   1 5     1 5     1 5    | PASS
+ 8  8  0  |   1 6   |   1 6     1 6     1 6    | PASS
+ 8  8  1  |   1 7   |   1 7     1 7     1 7    | PASS
+ 9  9  0  |   1 8   |   1 8     1 8     1 8    | PASS
+ 9  9  1  |   1 9   |   1 9     1 9     1 9    | PASS
+checked 200 valid BCD input combinations
+Errors = 0
+testbench.sv:44: $finish called at 2000000 (1ps)

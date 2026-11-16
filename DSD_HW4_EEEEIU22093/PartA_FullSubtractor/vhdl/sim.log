@@ -1,0 +1,13 @@
+DSD_HW4_EEEEIU22093_P0_H | Nguyen Hong Hai Nguyen (EEEEIU22093)
+a b bin    diff(str df beh)  bout(str df beh)
+abc = 000  diff = 000  bout = 000  PASS
+abc = 001  diff = 111  bout = 111  PASS
+abc = 010  diff = 111  bout = 111  PASS
+abc = 011  diff = 000  bout = 111  PASS
+abc = 100  diff = 111  bout = 000  PASS
+abc = 101  diff = 000  bout = 000  PASS
+abc = 110  diff = 000  bout = 000  PASS
+abc = 111  diff = 111  bout = 111  PASS
+checked 8 input combinations
+Errors = 0
+simulation finished @80ns

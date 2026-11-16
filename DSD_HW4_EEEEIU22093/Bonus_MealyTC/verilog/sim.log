@@ -1,0 +1,14 @@
+VCD info: dumpfile dump.vcd opened for output.
+DSD_HW4_EEEEIU22093_P7_V | Nguyen Hong Hai Nguyen (EEEEIU22093)
+ in(hex) | exp(hex) | str df beh | status
+   01    |    ff    | ff  ff  ff | PASS
+   05    |    fb    | fb  fb  fb | PASS
+   14    |    ec    | ec  ec  ec | PASS
+   80    |    80    | 80  80  80 | PASS
+   00    |    00    | 00  00  00 | PASS
+   ff    |    01    | 01  01  01 | PASS
+   6c    |    94    | 94  94  94 | PASS
+   37    |    c9    | c9  c9  c9 | PASS
+checked 8 numbers
+Errors = 0
+testbench.sv:48: $finish called at 720000 (1ps)

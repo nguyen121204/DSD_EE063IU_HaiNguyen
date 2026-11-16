@@ -1,0 +1,10 @@
+# Checked 500 vectors: 0 errors
+#   time | operands | a >= b ?
+# 510 ns | a=100 b= 30 | cmp gate=1 df=1 bh=1                 
+# 520 ns | a= 30 b=100 | cmp gate=0 df=0 bh=0                 
+# 530 ns | a= 77 b= 77 | cmp gate=1 df=1 bh=1                 
+# 540 ns | a=  0 b=255 | cmp gate=0 df=0 bh=0                 
+# 550 ns | a=255 b=  0 | cmp gate=1 df=1 bh=1                 
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(36)
+#    Time: 550 ns  Iteration: 0  Instance: /tb

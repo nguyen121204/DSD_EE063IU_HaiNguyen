@@ -1,0 +1,27 @@
+VCD info: dumpfile dump.vcd opened for output.
+DSD_HW4_EEEEIU22093_P5_V | Nguyen Hong Hai Nguyen (EEEEIU22093)
+  2000 | async_reset    | exp=1 | str=1 df=1 beh=1 | PASS
+ 20000 | shift          | exp=2 | str=2 df=2 beh=2 | PASS
+ 30000 | shift          | exp=4 | str=4 df=4 beh=4 | PASS
+ 40000 | shift          | exp=9 | str=9 df=9 beh=9 | PASS
+ 50000 | shift          | exp=3 | str=3 df=3 beh=3 | PASS
+ 60000 | shift          | exp=6 | str=6 df=6 beh=6 | PASS
+ 70000 | shift          | exp=d | str=d df=d beh=d | PASS
+ 80000 | shift          | exp=a | str=a df=a beh=a | PASS
+ 90000 | shift          | exp=5 | str=5 df=5 beh=5 | PASS
+ 100000 | shift          | exp=b | str=b df=b beh=b | PASS
+ 110000 | shift          | exp=7 | str=7 df=7 beh=7 | PASS
+ 120000 | shift          | exp=f | str=f df=f beh=f | PASS
+ 130000 | shift          | exp=e | str=e df=e beh=e | PASS
+ 140000 | shift          | exp=c | str=c df=c beh=c | PASS
+ 150000 | shift          | exp=8 | str=8 df=8 beh=8 | PASS
+ 160000 | shift          | exp=1 | str=1 df=1 beh=1 | PASS
+ 170000 | hold_1         | exp=1 | str=1 df=1 beh=1 | PASS
+ 180000 | hold_2         | exp=1 | str=1 df=1 beh=1 | PASS
+ 190000 | load_A         | exp=a | str=a df=a beh=a | PASS
+ 200000 | shift_after_A  | exp=5 | str=5 df=5 beh=5 | PASS
+ 210000 | load_0_lockup  | exp=0 | str=0 df=0 beh=0 | PASS
+ 220000 | lockup_stay_0  | exp=0 | str=0 df=0 beh=0 | PASS
+ 223000 | midcycle_rst   | exp=1 | str=1 df=1 beh=1 | PASS
+Errors = 0
+testbench.sv:70: $finish called at 225000 (1ps)

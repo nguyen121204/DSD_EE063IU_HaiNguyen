@@ -1,0 +1,25 @@
+#  18 ns | clr=0 | mod10: q_gate=0 q_df=0 q_bh=0 | default(mod16)= 0 |       OK
+#  38 ns | clr=0 | mod10: q_gate=1 q_df=1 q_bh=1 | default(mod16)= 1 |       OK
+#  58 ns | clr=0 | mod10: q_gate=2 q_df=2 q_bh=2 | default(mod16)= 2 |       OK
+#  78 ns | clr=0 | mod10: q_gate=3 q_df=3 q_bh=3 | default(mod16)= 3 |       OK
+#  98 ns | clr=0 | mod10: q_gate=4 q_df=4 q_bh=4 | default(mod16)= 4 |       OK
+# 118 ns | clr=0 | mod10: q_gate=5 q_df=5 q_bh=5 | default(mod16)= 5 |       OK
+# 138 ns | clr=0 | mod10: q_gate=6 q_df=6 q_bh=6 | default(mod16)= 6 |       OK
+# 158 ns | clr=0 | mod10: q_gate=7 q_df=7 q_bh=7 | default(mod16)= 7 |       OK
+# 178 ns | clr=0 | mod10: q_gate=8 q_df=8 q_bh=8 | default(mod16)= 8 |       OK
+# 198 ns | clr=0 | mod10: q_gate=9 q_df=9 q_bh=9 | default(mod16)= 9 |       OK
+# 218 ns | clr=0 | mod10: q_gate=0 q_df=0 q_bh=0 | default(mod16)=10 |       OK
+# 238 ns | clr=0 | mod10: q_gate=1 q_df=1 q_bh=1 | default(mod16)=11 |       OK
+# 258 ns | clr=0 | mod10: q_gate=2 q_df=2 q_bh=2 | default(mod16)=12 |       OK
+# 278 ns | clr=0 | mod10: q_gate=3 q_df=3 q_bh=3 | default(mod16)=13 |       OK
+# 298 ns | clr=0 | mod10: q_gate=4 q_df=4 q_bh=4 | default(mod16)=14 |       OK
+# 318 ns | clr=0 | mod10: q_gate=5 q_df=5 q_bh=5 | default(mod16)=15 |       OK
+# 338 ns | clr=0 | mod10: q_gate=6 q_df=6 q_bh=6 | default(mod16)= 0 |       OK
+# 358 ns | clr=0 | mod10: q_gate=7 q_df=7 q_bh=7 | default(mod16)= 1 |       OK
+# 378 ns | clr=0 | mod10: q_gate=8 q_df=8 q_bh=8 | default(mod16)= 2 |       OK
+# 398 ns | clr=0 | mod10: q_gate=9 q_df=9 q_bh=9 | default(mod16)= 3 |       OK
+# 418 ns | clr=0 | mod10: q_gate=0 q_df=0 q_bh=0 | default(mod16)= 4 |       OK
+# 438 ns | clr=0 | mod10: q_gate=1 q_df=1 q_bh=1 | default(mod16)= 5 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(28)
+#    Time: 440 ns  Iteration: 0  Instance: /tb

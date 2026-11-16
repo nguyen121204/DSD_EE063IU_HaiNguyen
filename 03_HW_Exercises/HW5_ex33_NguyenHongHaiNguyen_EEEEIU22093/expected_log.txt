@@ -1,0 +1,10 @@
+# Checked 500 vectors: 0 errors
+#   time |   a +   b + ci | gate df  bh
+# 510 ns |  25 +  17 + 0 |  42  42  42                 
+# 520 ns |  25 +  17 + 1 |  43  43  43                 
+# 530 ns | 200 + 100 + 0 |  44  44  44    (300 mod 256)
+# 540 ns | 255 +   0 + 1 |   0   0   0     (carry lost)
+# 550 ns | 127 + 128 + 0 | 255 255 255                 
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(36)
+#    Time: 550 ns  Iteration: 0  Instance: /tb

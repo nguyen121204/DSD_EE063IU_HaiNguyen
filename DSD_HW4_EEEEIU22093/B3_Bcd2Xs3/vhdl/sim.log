@@ -1,0 +1,21 @@
+DSD_HW4_EEEEIU22093_P3_H | Nguyen Hong Hai Nguyen (EEEEIU22093)
+b   | bin  | exp  | str  df   beh  | status
+0   | 0000 | 0011 | 0011 0011 0011 | PASS
+1   | 0001 | 0100 | 0100 0100 0100 | PASS
+2   | 0010 | 0101 | 0101 0101 0101 | PASS
+3   | 0011 | 0110 | 0110 0110 0110 | PASS
+4   | 0100 | 0111 | 0111 0111 0111 | PASS
+5   | 0101 | 1000 | 1000 1000 1000 | PASS
+6   | 0110 | 1001 | 1001 1001 1001 | PASS
+7   | 0111 | 1010 | 1010 1010 1010 | PASS
+8   | 1000 | 1011 | 1011 1011 1011 | PASS
+9   | 1001 | 1100 | 1100 1100 1100 | PASS
+10  | 1010 | ---- | 1101 1101 ---- | don't care
+11  | 1011 | ---- | 1110 1110 ---- | don't care
+12  | 1100 | ---- | 1111 1111 ---- | don't care
+13  | 1101 | ---- | 1000 1000 ---- | don't care
+14  | 1110 | ---- | 1001 1001 ---- | don't care
+15  | 1111 | ---- | 1010 1010 ---- | don't care
+checked 10 valid BCD inputs (10..15 printed as don't care)
+Errors = 0
+simulation finished @160ns

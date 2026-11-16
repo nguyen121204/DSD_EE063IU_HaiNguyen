@@ -1,0 +1,76 @@
+# ==============================================================================
+# Git Ignore for Digital System Design (DSD) - Intel / Altera Quartus & EDA
+# ==============================================================================
+
+# Quartus Compilation & Database Dirs
+db/
+incremental_db/
+output_files/
+hc_output/
+.qsys_edit/
+hps_isw_handoff/
+sys_description/
+
+# Quartus Temporary & Generated Files
+*.rpt
+*.summary
+*.smsg
+*.qmsg
+*.done
+*.jdi
+*.pin
+*.sld
+*.bak
+*.orig
+*.rej
+*.chg
+*.kpt
+*.cdb
+*.hdb
+*.ddb
+*.idb
+*.logdb
+*.rdb
+*.bpm
+*.ammdb
+*.dfp
+*.rcfdb
+*.re.rcfdb
+*.sci
+*.smart_action.txt
+*.smp_dump.txt
+*.syn_hier_info
+*.tmw_info
+
+# Simulation Outputs & Dumps
+*.vcd
+*.vvp
+*.vstf
+*.wlf
+transcript
+modelsim.ini
+work/
+transcript.txt
+ghdl_work/
+*.cf
+
+# Python Cache & Temp Files
+__pycache__/
+*.py[cod]
+*$py.class
+*.tmp
+
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Large Backup Archives & Installers (keep clean code only)
+*.exe
+*.rar
+99_Temp_Scripts_Backups/

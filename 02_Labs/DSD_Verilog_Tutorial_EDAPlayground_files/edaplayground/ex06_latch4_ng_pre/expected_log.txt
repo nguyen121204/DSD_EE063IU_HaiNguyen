@@ -1,0 +1,11 @@
+#  10 ns | pre=0 g=0 d=3 | q_gate=3 q_df=3 q_bh=3 |       OK
+#  20 ns | pre=0 g=0 d=6 | q_gate=6 q_df=6 q_bh=6 |       OK
+#  30 ns | pre=0 g=1 d=9 | q_gate=6 q_df=6 q_bh=6 |       OK
+#  40 ns | pre=0 g=1 d=a | q_gate=6 q_df=6 q_bh=6 |       OK
+#  50 ns | pre=1 g=1 d=a | q_gate=f q_df=f q_bh=f |       OK
+#  60 ns | pre=0 g=1 d=2 | q_gate=f q_df=f q_bh=f |       OK
+#  70 ns | pre=0 g=0 d=2 | q_gate=2 q_df=2 q_bh=2 |       OK
+#  80 ns | pre=0 g=0 d=8 | q_gate=8 q_df=8 q_bh=8 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(31)
+#    Time: 80 ns  Iteration: 0  Instance: /tb

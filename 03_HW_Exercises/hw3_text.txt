@@ -1,0 +1,739 @@
+
+DIGITAL SYSTEM DESIGN
+HOMEWORK 3
+Combinational and Sequential Circuit Design with Verilog HDL — Three Models, Testbenches and Simulation Evidence
+Student name
+
+Student ID
+
+Class / Group
+
+Submission date
+
+Release date
+11/ 11 / 2026
+Due date
+17 / 10 / 2026, 23:59
+Instructor
+Vo Minh Thanh, M.Eng
+Total points
+100 (+10 bonus)
+
+Covers all six topics of the Verilog tutorial
+Part A — Warm-up (15 pts): reproduce one tutorial circuit from every topic and submit the simulation evidence.
+Part B — Design problems (72 pts): six new circuits — logic gates, binary adders, multiplexers, encoders, flip-flops and counters — each written in the structural, dataflow and behavioral model with a self-checking testbench.
+Part C — Concept questions (13 pts): short answers that show you understand why the code works.
+Bonus (+10 pts): BCD-to-7-segment decoder and a 00–59 seconds counter.
+
+1. Learning outcomes
+After completing this homework you will be able to:
+derive a truth table, Boolean equations or a state table from a word description or block diagram;
+describe the same circuit as a structural (gates / module instances), dataflow (assign) and behavioral (always) Verilog model;
+write a self-checking testbench that applies every input combination (or a full counting sequence) and prints PASS/FAIL and Errors = 0;
+simulate in EDA Playground (Icarus Verilog 12) and read both the log and the EPWave waveform;
+design edge-triggered sequential circuits with reset and enable, and counters from flip-flops plus next-state logic;
+document your work as clear practice evidence: code, log, waveform and a share link.
+2. Instructions and rules
+2.1 General rules
+This is an individual homework. You may discuss ideas, but every line of code, every table and every screenshot must be your own.
+Simulator: EDA Playground → Testbench + Design: SystemVerilog/Verilog → Tools & Simulators: Icarus Verilog 12.0 → tick Open EPWave after run. Add compile option -Wall and remove every warning.
+Put all three models of one problem in one design.sv (right pane) and the testbench module tb in testbench.sv (left pane).
+Use the exact module names and port lists given in each problem — the instructor will run your code with a hidden testbench.
+Start every file with the directive timescale 1ns/1ps preceded by a back-tick (the key left of 1). Name the three modules <name>_str, <name>_df, <name>_beh.
+Title each playground DSD_HW3_<StudentID>_P<n>, click Save, then Share and copy the link into your report.
+2.2 What each model may contain
+Model
+Allowed
+Not allowed
+Structural _str
+Gate primitives (and, or, not, nand, nor, xor, xnor, buf) and instances of your own modules (e.g. full_adder, mux2, dff). For sequential circuits a leaf dff/tff module written with always is allowed.
+assign, always (except inside the given leaf flip-flop), arithmetic operators
+Dataflow _df
+assign with any operator (& | ^ ~ ? : + - << {}). For sequential circuits: next state with assign + one small register always block that only copies q <= q_next.
+always blocks that compute logic, case, if
+Behavioral _beh
+always @(*) with = (combinational) or always @(posedge clk …) with <= (sequential); if, case, for.
+Missing else/default that creates a latch; = in clocked blocks
+
+2.3 Evidence required for every problem
+Each problem in Part B is graded from the evidence in your report. Use the report page template in Appendix B.
+#
+Evidence
+What it must show
+E1
+Design work
+Truth table / state table, Boolean or next-state equations (K-maps where asked), hand-drawn or tool-drawn logic diagram of the structural model.
+E2
+design.sv
+All three models, readable listing or screenshot (≥ 10 pt), with comments.
+E3
+testbench.sv
+Self-checking testbench: applies all required inputs, compares the three models with an expected value, prints Errors = %0d.
+E4
+Log screenshot
+Every line PASS, last line Errors = 0, no compile warnings. Your student ID must be visible (playground title or $display).
+E5
+EPWave screenshot
+Inputs + outputs of all three models (and clk, rst for sequential circuits); buses in a readable radix; zoom-fit.
+E6
+Share link
+https://www.edaplayground.com/x/… — must open and run.
+E7
+Answers
+Answers to the questions of the problem, in your own words.
+
+Submission
+One PDF report DSD_HW3_<StudentID>.pdf (cover page + one section per problem) and one zip DSD_HW3_<StudentID>.zip with a folder per problem containing design.sv and testbench.sv.
+Late policy: −10 % per day, up to 3 days. Code that does not compile in EDA Playground receives at most 30 % of the problem points.
+Identical code, logs or waveforms from different students receive zero for that problem.
+
+3. Part A — Warm-up: reproduce the tutorial (15 points)
+Type (do not copy-paste blindly — read every line) the tutorial code of the six exercises below into EDA Playground, run them, and fill in the table. Attach the log and EPWave screenshot of each run in your report. 2.5 points each.
+Tutorial exercise
+Topic
+Share link
+Last log line
+Screenshots
+Ex. 1 — Logic gates
+Logic gates
+
+Errors = ___
+☐ log  ☐ wave
+Ex. 3 — Full adder
+Binary adders
+
+Errors = ___
+☐ log  ☐ wave
+Ex. 8 — 4:1 multiplexer
+MUX / DEMUX
+
+Errors = ___
+☐ log  ☐ wave
+Ex. 16 — 3:8 decoder
+Encoders / decoders
+
+Errors = ___
+☐ log  ☐ wave
+Ex. 19 — JK flip-flop
+Flip-flops
+
+Errors = ___
+☐ log  ☐ wave
+Ex. 22 — BCD counter
+Counters
+
+Errors = ___
+☐ log  ☐ wave
+
+For each of the six runs, answer in one sentence: Which line of the testbench decides PASS or FAIL, and what is it compared against?
+
+4. Part B — Design problems (72 points)
+Each problem is worth 12 points: E1 design 2 · structural 2.5 · dataflow 2 · behavioral 2 · testbench 1.5 · evidence E4–E6 1 · questions 1.
+Problem 1 — Logic gates: car seat-belt controller
+A car controller has three inputs: ign = 1 when the ignition is on, belt = 1 when the driver's belt is fastened, door = 1 when the driver's door is open. It drives two outputs:
+alarm = 1 when the ignition is on and (the belt is not fastened or the door is open);
+ready = 1 when the ignition is on, the belt is fastened and the door is closed (the engine may start).
+
+Figure 1 — Seat-belt controller
+Tasks
+Complete the truth table and write the minimal SOP equations of alarm and ready.
+Structural model belt_str using only 2- and 3-input NAND gates (universal-gate design). Draw the NAND-only diagram and show the algebra that converts your SOP equations to NAND form.
+Dataflow model belt_df with assign, and behavioral model belt_beh with always @(*) and if/else (assign both outputs in every branch).
+Testbench: loop over all 8 input combinations, compare the three models with the expected outputs, print the table and Errors = 0.
+module belt_str(input ign, belt, door, output alarm, ready);  // and belt_df, belt_beh
+ign
+belt
+door
+alarm
+ready
+0
+0
+0
+
+
+0
+0
+1
+
+
+0
+1
+0
+
+
+0
+1
+1
+
+
+1
+0
+0
+
+
+1
+0
+1
+
+
+1
+1
+0
+
+
+1
+1
+1
+
+
+
+Questions
+How many NAND gates does your structural model use? Could one gate output be shared between alarm and ready?
+What would the simulator print for alarm if door were left unconnected in the testbench? Why?
+Problem 2 — Binary adders: 4-bit adder/subtractor with overflow
+Design a 4-bit circuit that computes a + b when m = 0 and a − b (two's complement) when m = 1. Each b bit passes through an XOR gate controlled by m, and m is also the carry-in. Output cout is the carry out of FA3 and ovf = 1 when the signed result overflows (ovf = c4 ⊕ c3).
+
+Figure 2 — 4-bit adder/subtractor built from four full adders
+module full_adder(input a, b, cin, output sum, cout);   // reuse from the tutorial
+module addsub_str(input [3:0] a, b, input m, output [3:0] s, output cout, ovf);
+// also: addsub_df, addsub_beh with the same ports
+Tasks
+Explain why a − b = a + b' + 1 in two's complement, and why ovf = c4 ⊕ c3.
+Structural: four full_adder instances + XOR primitives (exactly as Figure 2). Dataflow: assign {cout, s} = a + (b ^ {4{m}}) + m; plus an assign for ovf. Behavioral: always @(*) with if (m) … else ….
+Testbench: test all 512 combinations of a, b, m; compare s with a + b or a − b (4-bit) and compare the three models with each other. Then display the rows of the table below.
+Fill in the table from your simulation and interpret each result as unsigned and as signed numbers.
+a (dec)
+b (dec)
+m
+s (binary)
+cout
+ovf
+signed meaning
+5
+3
+0
+
+
+
+
+7
+2
+1
+
+
+
+
+3
+5
+1
+
+
+
+
+8 (= −8)
+1
+1
+
+
+
+
+15 (= −1)
+1
+0
+
+
+
+
+6
+6
+1
+
+
+
+
+
+Questions
+For subtraction, what does cout = 1 mean? (Hint: borrow.)
+Give one pair (a, b) where unsigned subtraction is correct but ovf = 1. Explain.
+Problem 3 — Multiplexers: MUX tree and function implementation
+Part (a) — 4:1 MUX built from 2:1 MUXes (6 points)
+Build a 4:1 multiplexer structurally from three instances of your mux2_str (Figure 3a). Write mux4t_df with one nested conditional assign and mux4t_beh with case ({s1, s0}). Test all 64 combinations of i3..i0, s1, s0.
+
+Figure 3a — MUX tree
+module mux2_str(input i0, i1, s, output y);                       // gate level, from the tutorial
+module mux4t_str(input i0, i1, i2, i3, s1, s0, output y);   // and mux4t_df, mux4t_beh
+Part (b) — Implement F(a, b, c, d) = Σm(0, 1, 3, 4, 8, 9, 15) with one 8:1 MUX (6 points)
+Connect a b c to the select lines and choose every data input from 0, 1, d or d'. Fill in the table, then write fmux_str (instance of your mux8 + one NOT gate), fmux_df (one assign of the SOP expression) and fmux_beh (case ({a, b, c, d})). The testbench must check all 16 inputs against the minterm list.
+
+Figure 3b — 8:1 MUX implementation (fill in i0…i7)
+a b c
+minterms in this row
+F when d = 0
+F when d = 1
+data input iₖ
+0 0 0
+m0, m1
+
+
+
+0 0 1
+m2, m3
+
+
+
+0 1 0
+m4, m5
+
+
+
+0 1 1
+m6, m7
+
+
+
+1 0 0
+m8, m9
+
+
+
+1 0 1
+m10, m11
+
+
+
+1 1 0
+m12, m13
+
+
+
+1 1 1
+m14, m15
+
+
+
+module fmux_str(input a, b, c, d, output f);   // and fmux_df, fmux_beh
+Questions
+How many gates does your MUX tree contain compared with the flat 4:1 MUX of the tutorial?
+Why can any 4-variable function be built with one 8:1 MUX and one inverter?
+Problem 4 — Encoders: 8:3 priority encoder with valid output
+Design an 8-input priority encoder. d[7] has the highest priority. Output y[2:0] is the index of the highest-numbered active input and v (valid) = 1 when at least one input is 1. When no input is active, y = 000 and v = 0.
+
+Figure 4 — 8:3 priority encoder
+module prienc8_str(input [7:0] d, output [2:0] y, output v);   // and prienc8_df, prienc8_beh
+Tasks
+Complete the condensed truth table using x (don't care). Derive the equations of y[2], y[1], y[0] and v (hint: y[2] = d7 + d6 + d5 + d4).
+Structural with gate primitives only; dataflow with assign equations; behavioral with an if … else if chain or a casez with ? wildcards.
+Testbench: apply all 256 input values; compute the expected output in the testbench with a for loop that searches from bit 7 down to bit 0; print a few lines and Errors = 0.
+d7
+d6
+d5
+d4
+d3
+d2
+d1
+d0
+y2
+y1
+y0
+v
+0
+0
+0
+0
+0
+0
+0
+0
+
+
+
+
+0
+0
+0
+0
+0
+0
+0
+1
+
+
+
+
+0
+0
+0
+0
+0
+0
+1
+x
+
+
+
+
+0
+0
+0
+0
+0
+1
+x
+x
+
+
+
+
+0
+0
+0
+0
+1
+x
+x
+x
+
+
+
+
+0
+0
+0
+1
+x
+x
+x
+x
+
+
+
+
+0
+0
+1
+x
+x
+x
+x
+x
+
+
+
+
+0
+1
+x
+x
+x
+x
+x
+x
+
+
+
+
+1
+x
+x
+x
+x
+x
+x
+x
+
+
+
+
+
+Questions
+Why does a normal 8:3 encoder give a wrong code when d = 0010_0100? What does yours output?
+Why is the v output needed? Give one application (e.g. interrupt controller).
+Problem 5 — Flip-flops: D flip-flop with synchronous reset and enable
+Design a positive-edge D flip-flop with a synchronous active-high reset rst and an enable en. At each rising edge of clk: if rst = 1 then q ← 0; else if en = 1 then q ← d; else q holds. rst has priority over en.
+
+Figure 5 — Next-state logic (2:1 MUX + AND) in front of a plain D flip-flop
+module dff(input d, clk, output reg q);          // leaf cell, NO reset: always @(posedge clk) q <= d;
+module dffre_str(input d, en, rst, clk, output q); // and dffre_df, dffre_beh
+Tasks
+Write the characteristic table and the next-state equation q(t+1) = f(rst, en, d, q).
+Structural: gates for dn = rst' · (en·d + en'·q) + one dff instance. Dataflow: assign dn = …; + register always @(posedge clk) q <= dn;. Behavioral: one always @(posedge clk) block with if/else if.
+Testbench: 10 ns clock (always #5 clk = ~clk;), change inputs at the falling edge, check just after each rising edge against a reference model. Apply the sequence in the table below, then fill in q.
+Waveform comparison: in a second run, change rst to 1 for 3 ns between two rising edges. Show in EPWave that your synchronous reset ignores it while the tutorial's asynchronous dff_beh clears immediately. Explain the difference.
+Rising edge #
+1
+2
+3
+4
+5
+6
+7
+8
+rst
+1
+0
+0
+0
+0
+1
+0
+0
+en
+0
+1
+0
+1
+1
+1
+0
+1
+d
+1
+1
+0
+0
+1
+1
+1
+1
+q after edge
+
+
+
+
+
+
+
+
+
+Questions
+Write the sensitivity lists for a synchronous and an asynchronous reset. Which one appears in posedge of the reset signal?
+Why must clocked always blocks use <=? Describe what can go wrong with = when two flip-flops share a clock.
+Problem 6 — Counters: mod-6 counter with enable and terminal count
+Design a synchronous counter that counts 0, 1, 2, 3, 4, 5, 0, … when en = 1 and holds its value when en = 0. rst (asynchronous, active high) clears it to 0. Output tc = 1 when the count is 5.
+
+Figure 6 — State diagram of the mod-6 counter
+module dff(input d, clk, rst, output reg q);   // leaf cell from tutorial Exercise 22
+module mod6_str(input clk, rst, en, output [2:0] q, output tc);   // and mod6_df, mod6_beh
+Tasks
+Complete the state table (for en = 1). States 110 and 111 never occur — use them as don't cares. Draw K-maps and derive D2, D1, D0 and tc.
+Structural: three dff instances + gates for your D equations; add the enable with Di = en·Nexti + en'·Qi. Dataflow: assign q_next = …; + register block. Behavioral: one clocked always block.
+Testbench: reset, then run 20 clock cycles with en = 0 during two cycles; compare all three models with a reference model; show q in decimal radix in EPWave with clk, rst, en and tc.
+Q2 Q1 Q0 (present)
+dec
+Q2 Q1 Q0 (next, en = 1)
+D2
+D1
+D0
+tc
+0 0 0
+0
+
+
+
+
+
+0 0 1
+1
+
+
+
+
+
+0 1 0
+2
+
+
+
+
+
+0 1 1
+3
+
+
+
+
+
+1 0 0
+4
+
+
+
+
+
+1 0 1
+5
+
+
+
+
+
+1 1 0
+6
+x x x
+x
+x
+x
+x
+1 1 1
+7
+x x x
+x
+x
+x
+x
+
+Questions
+If noise puts your counter in state 110, which state comes next with your equations? Is the counter self-starting?
+Which model was easiest to write, and which one is closest to the real hardware? Explain.
+
+5. Part C — Concept questions (13 points)
+Answer briefly (2–4 sentences or a small sketch). Questions 1–9: 1 point each; question 10: 4 points.
+What is the difference between a structural, a dataflow and a behavioral model? Give one line of code for each that describes y = a·b + c.
+Why must an output assigned inside always be declared reg? Does reg always mean a flip-flop?
+What is an unintended latch? Show a 4-line always @(*) block that creates one and correct it.
+Explain the difference between blocking = and non-blocking <=. Which one do you use in combinational and in sequential blocks?
+What do the values x and z mean in a simulation log? Give one cause for each.
+Why does a testbench module have no ports? Why are its inputs reg and its outputs wire?
+What do $dumpfile and $dumpvars do? What happens in EDA Playground if you forget them?
+What is the difference between a latch and a flip-flop? Sketch q of both for the same d and clk.
+Compare a decoder and a demultiplexer. How can a 2:4 decoder with enable work as a 1:4 DEMUX?
+(4 pts) The lab manual's 2:1 MUX behavioral code is always @(s or i0 or i1) if (s) y = i0; else y = i1;. Find the error, write a corrected version in all three models, and describe how your self-checking testbench would have detected the error.
+6. Bonus (+10 points)
+(+5) BCD-to-7-segment decoder seg7(input [3:0] bcd, output reg [6:0] seg) for a common-cathode display (seg = {a, b, c, d, e, f, g}, 1 = segment on). Behavioral case + dataflow assign of segment a and g only. Test digits 0–9 and show that 10–15 turn all segments off.
+(+5) Seconds counter 00 → 59: connect your bcd_beh (units) from the tutorial and your mod6 (tens) so the tens digit advances when the units tc = 1. Simulate 130 clocks and show the roll-over 59 → 00 in EPWave.
+7. Grading summary
+Part
+Content
+Points
+A
+Six tutorial reproductions with evidence (2.5 each)
+15
+B1
+Seat-belt controller (NAND-only structural)
+12
+B2
+4-bit adder/subtractor with overflow
+12
+B3
+MUX tree + function with an 8:1 MUX
+12
+B4
+8:3 priority encoder
+12
+B5
+D flip-flop with synchronous reset and enable
+12
+B6
+Mod-6 counter with enable and terminal count
+12
+C
+Concept questions
+13
+Total
+
+100
+Bonus
+7-segment decoder, 00–59 counter
++10
+
+Per-problem criterion (Part B)
+Excellent (full)
+Partial
+Missing (0)
+Design (E1)
+Correct table + minimal equations + diagram
+Minor errors
+No design work
+Three models (E2)
+All follow the model rules, compile with no warnings
+One model wrong or breaks the rules
+Missing models
+Testbench (E3)
+Exhaustive / full sequence, self-checking, compares 3 models
+Manual checking only
+No testbench
+Evidence (E4–E6)
+Errors = 0, readable wave, link works, ID visible
+Incomplete screenshots
+No evidence
+
+Appendix A — Testbench skeletons
+A.1 Combinational circuit (exhaustive test)
+`timescale 1ns/1ps
+module tb;
+  reg  a, b, c;                         // inputs  -> reg
+  wire y1, y2, y3;                      // outputs -> wire (one per model)
+  reg  exp;                             // expected value
+  integer i, err = 0;
+  my_str u1(a, b, c, y1);
+  my_df  u2(a, b, c, y2);
+  my_beh u3(a, b, c, y3);
+  initial begin
+    $dumpfile("dump.vcd"); $dumpvars(0, tb);
+    $display("HW3 P1 - Student ID: 2xxxxxxx");
+    for (i = 0; i < 8; i = i + 1) begin
+      {a, b, c} = i;
+      exp = (a & b) | c;                // reference: write it from the truth table
+      #10;
+      if (y1 !== exp || y2 !== exp || y3 !== exp) err = err + 1;
+      $display("%b %b %b | %b %b %b | %s", a, b, c, y1, y2, y3,
+               (y1 === exp && y2 === exp && y3 === exp) ? "PASS" : "FAIL");
+    end
+    $display("Errors = %0d", err);
+    $finish;
+  end
+endmodule
+A.2 Sequential circuit (clock, reset, reference model)
+`timescale 1ns/1ps
+module tb;
+  reg clk = 0, rst = 1, en = 0;
+  wire [2:0] q1, q2, q3;
+  reg  [2:0] exp;
+  integer n, err = 0;
+  my_str u1(clk, rst, en, q1);
+  my_df  u2(clk, rst, en, q2);
+  my_beh u3(clk, rst, en, q3);
+  always #5 clk = ~clk;                               // 10 ns period
+  always @(posedge clk or posedge rst)                // reference model
+    if (rst) exp <= 0; else if (en) exp <= (exp == 5) ? 0 : exp + 1;
+  initial begin
+    $dumpfile("dump.vcd"); $dumpvars(0, tb);
+    #12 rst = 0;
+    for (n = 0; n < 20; n = n + 1) begin
+      @(negedge clk) en = (n != 7 && n != 8);         // change inputs while clk = 0
+      @(posedge clk) #1;                              // check after the edge
+      if (q1 !== exp || q2 !== exp || q3 !== exp) err = err + 1;
+      $display("%4t en=%b | %0d %0d %0d | exp %0d", $time, en, q1, q2, q3, exp);
+    end
+    $display("Errors = %0d", err);
+    $finish;
+  end
+endmodule
+
+Appendix B — Report page template (copy once per problem)
+Problem __: ________________     Name: ______________     ID: __________
+E1  Design: truth/state table, equations, K-maps, logic diagram
+
+E2  design.sv (three models)
+
+E3  testbench.sv
+
+E4  Log screenshot (Errors = 0)
+
+E5  EPWave screenshot
+
+E6  Share link
+
+E7  Answers to questions
+
+Problems met and how I fixed them
+
+Appendix C — Self-check before submitting
+☐  Each problem has three modules _str, _df, _beh with the exact port lists given.
+☐  Structural models contain no assign and no logic always blocks.
+☐  Every combinational always @(*) assigns every output in every branch (else / default).
+☐  Clocked blocks use posedge clk and <=; sequential circuits have a reset.
+☐  Testbenches are self-checking and cover all inputs (or the full counting sequence).
+☐  Every log ends with Errors = 0 and shows my student ID; no -Wall warnings.
+☐  Every EPWave screenshot shows inputs and the outputs of all three models.
+☐  Every share link opens and runs; files are named DSD_HW3_<StudentID>….
