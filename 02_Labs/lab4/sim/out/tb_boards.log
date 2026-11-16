@@ -1,0 +1,15 @@
+VCD info: dumpfile boards.vcd opened for output.
+ok    E1 q before KEY0 = 00000000
+ok    E1 q after KEY0 = 0002abcd
+ok    E3 pc after 3 steps = 0000000c
+ok    E5 instr at pc = 0xC = 01098025
+ok    E5 pc after running = 00000034
+ok    E7 rd1 = R[4] = 00000077
+ok    E7 rd2 = R[3] = 0000005a
+ok    E7 R[0] stays 0 = 00000000
+ok    E9 mem word 21 = 00000007
+ok    E10 ALU before KEY0 = 00000057
+ok    E10 R[17] after KEY0 = 00000057
+ok    E10 sub = -23 = ffffffe9
+boards: 0 errors -> PASS
+tb/tb_boards.v:64: $finish called at 3870000 (1ps)

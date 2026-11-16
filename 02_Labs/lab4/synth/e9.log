@@ -1,0 +1,2624 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `e9.ys' --
+
+1. Executing Verilog-2005 frontend: ../rtl/mux2.v
+Parsing Verilog input from `../rtl/mux2.v' to AST representation.
+Generating RTLIL representation for module `\mux2'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../rtl/adder.v
+Parsing Verilog input from `../rtl/adder.v' to AST representation.
+Generating RTLIL representation for module `\adder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: ../rtl/sl2.v
+Parsing Verilog input from `../rtl/sl2.v' to AST representation.
+Generating RTLIL representation for module `\sl2'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: ../rtl/signext.v
+Parsing Verilog input from `../rtl/signext.v' to AST representation.
+Generating RTLIL representation for module `\signext'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: ../rtl/flopenr.v
+Parsing Verilog input from `../rtl/flopenr.v' to AST representation.
+Generating RTLIL representation for module `\flopenr'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ../rtl/regfile.v
+Parsing Verilog input from `../rtl/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: ../rtl/alu.v
+Parsing Verilog input from `../rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: ../rtl/imem.v
+Parsing Verilog input from `../rtl/imem.v' to AST representation.
+Generating RTLIL representation for module `\imem'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: ../rtl/dmem.v
+Parsing Verilog input from `../rtl/dmem.v' to AST representation.
+Generating RTLIL representation for module `\dmem'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: ../rtl/pc_inc.v
+Parsing Verilog input from `../rtl/pc_inc.v' to AST representation.
+Generating RTLIL representation for module `\pc_inc'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: ../rtl/fetch.v
+Parsing Verilog input from `../rtl/fetch.v' to AST representation.
+Generating RTLIL representation for module `\fetch'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: ../rtl/rtype_dp.v
+Parsing Verilog input from `../rtl/rtype_dp.v' to AST representation.
+Generating RTLIL representation for module `\rtype_dp'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: ../board/lab4_board.v
+Parsing Verilog input from `../board/lab4_board.v' to AST representation.
+Generating RTLIL representation for module `\hex7seg'.
+Generating RTLIL representation for module `\tick_gen'.
+Generating RTLIL representation for module `\key_pulse'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: ../board/lab4_e9_top.v
+Parsing Verilog input from `../board/lab4_e9_top.v' to AST representation.
+Generating RTLIL representation for module `\lab4_e9_top'.
+Successfully finished Verilog frontend.
+
+15. Executing SYNTH pass.
+
+15.1. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1.1. Analyzing design hierarchy..
+Top module:  \lab4_e9_top
+Used module:     \hex7seg
+Used module:     \dmem
+Used module:     \key_pulse
+
+15.1.2. Analyzing design hierarchy..
+Top module:  \lab4_e9_top
+Used module:     \hex7seg
+Used module:     \dmem
+Used module:     \key_pulse
+Removing unused module `\tick_gen'.
+Removing unused module `\rtype_dp'.
+Removing unused module `\fetch'.
+Removing unused module `\pc_inc'.
+Removing unused module `\imem'.
+Removing unused module `\alu'.
+Removing unused module `\regfile'.
+Removing unused module `\flopenr'.
+Removing unused module `\signext'.
+Removing unused module `\sl2'.
+Removing unused module `\adder'.
+Removing unused module `\mux2'.
+Removed 12 unused modules.
+
+15.2. Executing PROC pass (convert processes to netlists).
+
+15.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+15.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$../board/lab4_board.v:37$245 in module key_pulse.
+Marked 1 switch rules as full_case in process $proc$../board/lab4_board.v:9$240 in module hex7seg.
+Marked 1 switch rules as full_case in process $proc$../rtl/dmem.v:14$104 in module dmem.
+Removed a total of 0 dead cases.
+
+15.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 69 assignments to connections.
+
+15.2.4. Executing PROC_INIT pass (extract init attributes).
+
+15.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+
+15.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~1 debug messages>
+
+15.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+     1/1: { $0\s1[0:0] $0\s2[0:0] $0\s3[0:0] }
+Creating decoders for process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+     1/1: $1\seg[6:0]
+Creating decoders for process `\dmem.$proc$../rtl/dmem.v:11$175'.
+Creating decoders for process `\dmem.$proc$../rtl/dmem.v:14$104'.
+     1/3: $1$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$110
+     2/3: $1$memwr$\RAM$../rtl/dmem.v:15$101_DATA[31:0]$109
+     3/3: $1$memwr$\RAM$../rtl/dmem.v:15$101_ADDR[5:0]$108
+
+15.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\hex7seg.\seg' from process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+No latch inferred for signal `\dmem.\i' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$37_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$38_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$39_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$40_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$41_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$42_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$43_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$44_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$45_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$46_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$47_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$48_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$49_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$50_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$51_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$52_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$53_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$54_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$55_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$56_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$57_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$58_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$59_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$60_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$61_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$62_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$63_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$64_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$65_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$66_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$67_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$68_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$69_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$70_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$71_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$72_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$73_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$74_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$75_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$76_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$77_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$78_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$79_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$80_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$81_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$82_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$83_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$84_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$85_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$86_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$87_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$88_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$89_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$90_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$91_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$92_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$93_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$94_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$95_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$96_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$97_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$98_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$99_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+No latch inferred for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:11$100_EN' from process `\dmem.$proc$../rtl/dmem.v:11$175'.
+
+15.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\key_pulse.\s1' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$269' with positive edge clock and positive level reset.
+Creating register for signal `\key_pulse.\s2' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$274' with positive edge clock and positive level reset.
+Creating register for signal `\key_pulse.\s3' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$279' with positive edge clock and positive level reset.
+Creating register for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:15$101_ADDR' using process `\dmem.$proc$../rtl/dmem.v:14$104'.
+  created $dff cell `$procdff$280' with positive edge clock.
+Creating register for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:15$101_DATA' using process `\dmem.$proc$../rtl/dmem.v:14$104'.
+  created $dff cell `$procdff$281' with positive edge clock.
+Creating register for signal `\dmem.$memwr$\RAM$../rtl/dmem.v:15$101_EN' using process `\dmem.$proc$../rtl/dmem.v:14$104'.
+  created $dff cell `$procdff$282' with positive edge clock.
+
+15.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+15.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `key_pulse.$proc$../board/lab4_board.v:37$245'.
+Found and cleaned up 1 empty switch in `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+Removing empty process `hex7seg.$proc$../board/lab4_board.v:9$240'.
+Removing empty process `dmem.$proc$../rtl/dmem.v:11$175'.
+Found and cleaned up 1 empty switch in `\dmem.$proc$../rtl/dmem.v:14$104'.
+Removing empty process `dmem.$proc$../rtl/dmem.v:14$104'.
+Cleaned up 2 empty switches.
+
+15.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+<suppressed ~6 debug messages>
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.4. Executing CHECK pass (checking for obvious problems).
+Checking module key_pulse...
+Checking module lab4_e9_top...
+Checking module hex7seg...
+Checking module dmem...
+Found and reported 0 problems.
+
+15.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+Removed 7 unused cells and 158 unused wires.
+<suppressed ~10 debug messages>
+
+15.6. Executing OPT pass (performing simple optimizations).
+
+15.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 6 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 70 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 1 cells.
+
+15.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e9_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \dmem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module \lab4_e9_top.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \dmem.
+    Consolidated identical input bits for $mux cell $procmux$257:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0]
+      New connections: $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [31:1] = { $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] $0$memwr$\RAM$../rtl/dmem.v:15$101_EN[31:0]$107 [0] }
+  Optimizing cells in module \dmem.
+Performed a total of 1 changes.
+
+15.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 70 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+15.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e9_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \dmem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module \lab4_e9_top.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \dmem.
+Performed a total of 0 changes.
+
+15.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 70 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+15.7. Executing FSM pass (extract and optimize FSM).
+
+15.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+15.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+15.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+15.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+15.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+15.8. Executing OPT pass (performing simple optimizations).
+
+15.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 70 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e9_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \dmem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module \lab4_e9_top.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \dmem.
+Performed a total of 0 changes.
+
+15.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 70 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+15.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port hex7seg.$auto$mem.cc:351:emit$254 ($auto$proc_rom.cc:155:do_switch$252).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$174 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$173 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$172 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$171 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$170 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$169 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$168 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$167 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$166 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$165 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$164 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$163 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$162 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$161 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$160 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$159 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$158 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$157 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$156 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$155 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$154 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$153 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$152 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$151 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$150 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$149 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$148 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$147 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$146 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$145 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$144 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$143 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$142 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$141 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$140 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$139 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$138 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$137 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$136 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$135 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$134 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$133 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$132 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$131 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$130 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$129 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$128 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$127 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$126 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$125 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$124 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$123 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$122 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$121 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$120 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$119 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$118 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$117 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$116 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$115 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$114 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$113 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$112 (RAM).
+Removed top 26 address bits (of 32) from memory init port dmem.$meminit$\RAM$../rtl/dmem.v:11$111 (RAM).
+
+15.10. Executing PEEPOPT pass (run peephole optimizers).
+
+15.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module key_pulse:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module lab4_e9_top:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module hex7seg:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module dmem:
+  created 0 $alu and 0 $macc cells.
+
+15.13. Executing SHARE pass (SAT-based resource sharing).
+
+15.14. Executing OPT pass (performing simple optimizations).
+
+15.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 70 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e9_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \dmem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module \lab4_e9_top.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \dmem.
+Performed a total of 0 changes.
+
+15.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 70 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+15.15. Executing MEMORY pass.
+
+15.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+15.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+15.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing dmem.RAM write port 0.
+
+15.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+15.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$252'[0] in module `\hex7seg':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$252'[0] in module `\hex7seg':
+    no address FF found.
+Checking read port `\RAM'[0] in module `\dmem':
+    no output FF found.
+Checking read port `\RAM'[1] in module `\dmem':
+    no output FF found.
+Checking read port address `\RAM'[0] in module `\dmem':
+    no address FF found.
+Checking read port address `\RAM'[1] in module `\dmem':
+    no address FF found.
+
+15.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory dmem.RAM by address:
+
+15.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+15.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+15.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.17. Executing OPT pass (performing simple optimizations).
+
+15.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+<suppressed ~3 debug messages>
+
+15.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 1 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 1 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+15.17.5. Finished fast OPT passes.
+
+15.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$252 in module \hex7seg:
+  created 16 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \RAM in module \dmem:
+  created 64 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 126 $mux cells.
+  write interface: 64 write mux blocks.
+
+15.19. Executing OPT pass (performing simple optimizations).
+
+15.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+<suppressed ~12 debug messages>
+
+15.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 412 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e9_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \dmem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~272 debug messages>
+
+15.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module \lab4_e9_top.
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][6]$329:
+      Old ports: A=7'1000110, B=7'0100001, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309 [6:2] = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309 [1:0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][5]$326:
+      Old ports: A=7'0001000, B=7'0000011, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307 [2:1] } = { 4'0000 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][4]$323:
+      Old ports: A=7'0000000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$306
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$306 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$306 [6:5] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$306 [3:0] } = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][3]$320:
+      Old ports: A=7'0000010, B=7'1111000, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [2] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [3] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][2]$317:
+      Old ports: A=7'0011001, B=7'0010010, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$303
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$303 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$303 [6:2] = { 3'001 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$303 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][1]$314:
+      Old ports: A=7'0100100, B=7'0110000, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301 [4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301 [6:5] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301 [1:0] } = 5'01000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][0]$311:
+      Old ports: A=7'1000000, B=7'1111001, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [6:1] = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][7]$332:
+      Old ports: A=7'0000110, B=7'0001110, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$310
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$310 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$310 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$310 [2:0] } = 6'000110
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$308:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$310, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$309 [1:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$310 [3] 2'10 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298 [6] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298 [5:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$298 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$305:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$306, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$297
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$306 [4] 2'00 }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$307 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$297 [4:3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$297 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$297 [6:5] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$297 [2:1] } = { 3'000 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$297 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$302:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$303, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$295
+      New ports: A={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$303 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$303 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$304 [1] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$295 [5:3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$295 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$295 [6] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$295 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$295 [5] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$299:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$294
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$300 [0] }, B={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301 [4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$301 [2] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$294 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$294 [2] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$294 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$294 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$294 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$294 [0] 1'0 }
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \dmem.
+Performed a total of 12 changes.
+
+15.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 10 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\dmem'.
+Computing hashes of 412 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 5 cells.
+
+15.19.6. Executing OPT_SHARE pass.
+
+15.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+Removed 0 unused cells and 219 unused wires.
+<suppressed ~2 debug messages>
+
+15.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+<suppressed ~1 debug messages>
+Optimizing module dmem.
+
+15.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e9_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \dmem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~273 debug messages>
+
+15.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module \lab4_e9_top.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \dmem.
+Performed a total of 0 changes.
+
+15.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 412 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.19.14. Executing OPT_SHARE pass.
+
+15.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\RAM[0]$335 ($dff) from module dmem (D = \wd, Q = \RAM[0]).
+Adding EN signal on $memory\RAM[1]$337 ($dff) from module dmem (D = \wd, Q = \RAM[1]).
+Adding EN signal on $memory\RAM[2]$339 ($dff) from module dmem (D = \wd, Q = \RAM[2]).
+Adding EN signal on $memory\RAM[3]$341 ($dff) from module dmem (D = \wd, Q = \RAM[3]).
+Adding EN signal on $memory\RAM[4]$343 ($dff) from module dmem (D = \wd, Q = \RAM[4]).
+Adding EN signal on $memory\RAM[5]$345 ($dff) from module dmem (D = \wd, Q = \RAM[5]).
+Adding EN signal on $memory\RAM[6]$347 ($dff) from module dmem (D = \wd, Q = \RAM[6]).
+Adding EN signal on $memory\RAM[7]$349 ($dff) from module dmem (D = \wd, Q = \RAM[7]).
+Adding EN signal on $memory\RAM[8]$351 ($dff) from module dmem (D = \wd, Q = \RAM[8]).
+Adding EN signal on $memory\RAM[9]$353 ($dff) from module dmem (D = \wd, Q = \RAM[9]).
+Adding EN signal on $memory\RAM[10]$355 ($dff) from module dmem (D = \wd, Q = \RAM[10]).
+Adding EN signal on $memory\RAM[11]$357 ($dff) from module dmem (D = \wd, Q = \RAM[11]).
+Adding EN signal on $memory\RAM[12]$359 ($dff) from module dmem (D = \wd, Q = \RAM[12]).
+Adding EN signal on $memory\RAM[13]$361 ($dff) from module dmem (D = \wd, Q = \RAM[13]).
+Adding EN signal on $memory\RAM[14]$363 ($dff) from module dmem (D = \wd, Q = \RAM[14]).
+Adding EN signal on $memory\RAM[15]$365 ($dff) from module dmem (D = \wd, Q = \RAM[15]).
+Adding EN signal on $memory\RAM[16]$367 ($dff) from module dmem (D = \wd, Q = \RAM[16]).
+Adding EN signal on $memory\RAM[17]$369 ($dff) from module dmem (D = \wd, Q = \RAM[17]).
+Adding EN signal on $memory\RAM[18]$371 ($dff) from module dmem (D = \wd, Q = \RAM[18]).
+Adding EN signal on $memory\RAM[19]$373 ($dff) from module dmem (D = \wd, Q = \RAM[19]).
+Adding EN signal on $memory\RAM[20]$375 ($dff) from module dmem (D = \wd, Q = \RAM[20]).
+Adding EN signal on $memory\RAM[21]$377 ($dff) from module dmem (D = \wd, Q = \RAM[21]).
+Adding EN signal on $memory\RAM[22]$379 ($dff) from module dmem (D = \wd, Q = \RAM[22]).
+Adding EN signal on $memory\RAM[23]$381 ($dff) from module dmem (D = \wd, Q = \RAM[23]).
+Adding EN signal on $memory\RAM[24]$383 ($dff) from module dmem (D = \wd, Q = \RAM[24]).
+Adding EN signal on $memory\RAM[25]$385 ($dff) from module dmem (D = \wd, Q = \RAM[25]).
+Adding EN signal on $memory\RAM[26]$387 ($dff) from module dmem (D = \wd, Q = \RAM[26]).
+Adding EN signal on $memory\RAM[27]$389 ($dff) from module dmem (D = \wd, Q = \RAM[27]).
+Adding EN signal on $memory\RAM[28]$391 ($dff) from module dmem (D = \wd, Q = \RAM[28]).
+Adding EN signal on $memory\RAM[29]$393 ($dff) from module dmem (D = \wd, Q = \RAM[29]).
+Adding EN signal on $memory\RAM[30]$395 ($dff) from module dmem (D = \wd, Q = \RAM[30]).
+Adding EN signal on $memory\RAM[31]$397 ($dff) from module dmem (D = \wd, Q = \RAM[31]).
+Adding EN signal on $memory\RAM[32]$399 ($dff) from module dmem (D = \wd, Q = \RAM[32]).
+Adding EN signal on $memory\RAM[33]$401 ($dff) from module dmem (D = \wd, Q = \RAM[33]).
+Adding EN signal on $memory\RAM[34]$403 ($dff) from module dmem (D = \wd, Q = \RAM[34]).
+Adding EN signal on $memory\RAM[35]$405 ($dff) from module dmem (D = \wd, Q = \RAM[35]).
+Adding EN signal on $memory\RAM[36]$407 ($dff) from module dmem (D = \wd, Q = \RAM[36]).
+Adding EN signal on $memory\RAM[37]$409 ($dff) from module dmem (D = \wd, Q = \RAM[37]).
+Adding EN signal on $memory\RAM[38]$411 ($dff) from module dmem (D = \wd, Q = \RAM[38]).
+Adding EN signal on $memory\RAM[39]$413 ($dff) from module dmem (D = \wd, Q = \RAM[39]).
+Adding EN signal on $memory\RAM[40]$415 ($dff) from module dmem (D = \wd, Q = \RAM[40]).
+Adding EN signal on $memory\RAM[41]$417 ($dff) from module dmem (D = \wd, Q = \RAM[41]).
+Adding EN signal on $memory\RAM[42]$419 ($dff) from module dmem (D = \wd, Q = \RAM[42]).
+Adding EN signal on $memory\RAM[43]$421 ($dff) from module dmem (D = \wd, Q = \RAM[43]).
+Adding EN signal on $memory\RAM[44]$423 ($dff) from module dmem (D = \wd, Q = \RAM[44]).
+Adding EN signal on $memory\RAM[45]$425 ($dff) from module dmem (D = \wd, Q = \RAM[45]).
+Adding EN signal on $memory\RAM[46]$427 ($dff) from module dmem (D = \wd, Q = \RAM[46]).
+Adding EN signal on $memory\RAM[47]$429 ($dff) from module dmem (D = \wd, Q = \RAM[47]).
+Adding EN signal on $memory\RAM[48]$431 ($dff) from module dmem (D = \wd, Q = \RAM[48]).
+Adding EN signal on $memory\RAM[49]$433 ($dff) from module dmem (D = \wd, Q = \RAM[49]).
+Adding EN signal on $memory\RAM[50]$435 ($dff) from module dmem (D = \wd, Q = \RAM[50]).
+Adding EN signal on $memory\RAM[51]$437 ($dff) from module dmem (D = \wd, Q = \RAM[51]).
+Adding EN signal on $memory\RAM[52]$439 ($dff) from module dmem (D = \wd, Q = \RAM[52]).
+Adding EN signal on $memory\RAM[53]$441 ($dff) from module dmem (D = \wd, Q = \RAM[53]).
+Adding EN signal on $memory\RAM[54]$443 ($dff) from module dmem (D = \wd, Q = \RAM[54]).
+Adding EN signal on $memory\RAM[55]$445 ($dff) from module dmem (D = \wd, Q = \RAM[55]).
+Adding EN signal on $memory\RAM[56]$447 ($dff) from module dmem (D = \wd, Q = \RAM[56]).
+Adding EN signal on $memory\RAM[57]$449 ($dff) from module dmem (D = \wd, Q = \RAM[57]).
+Adding EN signal on $memory\RAM[58]$451 ($dff) from module dmem (D = \wd, Q = \RAM[58]).
+Adding EN signal on $memory\RAM[59]$453 ($dff) from module dmem (D = \wd, Q = \RAM[59]).
+Adding EN signal on $memory\RAM[60]$455 ($dff) from module dmem (D = \wd, Q = \RAM[60]).
+Adding EN signal on $memory\RAM[61]$457 ($dff) from module dmem (D = \wd, Q = \RAM[61]).
+Adding EN signal on $memory\RAM[62]$459 ($dff) from module dmem (D = \wd, Q = \RAM[62]).
+Adding EN signal on $memory\RAM[63]$461 ($dff) from module dmem (D = \wd, Q = \RAM[63]).
+
+15.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+Removed 64 unused cells and 65 unused wires.
+<suppressed ~66 debug messages>
+
+15.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e9_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \dmem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~145 debug messages>
+
+15.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module \lab4_e9_top.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \dmem.
+Performed a total of 0 changes.
+
+15.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 348 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 0 cells.
+
+15.19.22. Executing OPT_SHARE pass.
+
+15.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+
+15.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+
+15.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+15.20. Executing TECHMAP pass (map to technology primitives).
+
+15.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+15.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+No more expansions possible.
+<suppressed ~440 debug messages>
+
+15.21. Executing OPT pass (performing simple optimizations).
+
+15.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+<suppressed ~3 debug messages>
+Optimizing module dmem.
+
+15.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 39 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 34 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 32 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\dmem'.
+Computing hashes of 6238 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Removed a total of 7 cells.
+
+15.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+15.21.5. Finished fast OPT passes.
+
+15.22. Executing ABC pass (technology mapping using ABC).
+
+15.22.1. Summary of detected clock domains:
+  96 cells in clk=\clk, en=$memory\RAM$wren[63][0][0]$y$1294, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[62][0][0]$y$1288, arst={ }, srst={ }
+  158 cells in clk=\clk, en=$memory\RAM$wren[61][0][0]$y$1282, arst={ }, srst={ }
+  36 cells in clk=\clk, en=$memory\RAM$wren[60][0][0]$y$1276, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[59][0][0]$y$1270, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\RAM$wren[58][0][0]$y$1264, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\RAM$wren[57][0][0]$y$1258, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\RAM$wren[56][0][0]$y$1252, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[55][0][0]$y$1244, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[54][0][0]$y$1238, arst={ }, srst={ }
+  220 cells in clk=\clk, en=$memory\RAM$wren[53][0][0]$y$1232, arst={ }, srst={ }
+  36 cells in clk=\clk, en=$memory\RAM$wren[52][0][0]$y$1226, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[51][0][0]$y$1220, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\RAM$wren[50][0][0]$y$1214, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\RAM$wren[49][0][0]$y$1208, arst={ }, srst={ }
+  166 cells in clk=\clk, en=$memory\RAM$wren[48][0][0]$y$1202, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[47][0][0]$y$1192, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[46][0][0]$y$1186, arst={ }, srst={ }
+  158 cells in clk=\clk, en=$memory\RAM$wren[45][0][0]$y$1180, arst={ }, srst={ }
+  36 cells in clk=\clk, en=$memory\RAM$wren[44][0][0]$y$1174, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[43][0][0]$y$1168, arst={ }, srst={ }
+  41 cells in clk=\clk, en=$memory\RAM$wren[42][0][0]$y$1162, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\RAM$wren[41][0][0]$y$1156, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\RAM$wren[40][0][0]$y$1150, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[39][0][0]$y$1142, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[38][0][0]$y$1136, arst={ }, srst={ }
+  189 cells in clk=\clk, en=$memory\RAM$wren[37][0][0]$y$1130, arst={ }, srst={ }
+  36 cells in clk=\clk, en=$memory\RAM$wren[36][0][0]$y$1124, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[35][0][0]$y$1118, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\RAM$wren[34][0][0]$y$1112, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\RAM$wren[33][0][0]$y$1106, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[32][0][0]$y$1100, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[31][0][0]$y$1088, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[30][0][0]$y$1082, arst={ }, srst={ }
+  158 cells in clk=\clk, en=$memory\RAM$wren[29][0][0]$y$1076, arst={ }, srst={ }
+  36 cells in clk=\clk, en=$memory\RAM$wren[28][0][0]$y$1070, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[27][0][0]$y$1064, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\RAM$wren[26][0][0]$y$1058, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\RAM$wren[25][0][0]$y$1052, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\RAM$wren[24][0][0]$y$1046, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[23][0][0]$y$1038, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[22][0][0]$y$1032, arst={ }, srst={ }
+  251 cells in clk=\clk, en=$memory\RAM$wren[21][0][0]$y$1026, arst={ }, srst={ }
+  36 cells in clk=\clk, en=$memory\RAM$wren[20][0][0]$y$1020, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[19][0][0]$y$1014, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\RAM$wren[18][0][0]$y$1008, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\RAM$wren[17][0][0]$y$1002, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[16][0][0]$y$996, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[15][0][0]$y$984, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[14][0][0]$y$978, arst={ }, srst={ }
+  158 cells in clk=\clk, en=$memory\RAM$wren[13][0][0]$y$972, arst={ }, srst={ }
+  36 cells in clk=\clk, en=$memory\RAM$wren[12][0][0]$y$966, arst={ }, srst={ }
+  96 cells in clk=\clk, en=$memory\RAM$wren[11][0][0]$y$960, arst={ }, srst={ }
+  40 cells in clk=\clk, en=$memory\RAM$wren[10][0][0]$y$954, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\RAM$wren[9][0][0]$y$948, arst={ }, srst={ }
+  136 cells in clk=\clk, en=$memory\RAM$wren[8][0][0]$y$942, arst={ }, srst={ }
+  98 cells in clk=\clk, en=$memory\RAM$wren[7][0][0]$y$932, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\RAM$wren[6][0][0]$y$924, arst={ }, srst={ }
+  191 cells in clk=\clk, en=$memory\RAM$wren[5][0][0]$y$914, arst={ }, srst={ }
+  37 cells in clk=\clk, en=$memory\RAM$wren[4][0][0]$y$906, arst={ }, srst={ }
+  98 cells in clk=\clk, en=$memory\RAM$wren[3][0][0]$y$894, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\RAM$wren[2][0][0]$y$886, arst={ }, srst={ }
+  899 cells in clk=\clk, en=$memory\RAM$wren[1][0][0]$y$874, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\RAM$wren[0][0][0]$y$864, arst={ }, srst={ }
+
+15.22.2. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[63][0][0]$y$1294
+
+15.22.2.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.3. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[62][0][0]$y$1288
+
+15.22.3.1. Executed ABC.
+Extracted 5 gates and 14 wires to a netlist network with 9 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.4. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[61][0][0]$y$1282
+
+15.22.4.1. Executed ABC.
+Extracted 126 gates and 257 wires to a netlist network with 131 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       64
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:              NAND cells:       62
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       31
+ABC RESULTS:        internal signals:       63
+ABC RESULTS:           input signals:      131
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.5. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[60][0][0]$y$1276
+
+15.22.5.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.6. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[59][0][0]$y$1270
+
+15.22.6.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.7. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[58][0][0]$y$1264
+
+15.22.7.1. Executed ABC.
+Extracted 7 gates and 20 wires to a netlist network with 13 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.7.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.8. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[57][0][0]$y$1258
+
+15.22.8.1. Executed ABC.
+Extracted 95 gates and 194 wires to a netlist network with 99 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.8.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       99
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.9. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[56][0][0]$y$1252
+
+15.22.9.1. Executed ABC.
+Extracted 6 gates and 15 wires to a netlist network with 9 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+15.22.10. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[55][0][0]$y$1244
+
+15.22.10.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.10.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.11. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[54][0][0]$y$1238
+
+15.22.11.1. Executed ABC.
+Extracted 5 gates and 14 wires to a netlist network with 9 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.12. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[53][0][0]$y$1232
+
+15.22.12.1. Executed ABC.
+Extracted 188 gates and 383 wires to a netlist network with 195 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.12.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       95
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:              NAND cells:      155
+ABC RESULTS:               NOR cells:       62
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       31
+ABC RESULTS:        internal signals:      125
+ABC RESULTS:           input signals:      195
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.13. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[52][0][0]$y$1226
+
+15.22.13.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.13.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.14. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[51][0][0]$y$1220
+
+15.22.14.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.15. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[50][0][0]$y$1214
+
+15.22.15.1. Executed ABC.
+Extracted 6 gates and 17 wires to a netlist network with 11 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.15.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.16. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[49][0][0]$y$1208
+
+15.22.16.1. Executed ABC.
+Extracted 95 gates and 194 wires to a netlist network with 99 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       99
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.17. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[48][0][0]$y$1202
+
+15.22.17.1. Executed ABC.
+Extracted 134 gates and 398 wires to a netlist network with 264 inputs and 133 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.17.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:      130
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:      264
+ABC RESULTS:          output signals:      133
+Removing temp directory.
+
+15.22.18. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[47][0][0]$y$1192
+
+15.22.18.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.18.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.19. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[46][0][0]$y$1186
+
+15.22.19.1. Executed ABC.
+Extracted 5 gates and 14 wires to a netlist network with 9 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.20. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[45][0][0]$y$1180
+
+15.22.20.1. Executed ABC.
+Extracted 126 gates and 257 wires to a netlist network with 131 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.20.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       64
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:              NAND cells:       62
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       31
+ABC RESULTS:        internal signals:       63
+ABC RESULTS:           input signals:      131
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.21. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[44][0][0]$y$1174
+
+15.22.21.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.21.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.22. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[43][0][0]$y$1168
+
+15.22.22.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.22.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.23. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[42][0][0]$y$1162
+
+15.22.23.1. Executed ABC.
+Extracted 9 gates and 26 wires to a netlist network with 17 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.23.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:       17
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.24. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[41][0][0]$y$1156
+
+15.22.24.1. Executed ABC.
+Extracted 95 gates and 194 wires to a netlist network with 99 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.24.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       99
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.25. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[40][0][0]$y$1150
+
+15.22.25.1. Executed ABC.
+Extracted 6 gates and 15 wires to a netlist network with 9 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.25.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+15.22.26. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[39][0][0]$y$1142
+
+15.22.26.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.26.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.27. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[38][0][0]$y$1136
+
+15.22.27.1. Executed ABC.
+Extracted 5 gates and 14 wires to a netlist network with 9 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.28. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[37][0][0]$y$1130
+
+15.22.28.1. Executed ABC.
+Extracted 157 gates and 320 wires to a netlist network with 163 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.28.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       64
+ABC RESULTS:            ANDNOT cells:       31
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:              NAND cells:       62
+ABC RESULTS:               NOR cells:       31
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       62
+ABC RESULTS:        internal signals:       94
+ABC RESULTS:           input signals:      163
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.29. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[36][0][0]$y$1124
+
+15.22.29.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.29.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.30. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[35][0][0]$y$1118
+
+15.22.30.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.30.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.31. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[34][0][0]$y$1112
+
+15.22.31.1. Executed ABC.
+Extracted 6 gates and 17 wires to a netlist network with 11 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.31.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.32. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[33][0][0]$y$1106
+
+15.22.32.1. Executed ABC.
+Extracted 95 gates and 194 wires to a netlist network with 99 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.32.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       99
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.33. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[32][0][0]$y$1100
+
+15.22.33.1. Executed ABC.
+Extracted 5 gates and 13 wires to a netlist network with 8 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.33.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.34. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[31][0][0]$y$1088
+
+15.22.34.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.34.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.35. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[30][0][0]$y$1082
+
+15.22.35.1. Executed ABC.
+Extracted 5 gates and 14 wires to a netlist network with 9 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.35.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.36. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[29][0][0]$y$1076
+
+15.22.36.1. Executed ABC.
+Extracted 126 gates and 257 wires to a netlist network with 131 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       64
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:              NAND cells:       62
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       31
+ABC RESULTS:        internal signals:       63
+ABC RESULTS:           input signals:      131
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.37. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[28][0][0]$y$1070
+
+15.22.37.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.38. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[27][0][0]$y$1064
+
+15.22.38.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.38.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.39. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[26][0][0]$y$1058
+
+15.22.39.1. Executed ABC.
+Extracted 7 gates and 20 wires to a netlist network with 13 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.39.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.40. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[25][0][0]$y$1052
+
+15.22.40.1. Executed ABC.
+Extracted 95 gates and 194 wires to a netlist network with 99 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.40.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       99
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.41. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[24][0][0]$y$1046
+
+15.22.41.1. Executed ABC.
+Extracted 6 gates and 15 wires to a netlist network with 9 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.41.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+15.22.42. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[23][0][0]$y$1038
+
+15.22.42.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.42.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.43. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[22][0][0]$y$1032
+
+15.22.43.1. Executed ABC.
+Extracted 5 gates and 14 wires to a netlist network with 9 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.43.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.44. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[21][0][0]$y$1026
+
+15.22.44.1. Executed ABC.
+Extracted 219 gates and 446 wires to a netlist network with 227 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.44.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       64
+ABC RESULTS:            ANDNOT cells:       31
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:              NAND cells:      124
+ABC RESULTS:               NOR cells:       31
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       93
+ABC RESULTS:        internal signals:      156
+ABC RESULTS:           input signals:      227
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.45. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[20][0][0]$y$1020
+
+15.22.45.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.45.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.46. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[19][0][0]$y$1014
+
+15.22.46.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.46.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.47. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[18][0][0]$y$1008
+
+15.22.47.1. Executed ABC.
+Extracted 6 gates and 17 wires to a netlist network with 11 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.47.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.48. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[17][0][0]$y$1002
+
+15.22.48.1. Executed ABC.
+Extracted 95 gates and 194 wires to a netlist network with 99 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.48.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       99
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.49. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[16][0][0]$y$996
+
+15.22.49.1. Executed ABC.
+Extracted 5 gates and 13 wires to a netlist network with 8 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.49.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.50. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[15][0][0]$y$984
+
+15.22.50.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.50.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.51. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[14][0][0]$y$978
+
+15.22.51.1. Executed ABC.
+Extracted 5 gates and 14 wires to a netlist network with 9 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.51.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.52. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[13][0][0]$y$972
+
+15.22.52.1. Executed ABC.
+Extracted 126 gates and 257 wires to a netlist network with 131 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       64
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:              NAND cells:       62
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       31
+ABC RESULTS:        internal signals:       63
+ABC RESULTS:           input signals:      131
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.53. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[12][0][0]$y$966
+
+15.22.53.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.53.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.54. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[11][0][0]$y$960
+
+15.22.54.1. Executed ABC.
+Extracted 64 gates and 131 wires to a netlist network with 67 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.54.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.55. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[10][0][0]$y$954
+
+15.22.55.1. Executed ABC.
+Extracted 8 gates and 23 wires to a netlist network with 15 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.55.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:       15
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+15.22.56. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[9][0][0]$y$948
+
+15.22.56.1. Executed ABC.
+Extracted 95 gates and 194 wires to a netlist network with 99 inputs and 63 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.56.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       99
+ABC RESULTS:          output signals:       63
+Removing temp directory.
+
+15.22.57. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[8][0][0]$y$942
+
+15.22.57.1. Executed ABC.
+Extracted 104 gates and 241 wires to a netlist network with 137 inputs and 39 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.57.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:       98
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:        internal signals:       65
+ABC RESULTS:           input signals:      137
+ABC RESULTS:          output signals:       39
+Removing temp directory.
+
+15.22.58. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[7][0][0]$y$932
+
+15.22.58.1. Executed ABC.
+Extracted 66 gates and 134 wires to a netlist network with 68 inputs and 65 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.58.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       65
+Removing temp directory.
+
+15.22.59. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[6][0][0]$y$924
+
+15.22.59.1. Executed ABC.
+Extracted 7 gates and 16 wires to a netlist network with 9 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.59.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+15.22.60. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[5][0][0]$y$914
+
+15.22.60.1. Executed ABC.
+Extracted 159 gates and 323 wires to a netlist network with 164 inputs and 65 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.60.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       66
+ABC RESULTS:            ANDNOT cells:       31
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:              NAND cells:       62
+ABC RESULTS:               NOR cells:       31
+ABC RESULTS:                OR cells:       31
+ABC RESULTS:             ORNOT cells:       62
+ABC RESULTS:        internal signals:       94
+ABC RESULTS:           input signals:      164
+ABC RESULTS:          output signals:       65
+Removing temp directory.
+
+15.22.61. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[4][0][0]$y$906
+
+15.22.61.1. Executed ABC.
+Extracted 5 gates and 13 wires to a netlist network with 8 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.61.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.62. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[3][0][0]$y$894
+
+15.22.62.1. Executed ABC.
+Extracted 66 gates and 134 wires to a netlist network with 68 inputs and 65 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.62.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:       62
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       65
+Removing temp directory.
+
+15.22.63. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[2][0][0]$y$886
+
+15.22.63.1. Executed ABC.
+Extracted 7 gates and 19 wires to a netlist network with 12 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.63.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       12
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.64. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[1][0][0]$y$874
+
+15.22.64.1. Executed ABC.
+Extracted 867 gates and 1960 wires to a netlist network with 1093 inputs and 292 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.64.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       65
+ABC RESULTS:               MUX cells:      799
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       94
+ABC RESULTS:        internal signals:      575
+ABC RESULTS:           input signals:     1093
+ABC RESULTS:          output signals:      292
+Removing temp directory.
+
+15.22.65. Extracting gate netlist of module `\dmem' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\RAM$wren[0][0][0]$y$864
+
+15.22.66. Summary of detected clock domains:
+  32 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.66.1. Executed ABC.
+Extracted 6 gates and 15 wires to a netlist network with 9 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.66.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+15.22.67. Extracting gate netlist of module `\hex7seg' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.68. Summary of detected clock domains:
+  11 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.68.1. Executed ABC.
+Extracted 32 gates and 38 wires to a netlist network with 4 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.68.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:              NAND cells:       14
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       27
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+15.22.69. Extracting gate netlist of module `\lab4_e9_top' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.70. Summary of detected clock domains:
+  5 cells in clk=\clk, en={ }, arst=!\rst_n, srst={ }
+
+15.22.70.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.70.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+15.22.71. Extracting gate netlist of module `\key_pulse' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by !\rst_n
+
+15.22.71.1. Executed ABC.
+Extracted 2 gates and 4 wires to a netlist network with 2 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.71.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+Removing global temp directory.
+
+15.23. Executing OPT pass (performing simple optimizations).
+
+15.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module key_pulse.
+Optimizing module lab4_e9_top.
+Optimizing module hex7seg.
+Optimizing module dmem.
+<suppressed ~257 debug messages>
+
+15.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `\lab4_e9_top'.
+Computing hashes of 11 cells of `\lab4_e9_top'.
+Finding duplicate cells in `\lab4_e9_top'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 39 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\dmem'.
+Computing hashes of 7743 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+Computing hashes of 7688 cells of `\dmem'.
+Finding duplicate cells in `\dmem'.
+<suppressed ~165 debug messages>
+Removed a total of 55 cells.
+
+15.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module \lab4_e9_top..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \dmem..
+Removed 0 unused cells and 5243 unused wires.
+<suppressed ~4 debug messages>
+
+15.23.5. Finished fast OPT passes.
+
+15.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `lab4_e9_top'. Setting top module to lab4_e9_top.
+
+15.24.1. Analyzing design hierarchy..
+Top module:  \lab4_e9_top
+Used module:     \hex7seg
+Used module:     \dmem
+Used module:     \key_pulse
+
+15.24.2. Analyzing design hierarchy..
+Top module:  \lab4_e9_top
+Used module:     \hex7seg
+Used module:     \dmem
+Used module:     \key_pulse
+Removed 0 unused modules.
+
+15.25. Printing statistics.
+
+=== key_pulse ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+        8 wire bits
+        8 public wires
+        8 public wire bits
+        5 ports
+        5 port bits
+        5 cells
+        1   $_ANDNOT_
+        3   $_DFF_PN1_
+        1   $_NOT_
+
+=== lab4_e9_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+      140 wire bits
+       15 public wires
+      139 public wire bits
+       13 ports
+      106 port bits
+        1 cells
+        1   $_AND_
+       10 submodules
+        1   dmem
+        8   hex7seg
+        1   key_pulse
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+       43 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       39 cells
+        4   $_ANDNOT_
+        6   $_AND_
+        3   $_MUX_
+       14   $_NAND_
+        2   $_NOR_
+        3   $_ORNOT_
+        6   $_OR_
+        1   $_XOR_
+
+=== dmem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5648 wires
+     7792 wire bits
+       72 public wires
+     2216 public wire bits
+        7 ports
+      136 port bits
+     7688 cells
+      101   $_ANDNOT_
+      695   $_AND_
+     2048   $_DFFE_PP_
+     3265   $_MUX_
+      676   $_NAND_
+      170   $_NOR_
+        7   $_NOT_
+      381   $_ORNOT_
+      345   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     8006 lab4_e9_top
+     7688 dmem
+       39 hex7seg
+        5 key_pulse
+
+        +----------Count including submodules.
+        | 
+     5944 wires
+     8284 wire bits
+      111 public wires
+     2451 public wire bits
+       41 ports
+      335 port bits
+        - memories
+        - memory bits
+        - processes
+     8006 cells
+      134   $_ANDNOT_
+      744   $_AND_
+     2048   $_DFFE_PP_
+        3   $_DFF_PN1_
+     3289   $_MUX_
+      788   $_NAND_
+      186   $_NOR_
+        8   $_NOT_
+      405   $_ORNOT_
+      393   $_OR_
+        8   $_XOR_
+       10 submodules
+        1   dmem
+        8   hex7seg
+        1   key_pulse
+
+15.26. Executing CHECK pass (checking for obvious problems).
+Checking module key_pulse...
+Checking module lab4_e9_top...
+Checking module hex7seg...
+Checking module dmem...
+Found and reported 0 problems.
+
+16. Printing statistics.
+
+=== key_pulse ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+        8 wire bits
+        8 public wires
+        8 public wire bits
+        5 ports
+        5 port bits
+        5 cells
+        1   $_ANDNOT_
+        3   $_DFF_PN1_
+        1   $_NOT_
+
+=== lab4_e9_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+      140 wire bits
+       15 public wires
+      139 public wire bits
+       13 ports
+      106 port bits
+        1 cells
+        1   $_AND_
+       10 submodules
+        1   dmem
+        8   hex7seg
+        1   key_pulse
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+       43 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       39 cells
+        4   $_ANDNOT_
+        6   $_AND_
+        3   $_MUX_
+       14   $_NAND_
+        2   $_NOR_
+        3   $_ORNOT_
+        6   $_OR_
+        1   $_XOR_
+
+=== dmem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5648 wires
+     7792 wire bits
+       72 public wires
+     2216 public wire bits
+        7 ports
+      136 port bits
+     7688 cells
+      101   $_ANDNOT_
+      695   $_AND_
+     2048   $_DFFE_PP_
+     3265   $_MUX_
+      676   $_NAND_
+      170   $_NOR_
+        7   $_NOT_
+      381   $_ORNOT_
+      345   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     8006 lab4_e9_top
+     7688 dmem
+       39 hex7seg
+        5 key_pulse
+
+        +----------Count including submodules.
+        | 
+     5944 wires
+     8284 wire bits
+      111 public wires
+     2451 public wire bits
+       41 ports
+      335 port bits
+        - memories
+        - memory bits
+        - processes
+     8006 cells
+      134   $_ANDNOT_
+      744   $_AND_
+     2048   $_DFFE_PP_
+        3   $_DFF_PN1_
+     3289   $_MUX_
+      788   $_NAND_
+      186   $_NOR_
+        8   $_NOT_
+      405   $_ORNOT_
+      393   $_OR_
+        8   $_XOR_
+       10 submodules
+        1   dmem
+        8   hex7seg
+        1   key_pulse
+
+End of script. Logfile hash: ebc6fe3d61, time: 4.00s, user: 4.00s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 90% 1x abc (3 sec), 2% 16x opt_expr (0 sec), ...

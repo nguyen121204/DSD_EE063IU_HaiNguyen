@@ -1,0 +1,2492 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `e5.ys' --
+
+1. Executing Verilog-2005 frontend: ../rtl/mux2.v
+Parsing Verilog input from `../rtl/mux2.v' to AST representation.
+Generating RTLIL representation for module `\mux2'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../rtl/adder.v
+Parsing Verilog input from `../rtl/adder.v' to AST representation.
+Generating RTLIL representation for module `\adder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: ../rtl/sl2.v
+Parsing Verilog input from `../rtl/sl2.v' to AST representation.
+Generating RTLIL representation for module `\sl2'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: ../rtl/signext.v
+Parsing Verilog input from `../rtl/signext.v' to AST representation.
+Generating RTLIL representation for module `\signext'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: ../rtl/flopenr.v
+Parsing Verilog input from `../rtl/flopenr.v' to AST representation.
+Generating RTLIL representation for module `\flopenr'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ../rtl/regfile.v
+Parsing Verilog input from `../rtl/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: ../rtl/alu.v
+Parsing Verilog input from `../rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: ../rtl/imem.v
+Parsing Verilog input from `../rtl/imem.v' to AST representation.
+Generating RTLIL representation for module `\imem'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: ../rtl/dmem.v
+Parsing Verilog input from `../rtl/dmem.v' to AST representation.
+Generating RTLIL representation for module `\dmem'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: ../rtl/pc_inc.v
+Parsing Verilog input from `../rtl/pc_inc.v' to AST representation.
+Generating RTLIL representation for module `\pc_inc'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: ../rtl/fetch.v
+Parsing Verilog input from `../rtl/fetch.v' to AST representation.
+Generating RTLIL representation for module `\fetch'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: ../rtl/rtype_dp.v
+Parsing Verilog input from `../rtl/rtype_dp.v' to AST representation.
+Generating RTLIL representation for module `\rtype_dp'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: ../board/lab4_board.v
+Parsing Verilog input from `../board/lab4_board.v' to AST representation.
+Generating RTLIL representation for module `\hex7seg'.
+Generating RTLIL representation for module `\tick_gen'.
+Generating RTLIL representation for module `\key_pulse'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: ../board/lab4_e5_top.v
+Parsing Verilog input from `../board/lab4_e5_top.v' to AST representation.
+Generating RTLIL representation for module `\lab4_e5_top'.
+Successfully finished Verilog frontend.
+
+15. Executing SYNTH pass.
+
+15.1. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1.1. Analyzing design hierarchy..
+Top module:  \lab4_e5_top
+Used module:     \hex7seg
+Used module:     \fetch
+Used module:         \imem
+Used module:         \pc_inc
+Used module:             \adder
+Used module:             \flopenr
+Used module:     \tick_gen
+Used module:     \key_pulse
+Parameter 1 (\WIDTH) = 32
+
+15.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\flopenr'.
+Parameter 1 (\WIDTH) = 32
+Generating RTLIL representation for module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Parameter \FILE = 104'01101100011000010110001000110100010111110111000001110010011011110110011100101110011001000110000101110100
+
+15.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\imem'.
+Parameter \FILE = 104'01101100011000010110001000110100010111110111000001110010011011110110011100101110011001000110000101110100
+Generating RTLIL representation for module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Parameter \FILE = 104'01101100011000010110001000110100010111110111000001110010011011110110011100101110011001000110000101110100
+
+15.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\fetch'.
+Parameter \FILE = 104'01101100011000010110001000110100010111110111000001110010011011110110011100101110011001000110000101110100
+Generating RTLIL representation for module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Parameter 1 (\N) = 50000000
+
+15.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\tick_gen'.
+Parameter 1 (\N) = 50000000
+Generating RTLIL representation for module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+
+15.1.6. Analyzing design hierarchy..
+Top module:  \lab4_e5_top
+Used module:     \hex7seg
+Used module:     $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+Used module:         \imem
+Used module:         \pc_inc
+Used module:             \adder
+Used module:             $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+Used module:     $paramod\tick_gen\N=s32'00000010111110101111000010000000
+Used module:     \key_pulse
+Parameter \FILE = 104'01101100011000010110001000110100010111110111000001110010011011110110011100101110011001000110000101110100
+Found cached RTLIL representation for module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+
+15.1.7. Analyzing design hierarchy..
+Top module:  \lab4_e5_top
+Used module:     \hex7seg
+Used module:     $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+Used module:         $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+Used module:         \pc_inc
+Used module:             \adder
+Used module:             $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+Used module:     $paramod\tick_gen\N=s32'00000010111110101111000010000000
+Used module:     \key_pulse
+
+15.1.8. Analyzing design hierarchy..
+Top module:  \lab4_e5_top
+Used module:     \hex7seg
+Used module:     $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+Used module:         $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+Used module:         \pc_inc
+Used module:             \adder
+Used module:             $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+Used module:     $paramod\tick_gen\N=s32'00000010111110101111000010000000
+Used module:     \key_pulse
+Removing unused module `\tick_gen'.
+Removing unused module `\rtype_dp'.
+Removing unused module `\fetch'.
+Removing unused module `\dmem'.
+Removing unused module `\imem'.
+Removing unused module `\alu'.
+Removing unused module `\regfile'.
+Removing unused module `\flopenr'.
+Removing unused module `\signext'.
+Removing unused module `\sl2'.
+Removing unused module `\mux2'.
+Removed 11 unused modules.
+
+15.2. Executing PROC pass (convert processes to netlists).
+
+15.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.$proc$../rtl/imem.v:9$256'.
+Cleaned up 0 empty switches.
+
+15.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$../rtl/flopenr.v:10$253 in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$../board/lab4_board.v:37$245 in module key_pulse.
+Marked 2 switch rules as full_case in process $proc$../board/lab4_board.v:27$257 in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Marked 1 switch rules as full_case in process $proc$../board/lab4_board.v:9$240 in module hex7seg.
+Removed a total of 0 dead cases.
+
+15.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 1 assignment to connection.
+
+15.2.4. Executing PROC_INIT pass (extract init attributes).
+
+15.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.$proc$../rtl/flopenr.v:10$253'.
+Found async reset \rst_n in `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+Found async reset \rst_n in `$paramod\tick_gen\N=s32'00000010111110101111000010000000.$proc$../board/lab4_board.v:27$257'.
+
+15.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~2 debug messages>
+
+15.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.$proc$../rtl/flopenr.v:10$253'.
+     1/1: $0\q[31:0]
+Creating decoders for process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+     1/1: { $0\s1[0:0] $0\s2[0:0] $0\s3[0:0] }
+Creating decoders for process `$paramod\tick_gen\N=s32'00000010111110101111000010000000.$proc$../board/lab4_board.v:27$257'.
+     1/2: $0\tick[0:0]
+     2/2: $0\cnt[25:0]
+Creating decoders for process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+     1/1: $1\seg[6:0]
+
+15.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\hex7seg.\seg' from process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+
+15.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.\q' using process `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.$proc$../rtl/flopenr.v:10$253'.
+  created $adff cell `$procdff$276' with positive edge clock and positive level reset.
+Creating register for signal `\key_pulse.\s1' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$281' with positive edge clock and positive level reset.
+Creating register for signal `\key_pulse.\s2' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$286' with positive edge clock and positive level reset.
+Creating register for signal `\key_pulse.\s3' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$291' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\tick_gen\N=s32'00000010111110101111000010000000.\tick' using process `$paramod\tick_gen\N=s32'00000010111110101111000010000000.$proc$../board/lab4_board.v:27$257'.
+  created $adff cell `$procdff$296' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\tick_gen\N=s32'00000010111110101111000010000000.\cnt' using process `$paramod\tick_gen\N=s32'00000010111110101111000010000000.$proc$../board/lab4_board.v:27$257'.
+  created $adff cell `$procdff$301' with positive edge clock and positive level reset.
+
+15.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+15.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.$proc$../rtl/flopenr.v:10$253'.
+Removing empty process `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.$proc$../rtl/flopenr.v:10$253'.
+Removing empty process `key_pulse.$proc$../board/lab4_board.v:37$245'.
+Found and cleaned up 1 empty switch in `$paramod\tick_gen\N=s32'00000010111110101111000010000000.$proc$../board/lab4_board.v:27$257'.
+Removing empty process `$paramod\tick_gen\N=s32'00000010111110101111000010000000.$proc$../board/lab4_board.v:27$257'.
+Found and cleaned up 1 empty switch in `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+Removing empty process `hex7seg.$proc$../board/lab4_board.v:9$240'.
+Cleaned up 3 empty switches.
+
+15.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+<suppressed ~1 debug messages>
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+<suppressed ~4 debug messages>
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.4. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000...
+Checking module lab4_e5_top...
+Checking module key_pulse...
+Checking module $paramod\tick_gen\N=s32'00000010111110101111000010000000...
+Checking module hex7seg...
+Checking module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch...
+Checking module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem...
+Checking module adder...
+Checking module pc_inc...
+Found and reported 0 problems.
+
+15.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 7 unused cells and 31 unused wires.
+<suppressed ~14 debug messages>
+
+15.6. Executing OPT pass (performing simple optimizations).
+
+15.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 2 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 6 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 1 cells.
+
+15.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+15.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 0 changes.
+
+15.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 2 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+15.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+15.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 0 changes.
+
+15.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 2 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+15.7. Executing FSM pass (extract and optimize FSM).
+
+15.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+15.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+15.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+15.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+15.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+15.8. Executing OPT pass (performing simple optimizations).
+
+15.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 2 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+15.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 0 changes.
+
+15.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 2 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$276 ($adff) from module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000 (D = \d, Q = \q).
+
+15.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+15.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+15.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 0 changes.
+
+15.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+15.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port hex7seg.$auto$mem.cc:351:emit$264 ($auto$proc_rom.cc:155:do_switch$262).
+Removed top 26 address bits (of 32) from memory init port $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.$meminit$\RAM$../rtl/imem.v:9$255 (RAM).
+
+15.10. Executing PEEPOPT pass (run peephole optimizers).
+
+15.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module lab4_e5_top:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module key_pulse:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000:
+  creating $macc model for $add$../board/lab4_board.v:30$260 ($add).
+  creating $alu model for $macc $add$../board/lab4_board.v:30$260.
+  creating $alu cell for $add$../board/lab4_board.v:30$260: $auto$alumacc.cc:578:replace_alu$303
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module hex7seg:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module adder:
+  creating $macc model for $add$../rtl/adder.v:5$2 ($add).
+  creating $alu model for $macc $add$../rtl/adder.v:5$2.
+  creating $alu cell for $add$../rtl/adder.v:5$2: $auto$alumacc.cc:578:replace_alu$306
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module pc_inc:
+  created 0 $alu and 0 $macc cells.
+
+15.13. Executing SHARE pass (SAT-based resource sharing).
+
+15.14. Executing OPT pass (performing simple optimizations).
+
+15.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+15.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 0 changes.
+
+15.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 6 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+15.15. Executing MEMORY pass.
+
+15.15.1. Executing OPT_MEM pass (optimize memories).
+$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.RAM: removing const-0 lane 7
+$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.RAM: removing const-0 lane 8
+$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.RAM: removing const-0 lane 9
+$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.RAM: removing const-0 lane 10
+$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.RAM: removing const-0 lane 14
+$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.RAM: removing const-0 lane 18
+$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.RAM: removing const-0 lane 30
+Performed a total of 1 transformations.
+
+15.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+15.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+15.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+15.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$262'[0] in module `\hex7seg':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$262'[0] in module `\hex7seg':
+    no address FF found.
+Checking read port `\RAM'[0] in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem':
+    no output FF found.
+Checking read port address `\RAM'[0] in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem':
+    no address FF found.
+
+15.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+15.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+15.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+15.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.17. Executing OPT pass (performing simple optimizations).
+
+15.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+<suppressed ~1 debug messages>
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 5 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 1 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 1 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+15.17.5. Finished fast OPT passes.
+
+15.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$262 in module \hex7seg:
+  created 16 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \RAM in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem:
+  created 64 $dff cells and 0 static cells of width 25.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+
+15.19. Executing OPT pass (performing simple optimizations).
+
+15.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+<suppressed ~31 debug messages>
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 5 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 32 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+15.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][6]$352:
+      Old ports: A=7'1000110, B=7'0100001, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332 [6:2] = { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332 [1:0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][5]$349:
+      Old ports: A=7'0001000, B=7'0000011, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330 [6:4] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330 [2:1] } = { 4'0000 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][4]$346:
+      Old ports: A=7'0000000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$a$329
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$a$329 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$a$329 [6:5] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$a$329 [3:0] } = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][3]$343:
+      Old ports: A=7'0000010, B=7'1111000, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [6:4] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [2] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [3] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][2]$340:
+      Old ports: A=7'0011001, B=7'0010010, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$a$326
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$a$326 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$a$326 [6:2] = { 3'001 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$a$326 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][1]$337:
+      Old ports: A=7'0100100, B=7'0110000, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324 [4] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324 [6:5] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324 [1:0] } = 5'01000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][0]$334:
+      Old ports: A=7'1000000, B=7'1111001, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [6:1] = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [0] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [0] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][3][7]$355:
+      Old ports: A=7'0000110, B=7'0001110, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$b$333
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$b$333 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$b$333 [6:4] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$b$333 [2:0] } = 6'000110
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$331:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332, B=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$b$333, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$a$332 [1:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][3]$b$333 [3] 2'10 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321 [6] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321 [5:4] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$b$321 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$328:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$a$329, B=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$a$320
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$a$329 [4] 2'00 }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][2]$b$330 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$a$320 [4:3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$a$320 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$a$320 [6:5] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$a$320 [2:1] } = { 3'000 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][1]$a$320 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$325:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$a$326, B=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$b$318
+      New ports: A={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$a$326 [0] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$a$326 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][1]$b$327 [1] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$b$318 [5:3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$b$318 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$b$318 [6] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$b$318 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$b$318 [5] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$322:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323, B=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324, Y=$memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$a$317
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [0] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$a$323 [0] }, B={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324 [4] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][2][0]$b$324 [2] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$a$317 [6:4] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$a$317 [2] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$a$317 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$a$317 [3] $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$a$317 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$262$rdmux[0][1][0]$a$317 [0] 1'0 }
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][14]$493:
+      Old ports: A=25'0100000000010100000000011, B=25'0001000000000000000011111, Y=$memory\RAM$rdmux[0][4][7]$a$425
+      New ports: A=2'10, B=2'01, Y={ $memory\RAM$rdmux[0][4][7]$a$425 [11] $memory\RAM$rdmux[0][4][7]$a$425 [2] }
+      New connections: { $memory\RAM$rdmux[0][4][7]$a$425 [24:12] $memory\RAM$rdmux[0][4][7]$a$425 [10:3] $memory\RAM$rdmux[0][4][7]$a$425 [1:0] } = { 1'0 $memory\RAM$rdmux[0][4][7]$a$425 [11] 1'0 $memory\RAM$rdmux[0][4][7]$a$425 [2] 7'0000000 $memory\RAM$rdmux[0][4][7]$a$425 [11] 7'0000000 $memory\RAM$rdmux[0][4][7]$a$425 [2] $memory\RAM$rdmux[0][4][7]$a$425 [2] 2'11 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][13]$490:
+      Old ports: A=25'0001000000000000000011111, B=25'0100000000010000000000011, Y=$memory\RAM$rdmux[0][4][6]$b$423
+      New ports: A=2'01, B=2'10, Y={ $memory\RAM$rdmux[0][4][6]$b$423 [13] $memory\RAM$rdmux[0][4][6]$b$423 [2] }
+      New connections: { $memory\RAM$rdmux[0][4][6]$b$423 [24:14] $memory\RAM$rdmux[0][4][6]$b$423 [12:3] $memory\RAM$rdmux[0][4][6]$b$423 [1:0] } = { 1'0 $memory\RAM$rdmux[0][4][6]$b$423 [13] 1'0 $memory\RAM$rdmux[0][4][6]$b$423 [2] 15'000000000000000 $memory\RAM$rdmux[0][4][6]$b$423 [2] $memory\RAM$rdmux[0][4][6]$b$423 [2] 2'11 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][12]$487:
+      Old ports: A=25'0100000000010000000000010, B=25'0100000000010100000000010, Y=$memory\RAM$rdmux[0][4][6]$a$422
+      New ports: A=1'0, B=1'1, Y=$memory\RAM$rdmux[0][4][6]$a$422 [11]
+      New connections: { $memory\RAM$rdmux[0][4][6]$a$422 [24:12] $memory\RAM$rdmux[0][4][6]$a$422 [10:0] } = 24'010000000001000000000010
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][11]$484:
+      Old ports: A=25'0100000000010100000000001, B=25'0001000000000000000011111, Y=$memory\RAM$rdmux[0][4][5]$b$420
+      New ports: A=2'10, B=2'01, Y={ $memory\RAM$rdmux[0][4][5]$b$420 [11] $memory\RAM$rdmux[0][4][5]$b$420 [1] }
+      New connections: { $memory\RAM$rdmux[0][4][5]$b$420 [24:12] $memory\RAM$rdmux[0][4][5]$b$420 [10:2] $memory\RAM$rdmux[0][4][5]$b$420 [0] } = { 1'0 $memory\RAM$rdmux[0][4][5]$b$420 [11] 1'0 $memory\RAM$rdmux[0][4][5]$b$420 [1] 7'0000000 $memory\RAM$rdmux[0][4][5]$b$420 [11] 7'0000000 $memory\RAM$rdmux[0][4][5]$b$420 [1] $memory\RAM$rdmux[0][4][5]$b$420 [1] $memory\RAM$rdmux[0][4][5]$b$420 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][10]$481:
+      Old ports: A=25'0001000000000000000011111, B=25'0100000000010000000000001, Y=$memory\RAM$rdmux[0][4][5]$a$419
+      New ports: A=2'01, B=2'10, Y={ $memory\RAM$rdmux[0][4][5]$a$419 [13] $memory\RAM$rdmux[0][4][5]$a$419 [1] }
+      New connections: { $memory\RAM$rdmux[0][4][5]$a$419 [24:14] $memory\RAM$rdmux[0][4][5]$a$419 [12:2] $memory\RAM$rdmux[0][4][5]$a$419 [0] } = { 1'0 $memory\RAM$rdmux[0][4][5]$a$419 [13] 1'0 $memory\RAM$rdmux[0][4][5]$a$419 [1] 15'000000000000000 $memory\RAM$rdmux[0][4][5]$a$419 [1] $memory\RAM$rdmux[0][4][5]$a$419 [1] $memory\RAM$rdmux[0][4][5]$a$419 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][9]$478:
+      Old ports: A=25'0100000000010000000000000, B=25'0100000000010100000000000, Y=$memory\RAM$rdmux[0][4][4]$b$417
+      New ports: A=1'0, B=1'1, Y=$memory\RAM$rdmux[0][4][4]$b$417 [11]
+      New connections: { $memory\RAM$rdmux[0][4][4]$b$417 [24:12] $memory\RAM$rdmux[0][4][4]$b$417 [10:0] } = 24'010000000001000000000000
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][8]$475:
+      Old ports: A=25'0000010001000010100100000, B=25'0001000000000000000001110, Y=$memory\RAM$rdmux[0][4][4]$a$416
+      New ports: A=2'10, B=2'01, Y={ $memory\RAM$rdmux[0][4][4]$a$416 [5] $memory\RAM$rdmux[0][4][4]$a$416 [1] }
+      New connections: { $memory\RAM$rdmux[0][4][4]$a$416 [24:6] $memory\RAM$rdmux[0][4][4]$a$416 [4:2] $memory\RAM$rdmux[0][4][4]$a$416 [0] } = { 3'000 $memory\RAM$rdmux[0][4][4]$a$416 [1] 1'0 $memory\RAM$rdmux[0][4][4]$a$416 [5] 3'000 $memory\RAM$rdmux[0][4][4]$a$416 [5] 4'0000 $memory\RAM$rdmux[0][4][4]$a$416 [5] 1'0 $memory\RAM$rdmux[0][4][4]$a$416 [5] 3'000 $memory\RAM$rdmux[0][4][4]$a$416 [1] $memory\RAM$rdmux[0][4][4]$a$416 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][7]$472:
+      Old ports: A=25'0000010010100111000101010, B=25'0010010100000000000001111, Y=$memory\RAM$rdmux[0][4][3]$b$414
+      New ports: A=2'10, B=2'01, Y={ $memory\RAM$rdmux[0][4][3]$b$414 [5] $memory\RAM$rdmux[0][4][3]$b$414 [0] }
+      New connections: { $memory\RAM$rdmux[0][4][3]$b$414 [24:6] $memory\RAM$rdmux[0][4][3]$b$414 [4:1] } = { 2'00 $memory\RAM$rdmux[0][4][3]$b$414 [0] 4'0010 $memory\RAM$rdmux[0][4][3]$b$414 [0] $memory\RAM$rdmux[0][4][3]$b$414 [5] 1'0 $memory\RAM$rdmux[0][4][3]$b$414 [5] 2'00 $memory\RAM$rdmux[0][4][3]$b$414 [5] $memory\RAM$rdmux[0][4][3]$b$414 [5] $memory\RAM$rdmux[0][4][3]$b$414 [5] 5'00001 $memory\RAM$rdmux[0][4][3]$b$414 [0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][6]$469:
+      Old ports: A=25'1001100000101100000001000, B=25'0010010000101100000001010, Y=$memory\RAM$rdmux[0][4][3]$a$413
+      New ports: A=2'10, B=2'01, Y={ $memory\RAM$rdmux[0][4][3]$a$413 [20] $memory\RAM$rdmux[0][4][3]$a$413 [1] }
+      New connections: { $memory\RAM$rdmux[0][4][3]$a$413 [24:21] $memory\RAM$rdmux[0][4][3]$a$413 [19:2] $memory\RAM$rdmux[0][4][3]$a$413 [0] } = { $memory\RAM$rdmux[0][4][3]$a$413 [20] 1'0 $memory\RAM$rdmux[0][4][3]$a$413 [1] $memory\RAM$rdmux[0][4][3]$a$413 [20] $memory\RAM$rdmux[0][4][3]$a$413 [1] 18'000010110000000100 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][5]$466:
+      Old ports: A=25'0110010001101000001001000, B=25'0010010001101000000001001, Y=$memory\RAM$rdmux[0][4][2]$b$411
+      New ports: A=2'10, B=2'01, Y={ $memory\RAM$rdmux[0][4][2]$b$411 [6] $memory\RAM$rdmux[0][4][2]$b$411 [0] }
+      New connections: { $memory\RAM$rdmux[0][4][2]$b$411 [24:7] $memory\RAM$rdmux[0][4][2]$b$411 [5:1] } = { 1'0 $memory\RAM$rdmux[0][4][2]$b$411 [6] 21'100100011010000000100 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][4]$463:
+      Old ports: A=25'0010010001101000000001001, B=25'1001100000100100000000100, Y=$memory\RAM$rdmux[0][4][2]$a$410
+      New ports: A=2'01, B=2'10, Y={ $memory\RAM$rdmux[0][4][2]$a$410 [2] $memory\RAM$rdmux[0][4][2]$a$410 [0] }
+      New connections: { $memory\RAM$rdmux[0][4][2]$a$410 [24:3] $memory\RAM$rdmux[0][4][2]$a$410 [1] } = { $memory\RAM$rdmux[0][4][2]$a$410 [2] 1'0 $memory\RAM$rdmux[0][4][2]$a$410 [0] $memory\RAM$rdmux[0][4][2]$a$410 [2] $memory\RAM$rdmux[0][4][2]$a$410 [2] $memory\RAM$rdmux[0][4][2]$a$410 [0] 3'000 $memory\RAM$rdmux[0][4][2]$a$410 [0] 2'10 $memory\RAM$rdmux[0][4][2]$a$410 [0] $memory\RAM$rdmux[0][4][2]$a$410 [2] 7'0000000 $memory\RAM$rdmux[0][4][2]$a$410 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][3]$460:
+      Old ports: A=25'0000001000010110010100000, B=25'0000001000010110100100010, Y=$memory\RAM$rdmux[0][4][1]$b$408
+      New ports: A=2'10, B=2'01, Y={ $memory\RAM$rdmux[0][4][1]$b$408 [7] $memory\RAM$rdmux[0][4][1]$b$408 [1] }
+      New connections: { $memory\RAM$rdmux[0][4][1]$b$408 [24:8] $memory\RAM$rdmux[0][4][1]$b$408 [6:2] $memory\RAM$rdmux[0][4][1]$b$408 [0] } = { 16'0000001000010110 $memory\RAM$rdmux[0][4][1]$b$408 [1] 6'010000 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][2]$457:
+      Old ports: A=25'1101100000100000000000100, B=25'1101100000010000000001000, Y=$memory\RAM$rdmux[0][4][1]$a$407
+      New ports: A=2'01, B=2'10, Y=$memory\RAM$rdmux[0][4][1]$a$407 [3:2]
+      New connections: { $memory\RAM$rdmux[0][4][1]$a$407 [24:4] $memory\RAM$rdmux[0][4][1]$a$407 [1:0] } = { 10'1101100000 $memory\RAM$rdmux[0][4][1]$a$407 [2] $memory\RAM$rdmux[0][4][1]$a$407 [3] 11'00000000000 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][1]$454:
+      Old ports: A=25'0000001000010110000100100, B=25'0000001000010110000100101, Y=$memory\RAM$rdmux[0][4][0]$b$405
+      New ports: A=1'0, B=1'1, Y=$memory\RAM$rdmux[0][4][0]$b$405 [0]
+      New connections: $memory\RAM$rdmux[0][4][0]$b$405 [24:1] = 24'000000100001011000010010
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][0]$451:
+      Old ports: A=25'0100000000010000000100000, B=25'0100000000010100000110111, Y=$memory\RAM$rdmux[0][4][0]$a$404
+      New ports: A=1'0, B=1'1, Y=$memory\RAM$rdmux[0][4][0]$a$404 [0]
+      New connections: $memory\RAM$rdmux[0][4][0]$a$404 [24:1] = { 13'0100000000010 $memory\RAM$rdmux[0][4][0]$a$404 [0] 6'000001 $memory\RAM$rdmux[0][4][0]$a$404 [0] 1'0 $memory\RAM$rdmux[0][4][0]$a$404 [0] $memory\RAM$rdmux[0][4][0]$a$404 [0] }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][5][15]$496:
+      Old ports: A=25'0000000000000000000000000, B=25'0001000000000000000011111, Y=$memory\RAM$rdmux[0][4][7]$b$426
+      New ports: A=1'0, B=1'1, Y=$memory\RAM$rdmux[0][4][7]$b$426 [0]
+      New connections: $memory\RAM$rdmux[0][4][7]$b$426 [24:1] = { 3'000 $memory\RAM$rdmux[0][4][7]$b$426 [0] 16'0000000000000000 $memory\RAM$rdmux[0][4][7]$b$426 [0] $memory\RAM$rdmux[0][4][7]$b$426 [0] $memory\RAM$rdmux[0][4][7]$b$426 [0] $memory\RAM$rdmux[0][4][7]$b$426 [0] }
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][7]$424:
+      Old ports: A=$memory\RAM$rdmux[0][4][7]$a$425, B=$memory\RAM$rdmux[0][4][7]$b$426, Y=$memory\RAM$rdmux[0][3][3]$b$390
+      New ports: A={ $memory\RAM$rdmux[0][4][7]$a$425 [11] $memory\RAM$rdmux[0][4][7]$a$425 [2] 1'1 }, B={ 1'0 $memory\RAM$rdmux[0][4][7]$b$426 [0] $memory\RAM$rdmux[0][4][7]$b$426 [0] }, Y={ $memory\RAM$rdmux[0][3][3]$b$390 [11] $memory\RAM$rdmux[0][3][3]$b$390 [2] $memory\RAM$rdmux[0][3][3]$b$390 [0] }
+      New connections: { $memory\RAM$rdmux[0][3][3]$b$390 [24:12] $memory\RAM$rdmux[0][3][3]$b$390 [10:3] $memory\RAM$rdmux[0][3][3]$b$390 [1] } = { 1'0 $memory\RAM$rdmux[0][3][3]$b$390 [11] 1'0 $memory\RAM$rdmux[0][3][3]$b$390 [2] 7'0000000 $memory\RAM$rdmux[0][3][3]$b$390 [11] 7'0000000 $memory\RAM$rdmux[0][3][3]$b$390 [2] $memory\RAM$rdmux[0][3][3]$b$390 [2] $memory\RAM$rdmux[0][3][3]$b$390 [0] }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][6]$421:
+      Old ports: A=$memory\RAM$rdmux[0][4][6]$a$422, B=$memory\RAM$rdmux[0][4][6]$b$423, Y=$memory\RAM$rdmux[0][3][3]$a$389
+      New ports: A={ 1'1 $memory\RAM$rdmux[0][4][6]$a$422 [11] 2'00 }, B={ $memory\RAM$rdmux[0][4][6]$b$423 [13] 1'0 $memory\RAM$rdmux[0][4][6]$b$423 [2] 1'1 }, Y={ $memory\RAM$rdmux[0][3][3]$a$389 [13] $memory\RAM$rdmux[0][3][3]$a$389 [11] $memory\RAM$rdmux[0][3][3]$a$389 [2] $memory\RAM$rdmux[0][3][3]$a$389 [0] }
+      New connections: { $memory\RAM$rdmux[0][3][3]$a$389 [24:14] $memory\RAM$rdmux[0][3][3]$a$389 [12] $memory\RAM$rdmux[0][3][3]$a$389 [10:3] $memory\RAM$rdmux[0][3][3]$a$389 [1] } = { 1'0 $memory\RAM$rdmux[0][3][3]$a$389 [13] 1'0 $memory\RAM$rdmux[0][3][3]$a$389 [2] 14'00000000000000 $memory\RAM$rdmux[0][3][3]$a$389 [2] $memory\RAM$rdmux[0][3][3]$a$389 [2] 1'1 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][5]$418:
+      Old ports: A=$memory\RAM$rdmux[0][4][5]$a$419, B=$memory\RAM$rdmux[0][4][5]$b$420, Y=$memory\RAM$rdmux[0][3][2]$b$387
+      New ports: A={ $memory\RAM$rdmux[0][4][5]$a$419 [13] 1'0 $memory\RAM$rdmux[0][4][5]$a$419 [1] }, B={ $memory\RAM$rdmux[0][4][5]$b$420 [11] $memory\RAM$rdmux[0][4][5]$b$420 [11] $memory\RAM$rdmux[0][4][5]$b$420 [1] }, Y={ $memory\RAM$rdmux[0][3][2]$b$387 [13] $memory\RAM$rdmux[0][3][2]$b$387 [11] $memory\RAM$rdmux[0][3][2]$b$387 [1] }
+      New connections: { $memory\RAM$rdmux[0][3][2]$b$387 [24:14] $memory\RAM$rdmux[0][3][2]$b$387 [12] $memory\RAM$rdmux[0][3][2]$b$387 [10:2] $memory\RAM$rdmux[0][3][2]$b$387 [0] } = { 1'0 $memory\RAM$rdmux[0][3][2]$b$387 [13] 1'0 $memory\RAM$rdmux[0][3][2]$b$387 [1] 14'00000000000000 $memory\RAM$rdmux[0][3][2]$b$387 [1] $memory\RAM$rdmux[0][3][2]$b$387 [1] $memory\RAM$rdmux[0][3][2]$b$387 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][4]$415:
+      Old ports: A=$memory\RAM$rdmux[0][4][4]$a$416, B=$memory\RAM$rdmux[0][4][4]$b$417, Y=$memory\RAM$rdmux[0][3][2]$a$386
+      New ports: A={ 2'00 $memory\RAM$rdmux[0][4][4]$a$416 [5] $memory\RAM$rdmux[0][4][4]$a$416 [1] }, B={ 1'1 $memory\RAM$rdmux[0][4][4]$b$417 [11] 2'00 }, Y={ $memory\RAM$rdmux[0][3][2]$a$386 [13] $memory\RAM$rdmux[0][3][2]$a$386 [11] $memory\RAM$rdmux[0][3][2]$a$386 [5] $memory\RAM$rdmux[0][3][2]$a$386 [1] }
+      New connections: { $memory\RAM$rdmux[0][3][2]$a$386 [24:14] $memory\RAM$rdmux[0][3][2]$a$386 [12] $memory\RAM$rdmux[0][3][2]$a$386 [10:6] $memory\RAM$rdmux[0][3][2]$a$386 [4:2] $memory\RAM$rdmux[0][3][2]$a$386 [0] } = { 1'0 $memory\RAM$rdmux[0][3][2]$a$386 [13] 1'0 $memory\RAM$rdmux[0][3][2]$a$386 [1] 1'0 $memory\RAM$rdmux[0][3][2]$a$386 [5] 3'000 $memory\RAM$rdmux[0][3][2]$a$386 [5] 2'00 $memory\RAM$rdmux[0][3][2]$a$386 [5] 1'0 $memory\RAM$rdmux[0][3][2]$a$386 [5] 3'000 $memory\RAM$rdmux[0][3][2]$a$386 [1] $memory\RAM$rdmux[0][3][2]$a$386 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][3]$412:
+      Old ports: A=$memory\RAM$rdmux[0][4][3]$a$413, B=$memory\RAM$rdmux[0][4][3]$b$414, Y=$memory\RAM$rdmux[0][3][1]$b$384
+      New ports: A={ $memory\RAM$rdmux[0][4][3]$a$413 [1] $memory\RAM$rdmux[0][4][3]$a$413 [20] 3'110 $memory\RAM$rdmux[0][4][3]$a$413 [1] 1'0 }, B={ $memory\RAM$rdmux[0][4][3]$b$414 [0] 2'00 $memory\RAM$rdmux[0][4][3]$b$414 [5] $memory\RAM$rdmux[0][4][3]$b$414 [5] 1'1 $memory\RAM$rdmux[0][4][3]$b$414 [0] }, Y={ $memory\RAM$rdmux[0][3][1]$b$384 [22] $memory\RAM$rdmux[0][3][1]$b$384 [20] $memory\RAM$rdmux[0][3][1]$b$384 [12:11] $memory\RAM$rdmux[0][3][1]$b$384 [5] $memory\RAM$rdmux[0][3][1]$b$384 [1:0] }
+      New connections: { $memory\RAM$rdmux[0][3][1]$b$384 [24:23] $memory\RAM$rdmux[0][3][1]$b$384 [21] $memory\RAM$rdmux[0][3][1]$b$384 [19:13] $memory\RAM$rdmux[0][3][1]$b$384 [10:6] $memory\RAM$rdmux[0][3][1]$b$384 [4:2] } = { $memory\RAM$rdmux[0][3][1]$b$384 [20] 1'0 $memory\RAM$rdmux[0][3][1]$b$384 [20] $memory\RAM$rdmux[0][3][1]$b$384 [1] 1'0 $memory\RAM$rdmux[0][3][1]$b$384 [0] $memory\RAM$rdmux[0][3][1]$b$384 [5] 1'0 $memory\RAM$rdmux[0][3][1]$b$384 [11] 1'0 $memory\RAM$rdmux[0][3][1]$b$384 [5] $memory\RAM$rdmux[0][3][1]$b$384 [5] 5'00001 $memory\RAM$rdmux[0][3][1]$b$384 [0] }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][2]$409:
+      Old ports: A=$memory\RAM$rdmux[0][4][2]$a$410, B=$memory\RAM$rdmux[0][4][2]$b$411, Y=$memory\RAM$rdmux[0][3][1]$a$383
+      New ports: A={ 1'0 $memory\RAM$rdmux[0][4][2]$a$410 [0] $memory\RAM$rdmux[0][4][2]$a$410 [2] $memory\RAM$rdmux[0][4][2]$a$410 [0] }, B={ $memory\RAM$rdmux[0][4][2]$b$411 [6] 2'10 $memory\RAM$rdmux[0][4][2]$b$411 [0] }, Y={ $memory\RAM$rdmux[0][3][1]$a$383 [6] $memory\RAM$rdmux[0][3][1]$a$383 [3:2] $memory\RAM$rdmux[0][3][1]$a$383 [0] }
+      New connections: { $memory\RAM$rdmux[0][3][1]$a$383 [24:7] $memory\RAM$rdmux[0][3][1]$a$383 [5:4] $memory\RAM$rdmux[0][3][1]$a$383 [1] } = { $memory\RAM$rdmux[0][3][1]$a$383 [2] $memory\RAM$rdmux[0][3][1]$a$383 [6] $memory\RAM$rdmux[0][3][1]$a$383 [3:2] $memory\RAM$rdmux[0][3][1]$a$383 [2] $memory\RAM$rdmux[0][3][1]$a$383 [3] 3'000 $memory\RAM$rdmux[0][3][1]$a$383 [3] 2'10 $memory\RAM$rdmux[0][3][1]$a$383 [3:2] 7'0000000 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][1]$406:
+      Old ports: A=$memory\RAM$rdmux[0][4][1]$a$407, B=$memory\RAM$rdmux[0][4][1]$b$408, Y=$memory\RAM$rdmux[0][3][0]$b$381
+      New ports: A={ 1'1 $memory\RAM$rdmux[0][4][1]$a$407 [3] 2'00 $memory\RAM$rdmux[0][4][1]$a$407 [3:2] 1'0 }, B={ 2'01 $memory\RAM$rdmux[0][4][1]$b$408 [7] 3'100 $memory\RAM$rdmux[0][4][1]$b$408 [1] }, Y={ $memory\RAM$rdmux[0][3][0]$b$381 [20] $memory\RAM$rdmux[0][3][0]$b$381 [13] $memory\RAM$rdmux[0][3][0]$b$381 [7] $memory\RAM$rdmux[0][3][0]$b$381 [5] $memory\RAM$rdmux[0][3][0]$b$381 [3:1] }
+      New connections: { $memory\RAM$rdmux[0][3][0]$b$381 [24:21] $memory\RAM$rdmux[0][3][0]$b$381 [19:14] $memory\RAM$rdmux[0][3][0]$b$381 [12:8] $memory\RAM$rdmux[0][3][0]$b$381 [6] $memory\RAM$rdmux[0][3][0]$b$381 [4] $memory\RAM$rdmux[0][3][0]$b$381 [0] } = { $memory\RAM$rdmux[0][3][0]$b$381 [20] $memory\RAM$rdmux[0][3][0]$b$381 [20] 1'0 $memory\RAM$rdmux[0][3][0]$b$381 [20] 1'0 $memory\RAM$rdmux[0][3][0]$b$381 [5] 3'000 $memory\RAM$rdmux[0][3][0]$b$381 [2] 1'0 $memory\RAM$rdmux[0][3][0]$b$381 [5] $memory\RAM$rdmux[0][3][0]$b$381 [5] 1'0 $memory\RAM$rdmux[0][3][0]$b$381 [1] 3'000 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][0]$403:
+      Old ports: A=$memory\RAM$rdmux[0][4][0]$a$404, B=$memory\RAM$rdmux[0][4][0]$b$405, Y=$memory\RAM$rdmux[0][3][0]$a$380
+      New ports: A={ 2'10 $memory\RAM$rdmux[0][4][0]$a$404 [0] $memory\RAM$rdmux[0][4][0]$a$404 [0] $memory\RAM$rdmux[0][4][0]$a$404 [0] }, B={ 4'0110 $memory\RAM$rdmux[0][4][0]$b$405 [0] }, Y={ $memory\RAM$rdmux[0][3][0]$a$380 [23] $memory\RAM$rdmux[0][3][0]$a$380 [10] $memory\RAM$rdmux[0][3][0]$a$380 [2:0] }
+      New connections: { $memory\RAM$rdmux[0][3][0]$a$380 [24] $memory\RAM$rdmux[0][3][0]$a$380 [22:11] $memory\RAM$rdmux[0][3][0]$a$380 [9:3] } = { 5'00000 $memory\RAM$rdmux[0][3][0]$a$380 [10] 6'000010 $memory\RAM$rdmux[0][3][0]$a$380 [2] 5'00001 $memory\RAM$rdmux[0][3][0]$a$380 [1] 1'0 }
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][3][3]$388:
+      Old ports: A=$memory\RAM$rdmux[0][3][3]$a$389, B=$memory\RAM$rdmux[0][3][3]$b$390, Y=$memory\RAM$rdmux[0][2][1]$b$372
+      New ports: A={ $memory\RAM$rdmux[0][3][3]$a$389 [13] $memory\RAM$rdmux[0][3][3]$a$389 [11] $memory\RAM$rdmux[0][3][3]$a$389 [2] 1'1 $memory\RAM$rdmux[0][3][3]$a$389 [0] }, B={ $memory\RAM$rdmux[0][3][3]$b$390 [11] $memory\RAM$rdmux[0][3][3]$b$390 [11] $memory\RAM$rdmux[0][3][3]$b$390 [2] $memory\RAM$rdmux[0][3][3]$b$390 [0] $memory\RAM$rdmux[0][3][3]$b$390 [0] }, Y={ $memory\RAM$rdmux[0][2][1]$b$372 [13] $memory\RAM$rdmux[0][2][1]$b$372 [11] $memory\RAM$rdmux[0][2][1]$b$372 [2:0] }
+      New connections: { $memory\RAM$rdmux[0][2][1]$b$372 [24:14] $memory\RAM$rdmux[0][2][1]$b$372 [12] $memory\RAM$rdmux[0][2][1]$b$372 [10:3] } = { 1'0 $memory\RAM$rdmux[0][2][1]$b$372 [13] 1'0 $memory\RAM$rdmux[0][2][1]$b$372 [2] 14'00000000000000 $memory\RAM$rdmux[0][2][1]$b$372 [2] $memory\RAM$rdmux[0][2][1]$b$372 [2] }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][3][2]$385:
+      Old ports: A=$memory\RAM$rdmux[0][3][2]$a$386, B=$memory\RAM$rdmux[0][3][2]$b$387, Y=$memory\RAM$rdmux[0][2][1]$a$371
+      New ports: A={ $memory\RAM$rdmux[0][3][2]$a$386 [13] $memory\RAM$rdmux[0][3][2]$a$386 [11] $memory\RAM$rdmux[0][3][2]$a$386 [5] 1'0 $memory\RAM$rdmux[0][3][2]$a$386 [1] 1'0 }, B={ $memory\RAM$rdmux[0][3][2]$b$387 [13] $memory\RAM$rdmux[0][3][2]$b$387 [11] 1'0 $memory\RAM$rdmux[0][3][2]$b$387 [1] $memory\RAM$rdmux[0][3][2]$b$387 [1] 1'1 }, Y={ $memory\RAM$rdmux[0][2][1]$a$371 [13] $memory\RAM$rdmux[0][2][1]$a$371 [11] $memory\RAM$rdmux[0][2][1]$a$371 [5:4] $memory\RAM$rdmux[0][2][1]$a$371 [1:0] }
+      New connections: { $memory\RAM$rdmux[0][2][1]$a$371 [24:14] $memory\RAM$rdmux[0][2][1]$a$371 [12] $memory\RAM$rdmux[0][2][1]$a$371 [10:6] $memory\RAM$rdmux[0][2][1]$a$371 [3:2] } = { 1'0 $memory\RAM$rdmux[0][2][1]$a$371 [13] 1'0 $memory\RAM$rdmux[0][2][1]$a$371 [1] 1'0 $memory\RAM$rdmux[0][2][1]$a$371 [5] 3'000 $memory\RAM$rdmux[0][2][1]$a$371 [5] 2'00 $memory\RAM$rdmux[0][2][1]$a$371 [5] 1'0 $memory\RAM$rdmux[0][2][1]$a$371 [5] 2'00 $memory\RAM$rdmux[0][2][1]$a$371 [1] $memory\RAM$rdmux[0][2][1]$a$371 [1] }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][3][1]$382:
+      Old ports: A=$memory\RAM$rdmux[0][3][1]$a$383, B=$memory\RAM$rdmux[0][3][1]$b$384, Y=$memory\RAM$rdmux[0][2][0]$b$369
+      New ports: A={ $memory\RAM$rdmux[0][3][1]$a$383 [3:2] $memory\RAM$rdmux[0][3][1]$a$383 [3] 1'0 $memory\RAM$rdmux[0][3][1]$a$383 [3] 1'1 $memory\RAM$rdmux[0][3][1]$a$383 [3:2] $memory\RAM$rdmux[0][3][1]$a$383 [6] 1'0 $memory\RAM$rdmux[0][3][1]$a$383 [3:2] 1'0 $memory\RAM$rdmux[0][3][1]$a$383 [0] }, B={ $memory\RAM$rdmux[0][3][1]$b$384 [22] $memory\RAM$rdmux[0][3][1]$b$384 [20] $memory\RAM$rdmux[0][3][1]$b$384 [1:0] 1'0 $memory\RAM$rdmux[0][3][1]$b$384 [11] $memory\RAM$rdmux[0][3][1]$b$384 [12:11] 1'0 $memory\RAM$rdmux[0][3][1]$b$384 [5] 1'1 $memory\RAM$rdmux[0][3][1]$b$384 [0] $memory\RAM$rdmux[0][3][1]$b$384 [1:0] }, Y={ $memory\RAM$rdmux[0][2][0]$b$369 [22] $memory\RAM$rdmux[0][2][0]$b$369 [20:19] $memory\RAM$rdmux[0][2][0]$b$369 [17] $memory\RAM$rdmux[0][2][0]$b$369 [15:14] $memory\RAM$rdmux[0][2][0]$b$369 [12:11] $memory\RAM$rdmux[0][2][0]$b$369 [6:5] $memory\RAM$rdmux[0][2][0]$b$369 [3:0] }
+      New connections: { $memory\RAM$rdmux[0][2][0]$b$369 [24:23] $memory\RAM$rdmux[0][2][0]$b$369 [21] $memory\RAM$rdmux[0][2][0]$b$369 [18] $memory\RAM$rdmux[0][2][0]$b$369 [16] $memory\RAM$rdmux[0][2][0]$b$369 [13] $memory\RAM$rdmux[0][2][0]$b$369 [10:7] $memory\RAM$rdmux[0][2][0]$b$369 [4] } = { $memory\RAM$rdmux[0][2][0]$b$369 [20] $memory\RAM$rdmux[0][2][0]$b$369 [6] $memory\RAM$rdmux[0][2][0]$b$369 [20] 1'0 $memory\RAM$rdmux[0][2][0]$b$369 [5] 1'0 $memory\RAM$rdmux[0][2][0]$b$369 [5] $memory\RAM$rdmux[0][2][0]$b$369 [5] 3'000 }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][3][0]$379:
+      Old ports: A=$memory\RAM$rdmux[0][3][0]$a$380, B=$memory\RAM$rdmux[0][3][0]$b$381, Y=$memory\RAM$rdmux[0][2][0]$a$368
+      New ports: A={ $memory\RAM$rdmux[0][3][0]$a$380 [23] 3'001 $memory\RAM$rdmux[0][3][0]$a$380 [2] $memory\RAM$rdmux[0][3][0]$a$380 [10] 3'001 $memory\RAM$rdmux[0][3][0]$a$380 [1] 1'0 $memory\RAM$rdmux[0][3][0]$a$380 [2:0] }, B={ $memory\RAM$rdmux[0][3][0]$b$381 [20] $memory\RAM$rdmux[0][3][0]$b$381 [20] $memory\RAM$rdmux[0][3][0]$b$381 [2] $memory\RAM$rdmux[0][3][0]$b$381 [13] $memory\RAM$rdmux[0][3][0]$b$381 [5] $memory\RAM$rdmux[0][3][0]$b$381 [5] $memory\RAM$rdmux[0][3][0]$b$381 [1] $memory\RAM$rdmux[0][3][0]$b$381 [7] $memory\RAM$rdmux[0][3][0]$b$381 [5] 1'0 $memory\RAM$rdmux[0][3][0]$b$381 [3:1] 1'0 }, Y={ $memory\RAM$rdmux[0][2][0]$a$368 [23] $memory\RAM$rdmux[0][2][0]$a$368 [20] $memory\RAM$rdmux[0][2][0]$a$368 [14:13] $memory\RAM$rdmux[0][2][0]$a$368 [11:10] $memory\RAM$rdmux[0][2][0]$a$368 [8:7] $memory\RAM$rdmux[0][2][0]$a$368 [5:0] }
+      New connections: { $memory\RAM$rdmux[0][2][0]$a$368 [24] $memory\RAM$rdmux[0][2][0]$a$368 [22:21] $memory\RAM$rdmux[0][2][0]$a$368 [19:15] $memory\RAM$rdmux[0][2][0]$a$368 [12] $memory\RAM$rdmux[0][2][0]$a$368 [9] $memory\RAM$rdmux[0][2][0]$a$368 [6] } = { $memory\RAM$rdmux[0][2][0]$a$368 [20] 1'0 $memory\RAM$rdmux[0][2][0]$a$368 [20] 1'0 $memory\RAM$rdmux[0][2][0]$a$368 [10] 6'000000 }
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][2][1]$370:
+      Old ports: A=$memory\RAM$rdmux[0][2][1]$a$371, B=$memory\RAM$rdmux[0][2][1]$b$372, Y=$memory\RAM$rdmux[0][1][0]$b$363
+      New ports: A={ $memory\RAM$rdmux[0][2][1]$a$371 [13] $memory\RAM$rdmux[0][2][1]$a$371 [11] $memory\RAM$rdmux[0][2][1]$a$371 [5:4] $memory\RAM$rdmux[0][2][1]$a$371 [1] $memory\RAM$rdmux[0][2][1]$a$371 [1:0] }, B={ $memory\RAM$rdmux[0][2][1]$b$372 [13] $memory\RAM$rdmux[0][2][1]$b$372 [11] 1'0 $memory\RAM$rdmux[0][2][1]$b$372 [2] $memory\RAM$rdmux[0][2][1]$b$372 [2:0] }, Y={ $memory\RAM$rdmux[0][1][0]$b$363 [13] $memory\RAM$rdmux[0][1][0]$b$363 [11] $memory\RAM$rdmux[0][1][0]$b$363 [5:4] $memory\RAM$rdmux[0][1][0]$b$363 [2:0] }
+      New connections: { $memory\RAM$rdmux[0][1][0]$b$363 [24:14] $memory\RAM$rdmux[0][1][0]$b$363 [12] $memory\RAM$rdmux[0][1][0]$b$363 [10:6] $memory\RAM$rdmux[0][1][0]$b$363 [3] } = { 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [13] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [2] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [5] 3'000 $memory\RAM$rdmux[0][1][0]$b$363 [5] 2'00 $memory\RAM$rdmux[0][1][0]$b$363 [5] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [5] 2'00 $memory\RAM$rdmux[0][1][0]$b$363 [2] }
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][2][0]$367:
+      Old ports: A=$memory\RAM$rdmux[0][2][0]$a$368, B=$memory\RAM$rdmux[0][2][0]$b$369, Y=$memory\RAM$rdmux[0][1][0]$a$362
+      New ports: A={ $memory\RAM$rdmux[0][2][0]$a$368 [23] 1'0 $memory\RAM$rdmux[0][2][0]$a$368 [20] 1'0 $memory\RAM$rdmux[0][2][0]$a$368 [10] 2'00 $memory\RAM$rdmux[0][2][0]$a$368 [14:13] 1'0 $memory\RAM$rdmux[0][2][0]$a$368 [11:10] 1'0 $memory\RAM$rdmux[0][2][0]$a$368 [8:7] 1'0 $memory\RAM$rdmux[0][2][0]$a$368 [5:0] }, B={ $memory\RAM$rdmux[0][2][0]$b$369 [6] $memory\RAM$rdmux[0][2][0]$b$369 [22] $memory\RAM$rdmux[0][2][0]$b$369 [20:19] 1'0 $memory\RAM$rdmux[0][2][0]$b$369 [17] $memory\RAM$rdmux[0][2][0]$b$369 [15:14] 1'0 $memory\RAM$rdmux[0][2][0]$b$369 [12:11] $memory\RAM$rdmux[0][2][0]$b$369 [5] $memory\RAM$rdmux[0][2][0]$b$369 [5] 2'00 $memory\RAM$rdmux[0][2][0]$b$369 [6:5] 1'0 $memory\RAM$rdmux[0][2][0]$b$369 [3:0] }, Y={ $memory\RAM$rdmux[0][1][0]$a$362 [23:22] $memory\RAM$rdmux[0][1][0]$a$362 [20:17] $memory\RAM$rdmux[0][1][0]$a$362 [15:0] }
+      New connections: { $memory\RAM$rdmux[0][1][0]$a$362 [24] $memory\RAM$rdmux[0][1][0]$a$362 [21] $memory\RAM$rdmux[0][1][0]$a$362 [16] } = { $memory\RAM$rdmux[0][1][0]$a$362 [20] $memory\RAM$rdmux[0][1][0]$a$362 [20] $memory\RAM$rdmux[0][1][0]$a$362 [9] }
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][1][0]$361:
+      Old ports: A=$memory\RAM$rdmux[0][1][0]$a$362, B=$memory\RAM$rdmux[0][1][0]$b$363, Y=$memory\RAM$rdmux[0][0][0]$a$359
+      New ports: A={ $memory\RAM$rdmux[0][1][0]$a$362 [23:22] $memory\RAM$rdmux[0][1][0]$a$362 [20] $memory\RAM$rdmux[0][1][0]$a$362 [20:17] $memory\RAM$rdmux[0][1][0]$a$362 [15:0] }, B={ $memory\RAM$rdmux[0][1][0]$b$363 [13] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [2] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [5] 2'00 $memory\RAM$rdmux[0][1][0]$b$363 [5] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [13] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [11] $memory\RAM$rdmux[0][1][0]$b$363 [5] 1'0 $memory\RAM$rdmux[0][1][0]$b$363 [5] 2'00 $memory\RAM$rdmux[0][1][0]$b$363 [5:4] $memory\RAM$rdmux[0][1][0]$b$363 [2] $memory\RAM$rdmux[0][1][0]$b$363 [2:0] }, Y={ $memory\RAM$rdmux[0][0][0]$a$359 [23:17] $memory\RAM$rdmux[0][0][0]$a$359 [15:0] }
+      New connections: { $memory\RAM$rdmux[0][0][0]$a$359 [24] $memory\RAM$rdmux[0][0][0]$a$359 [16] } = { $memory\RAM$rdmux[0][0][0]$a$359 [20] $memory\RAM$rdmux[0][0][0]$a$359 [9] }
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][0][0]$358:
+      Old ports: A=$memory\RAM$rdmux[0][0][0]$a$359, B=25'0000000000000000000000000, Y={ \rd [31] \rd [29:19] \rd [17:15] \rd [13:11] \rd [6:0] }
+      New ports: A={ $memory\RAM$rdmux[0][0][0]$a$359 [23:17] $memory\RAM$rdmux[0][0][0]$a$359 [15:0] }, B=23'00000000000000000000000, Y={ \rd [29:23] \rd [21:19] \rd [17:15] \rd [13:11] \rd [6:0] }
+      New connections: { \rd [31] \rd [22] } = { \rd [26] \rd [13] }
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 44 changes.
+
+15.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 5 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 10 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 32 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 19 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+<suppressed ~39 debug messages>
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 18 cells.
+
+15.19.6. Executing OPT_SHARE pass.
+
+15.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 0 unused cells and 129 unused wires.
+<suppressed ~2 debug messages>
+
+15.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+<suppressed ~1 debug messages>
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+15.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][0]$403:
+      Old ports: A={ 2'10 $memory\RAM$rdmux[0][4][0]$a$404 [0] $memory\RAM$rdmux[0][4][0]$a$404 [0] $memory\RAM$rdmux[0][4][0]$a$404 [0] }, B={ 4'0110 $memory\RAM$rdmux[0][4][0]$a$404 [0] }, Y={ $memory\RAM$rdmux[0][3][0]$a$380 [23] $memory\RAM$rdmux[0][3][0]$a$380 [10] $memory\RAM$rdmux[0][3][0]$a$380 [2:0] }
+      New ports: A={ 2'10 \a [0] \a [0] }, B=4'0110, Y={ $memory\RAM$rdmux[0][3][0]$a$380 [23] $memory\RAM$rdmux[0][3][0]$a$380 [10] $memory\RAM$rdmux[0][3][0]$a$380 [2:1] }
+      New connections: $memory\RAM$rdmux[0][3][0]$a$380 [0] = \a [0]
+    Consolidated identical input bits for $mux cell $memory\RAM$rdmux[0][4][3]$412:
+      Old ports: A={ $memory\RAM$rdmux[0][4][1]$b$408 [1] $memory\RAM$rdmux[0][4][1]$b$408 [7] 3'110 $memory\RAM$rdmux[0][4][1]$b$408 [1] 1'0 }, B={ $memory\RAM$rdmux[0][4][1]$b$408 [1] 2'00 $memory\RAM$rdmux[0][4][1]$b$408 [7] $memory\RAM$rdmux[0][4][1]$b$408 [7] 1'1 $memory\RAM$rdmux[0][4][1]$b$408 [1] }, Y={ $memory\RAM$rdmux[0][3][1]$b$384 [22] $memory\RAM$rdmux[0][3][1]$b$384 [20] $memory\RAM$rdmux[0][3][1]$b$384 [12:11] $memory\RAM$rdmux[0][3][1]$b$384 [5] $memory\RAM$rdmux[0][3][1]$b$384 [1:0] }
+      New ports: A={ $memory\RAM$rdmux[0][4][1]$b$408 [7] 3'110 $memory\RAM$rdmux[0][4][1]$b$408 [1] 1'0 }, B={ 2'00 $memory\RAM$rdmux[0][4][1]$b$408 [7] $memory\RAM$rdmux[0][4][1]$b$408 [7] 1'1 $memory\RAM$rdmux[0][4][1]$b$408 [1] }, Y={ $memory\RAM$rdmux[0][3][1]$b$384 [20] $memory\RAM$rdmux[0][3][1]$b$384 [12:11] $memory\RAM$rdmux[0][3][1]$b$384 [5] $memory\RAM$rdmux[0][3][1]$b$384 [1:0] }
+      New connections: $memory\RAM$rdmux[0][3][1]$b$384 [22] = $memory\RAM$rdmux[0][4][1]$b$408 [1]
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 2 changes.
+
+15.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 5 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 18 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.19.14. Executing OPT_SHARE pass.
+
+15.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+15.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e5_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \pc_inc..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+15.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \lab4_e5_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+  Optimizing cells in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+  Optimizing cells in module \adder.
+  Optimizing cells in module \pc_inc.
+Performed a total of 0 changes.
+
+15.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 14 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 5 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 18 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 1 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.19.22. Executing OPT_SHARE pass.
+
+15.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+
+15.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+15.20. Executing TECHMAP pass (map to technology primitives).
+
+15.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+15.20.2. Continuing TECHMAP pass.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$a8151eed7df109f18d5adf1169b40bb7b9e884a8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $adffe.
+No more expansions possible.
+<suppressed ~676 debug messages>
+
+15.21. Executing OPT pass (performing simple optimizations).
+
+15.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+<suppressed ~275 debug messages>
+Optimizing module hex7seg.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+<suppressed ~9 debug messages>
+Optimizing module adder.
+<suppressed ~132 debug messages>
+Optimizing module pc_inc.
+
+15.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 32 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 45 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 193 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 174 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+<suppressed ~57 debug messages>
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 39 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 34 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 32 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 144 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 126 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 120 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+<suppressed ~72 debug messages>
+Finding identical cells in module `\adder'.
+Computing hashes of 267 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 50 cells.
+
+15.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 57 unused cells and 165 unused wires.
+<suppressed ~61 debug messages>
+
+15.21.5. Finished fast OPT passes.
+
+15.22. Executing ABC pass (technology mapping using ABC).
+
+15.22.1. Summary of detected clock domains:
+  220 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.2. Extracting gate netlist of module `\adder' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.3. Summary of detected clock domains:
+  164 cells in clk=\clk, en={ }, arst=!\rst_n, srst={ }
+
+15.22.3.1. Executed ABC.
+Extracted 220 gates and 284 wires to a netlist network with 64 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       28
+ABC RESULTS:              NAND cells:       73
+ABC RESULTS:                OR cells:       10
+ABC RESULTS:              XNOR cells:       12
+ABC RESULTS:               XOR cells:       41
+ABC RESULTS:        internal signals:      188
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+15.22.4. Extracting gate netlist of module `$paramod\tick_gen\N=s32'00000010111110101111000010000000' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by !\rst_n
+
+15.22.5. Summary of detected clock domains:
+  120 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.5.1. Executed ABC.
+Extracted 137 gates and 164 wires to a netlist network with 26 inputs and 27 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       56
+ABC RESULTS:            ANDNOT cells:        6
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:       21
+ABC RESULTS:        internal signals:      111
+ABC RESULTS:           input signals:       26
+ABC RESULTS:          output signals:       27
+Removing temp directory.
+
+15.22.6. Extracting gate netlist of module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.7. Summary of detected clock domains:
+  45 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.7.1. Executed ABC.
+Extracted 120 gates and 128 wires to a netlist network with 6 inputs and 23 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.7.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       22
+ABC RESULTS:            ANDNOT cells:       17
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:       47
+ABC RESULTS:               NOR cells:       11
+ABC RESULTS:                OR cells:       14
+ABC RESULTS:             ORNOT cells:       10
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       99
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+
+15.22.8. Extracting gate netlist of module `\lab4_e5_top' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.9. Summary of detected clock domains:
+  32 cells in clk=\clk, en=\en, arst=\reset, srst={ }
+
+15.22.9.1. Executed ABC.
+Extracted 34 gates and 103 wires to a netlist network with 69 inputs and 34 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:       33
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       69
+ABC RESULTS:          output signals:       34
+Removing temp directory.
+
+15.22.10. Extracting gate netlist of module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \en, asynchronously reset by \reset
+
+15.22.11. Summary of detected clock domains:
+  32 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.11.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+15.22.12. Extracting gate netlist of module `\hex7seg' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.13. Summary of detected clock domains:
+  5 cells in clk=\clk, en={ }, arst=!\rst_n, srst={ }
+
+15.22.13.1. Executed ABC.
+Extracted 32 gates and 38 wires to a netlist network with 4 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.13.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:       15
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       27
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+15.22.14. Extracting gate netlist of module `\key_pulse' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by !\rst_n
+
+15.22.15. Summary of detected clock domains:
+  2 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.15.1. Executed ABC.
+Extracted 2 gates and 4 wires to a netlist network with 2 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.15.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+15.22.16. Extracting gate netlist of module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.17. Summary of detected clock domains:
+  2 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.17.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+15.22.18. Extracting gate netlist of module `\pc_inc' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.18.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+15.23. Executing OPT pass (performing simple optimizations).
+
+15.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module lab4_e5_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\tick_gen\N=s32'00000010111110101111000010000000.
+Optimizing module hex7seg.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch.
+Optimizing module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem.
+Optimizing module adder.
+Optimizing module pc_inc.
+
+15.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 32 cells of `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\flopenr\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\lab4_e5_top'.
+Computing hashes of 45 cells of `\lab4_e5_top'.
+Finding duplicate cells in `\lab4_e5_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Computing hashes of 124 cells of `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding duplicate cells in `$paramod\tick_gen\N=s32'00000010111110101111000010000000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 41 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Computing hashes of 2 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch'.
+Finding identical cells in module `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Computing hashes of 124 cells of `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding duplicate cells in `$paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem'.
+Finding identical cells in module `\adder'.
+Computing hashes of 164 cells of `\adder'.
+Finding duplicate cells in `\adder'.
+Finding identical cells in module `\pc_inc'.
+Computing hashes of 2 cells of `\pc_inc'.
+Finding duplicate cells in `\pc_inc'.
+Removed a total of 0 cells.
+
+15.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lab4_e5_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\tick_gen\N=s32'00000010111110101111000010000000..
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch..
+Finding unused cells or wires in module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem..
+Finding unused cells or wires in module \adder..
+Finding unused cells or wires in module \pc_inc..
+Removed 0 unused cells and 458 unused wires.
+<suppressed ~6 debug messages>
+
+15.23.5. Finished fast OPT passes.
+
+15.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `lab4_e5_top'. Setting top module to lab4_e5_top.
+
+15.24.1. Analyzing design hierarchy..
+Top module:  \lab4_e5_top
+Used module:     \hex7seg
+Used module:     $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+Used module:         $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+Used module:         \pc_inc
+Used module:             \adder
+Used module:             $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+Used module:     $paramod\tick_gen\N=s32'00000010111110101111000010000000
+Used module:     \key_pulse
+
+15.24.2. Analyzing design hierarchy..
+Top module:  \lab4_e5_top
+Used module:     \hex7seg
+Used module:     $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+Used module:         $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+Used module:         \pc_inc
+Used module:             \adder
+Used module:             $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+Used module:     $paramod\tick_gen\N=s32'00000010111110101111000010000000
+Used module:     \key_pulse
+Removed 0 unused modules.
+
+15.25. Printing statistics.
+
+=== $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       67 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+       32 cells
+       32   $_DFFE_PP0P_
+
+=== lab4_e5_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       20 wires
+      206 wire bits
+       19 public wires
+      205 public wire bits
+       13 ports
+      106 port bits
+       34 cells
+       33   $_MUX_
+        1   $_NOT_
+       11 submodules
+        1   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+        1   $paramod\tick_gen\N=s32'00000010111110101111000010000000
+        8   hex7seg
+        1   key_pulse
+
+=== key_pulse ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+        8 wire bits
+        8 public wires
+        8 public wire bits
+        5 ports
+        5 port bits
+        5 cells
+        1   $_ANDNOT_
+        3   $_DFF_PN1_
+        1   $_NOT_
+
+=== $paramod\tick_gen\N=s32'00000010111110101111000010000000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       76 wires
+      126 wire bits
+        4 public wires
+       29 public wire bits
+        3 ports
+        3 port bits
+      124 cells
+        6   $_ANDNOT_
+       56   $_AND_
+       27   $_DFF_PN0_
+        4   $_NAND_
+        5   $_NOR_
+        2   $_NOT_
+        1   $_OR_
+        2   $_XNOR_
+       21   $_XOR_
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+       45 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       41 cells
+        2   $_ANDNOT_
+        8   $_AND_
+        2   $_MUX_
+       15   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+        7   $_OR_
+
+=== $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       99 wire bits
+        6 public wires
+       99 public wire bits
+        5 ports
+       67 port bits
+        2 submodules
+        1   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+        1   pc_inc
+
+=== $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      103 wires
+      139 wire bits
+        2 public wires
+       38 public wire bits
+        2 ports
+       38 port bits
+      124 cells
+       17   $_ANDNOT_
+       22   $_AND_
+        2   $_MUX_
+       47   $_NAND_
+       11   $_NOR_
+       10   $_ORNOT_
+       14   $_OR_
+        1   $_XNOR_
+
+=== adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      135 wires
+      228 wire bits
+        3 public wires
+       96 public wire bits
+        3 ports
+       96 port bits
+      164 cells
+       28   $_AND_
+       73   $_NAND_
+       10   $_OR_
+       12   $_XNOR_
+       41   $_XOR_
+
+=== pc_inc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       67 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+        2 submodules
+        1   $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+        1   adder
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      811 lab4_e5_top
+      124   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+       32     $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+      164     adder
+      124 $paramod\tick_gen\N=s32'00000010111110101111000010000000
+       41 hex7seg
+        5 key_pulse
+
+        +----------Count including submodules.
+        | 
+      646 wires
+     1300 wire bits
+       68 public wires
+      697 public wire bits
+       57 ports
+      537 port bits
+        - memories
+        - memory bits
+        - processes
+      811 cells
+       40   $_ANDNOT_
+      170   $_AND_
+       32   $_DFFE_PP0P_
+       27   $_DFF_PN0_
+        3   $_DFF_PN1_
+       51   $_MUX_
+      244   $_NAND_
+       32   $_NOR_
+       12   $_NOT_
+       42   $_ORNOT_
+       81   $_OR_
+       15   $_XNOR_
+       62   $_XOR_
+       11 submodules
+        1   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+        1   $paramod\tick_gen\N=s32'00000010111110101111000010000000
+        8   hex7seg
+        1   key_pulse
+
+15.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000...
+Checking module lab4_e5_top...
+Checking module key_pulse...
+Checking module $paramod\tick_gen\N=s32'00000010111110101111000010000000...
+Checking module hex7seg...
+Checking module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch...
+Checking module $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem...
+Checking module adder...
+Checking module pc_inc...
+Found and reported 0 problems.
+
+16. Printing statistics.
+
+=== $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       67 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+       32 cells
+       32   $_DFFE_PP0P_
+
+=== lab4_e5_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       20 wires
+      206 wire bits
+       19 public wires
+      205 public wire bits
+       13 ports
+      106 port bits
+       34 cells
+       33   $_MUX_
+        1   $_NOT_
+       11 submodules
+        1   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+        1   $paramod\tick_gen\N=s32'00000010111110101111000010000000
+        8   hex7seg
+        1   key_pulse
+
+=== key_pulse ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+        8 wire bits
+        8 public wires
+        8 public wire bits
+        5 ports
+        5 port bits
+        5 cells
+        1   $_ANDNOT_
+        3   $_DFF_PN1_
+        1   $_NOT_
+
+=== $paramod\tick_gen\N=s32'00000010111110101111000010000000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       76 wires
+      126 wire bits
+        4 public wires
+       29 public wire bits
+        3 ports
+        3 port bits
+      124 cells
+        6   $_ANDNOT_
+       56   $_AND_
+       27   $_DFF_PN0_
+        4   $_NAND_
+        5   $_NOR_
+        2   $_NOT_
+        1   $_OR_
+        2   $_XNOR_
+       21   $_XOR_
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+       45 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       41 cells
+        2   $_ANDNOT_
+        8   $_AND_
+        2   $_MUX_
+       15   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+        7   $_OR_
+
+=== $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       99 wire bits
+        6 public wires
+       99 public wire bits
+        5 ports
+       67 port bits
+        2 submodules
+        1   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+        1   pc_inc
+
+=== $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      103 wires
+      139 wire bits
+        2 public wires
+       38 public wire bits
+        2 ports
+       38 port bits
+      124 cells
+       17   $_ANDNOT_
+       22   $_AND_
+        2   $_MUX_
+       47   $_NAND_
+       11   $_NOR_
+       10   $_ORNOT_
+       14   $_OR_
+        1   $_XNOR_
+
+=== adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      135 wires
+      228 wire bits
+        3 public wires
+       96 public wire bits
+        3 ports
+       96 port bits
+      164 cells
+       28   $_AND_
+       73   $_NAND_
+       10   $_OR_
+       12   $_XNOR_
+       41   $_XOR_
+
+=== pc_inc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       67 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+        2 submodules
+        1   $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+        1   adder
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      811 lab4_e5_top
+      124   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\imem
+       32     $paramod\flopenr\WIDTH=s32'00000000000000000000000000100000
+      164     adder
+      124 $paramod\tick_gen\N=s32'00000010111110101111000010000000
+       41 hex7seg
+        5 key_pulse
+
+        +----------Count including submodules.
+        | 
+      646 wires
+     1300 wire bits
+       68 public wires
+      697 public wire bits
+       57 ports
+      537 port bits
+        - memories
+        - memory bits
+        - processes
+      811 cells
+       40   $_ANDNOT_
+      170   $_AND_
+       32   $_DFFE_PP0P_
+       27   $_DFF_PN0_
+        3   $_DFF_PN1_
+       51   $_MUX_
+      244   $_NAND_
+       32   $_NOR_
+       12   $_NOT_
+       42   $_ORNOT_
+       81   $_OR_
+       15   $_XNOR_
+       62   $_XOR_
+       11 submodules
+        1   $paramod$b45a6d44aae1d841a174329d2c58c5df64f41735\fetch
+        1   $paramod\tick_gen\N=s32'00000010111110101111000010000000
+        8   hex7seg
+        1   key_pulse
+
+End of script. Logfile hash: 93a12897f3, time: 0.44s, user: 0.45s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 63% 1x abc (0 sec), 7% 16x read_verilog (0 sec), ...

@@ -1,0 +1,1174 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `e8.ys' --
+
+1. Executing Verilog-2005 frontend: ../rtl/mux2.v
+Parsing Verilog input from `../rtl/mux2.v' to AST representation.
+Generating RTLIL representation for module `\mux2'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../rtl/adder.v
+Parsing Verilog input from `../rtl/adder.v' to AST representation.
+Generating RTLIL representation for module `\adder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: ../rtl/sl2.v
+Parsing Verilog input from `../rtl/sl2.v' to AST representation.
+Generating RTLIL representation for module `\sl2'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: ../rtl/signext.v
+Parsing Verilog input from `../rtl/signext.v' to AST representation.
+Generating RTLIL representation for module `\signext'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: ../rtl/flopenr.v
+Parsing Verilog input from `../rtl/flopenr.v' to AST representation.
+Generating RTLIL representation for module `\flopenr'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ../rtl/regfile.v
+Parsing Verilog input from `../rtl/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: ../rtl/alu.v
+Parsing Verilog input from `../rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: ../rtl/imem.v
+Parsing Verilog input from `../rtl/imem.v' to AST representation.
+Generating RTLIL representation for module `\imem'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: ../rtl/dmem.v
+Parsing Verilog input from `../rtl/dmem.v' to AST representation.
+Generating RTLIL representation for module `\dmem'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: ../rtl/pc_inc.v
+Parsing Verilog input from `../rtl/pc_inc.v' to AST representation.
+Generating RTLIL representation for module `\pc_inc'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: ../rtl/fetch.v
+Parsing Verilog input from `../rtl/fetch.v' to AST representation.
+Generating RTLIL representation for module `\fetch'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: ../rtl/rtype_dp.v
+Parsing Verilog input from `../rtl/rtype_dp.v' to AST representation.
+Generating RTLIL representation for module `\rtype_dp'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: ../board/lab4_board.v
+Parsing Verilog input from `../board/lab4_board.v' to AST representation.
+Generating RTLIL representation for module `\hex7seg'.
+Generating RTLIL representation for module `\tick_gen'.
+Generating RTLIL representation for module `\key_pulse'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: ../board/lab4_e8_top.v
+Parsing Verilog input from `../board/lab4_e8_top.v' to AST representation.
+Generating RTLIL representation for module `\lab4_e8_top'.
+Successfully finished Verilog frontend.
+
+15. Executing SYNTH pass.
+
+15.1. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1.1. Analyzing design hierarchy..
+Top module:  \lab4_e8_top
+Used module:     \hex7seg
+Used module:     \alu
+
+15.1.2. Analyzing design hierarchy..
+Top module:  \lab4_e8_top
+Used module:     \hex7seg
+Used module:     \alu
+Removing unused module `\key_pulse'.
+Removing unused module `\tick_gen'.
+Removing unused module `\rtype_dp'.
+Removing unused module `\fetch'.
+Removing unused module `\pc_inc'.
+Removing unused module `\dmem'.
+Removing unused module `\imem'.
+Removing unused module `\regfile'.
+Removing unused module `\flopenr'.
+Removing unused module `\signext'.
+Removing unused module `\sl2'.
+Removing unused module `\adder'.
+Removing unused module `\mux2'.
+Removed 13 unused modules.
+
+15.2. Executing PROC pass (convert processes to netlists).
+
+15.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+15.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$../board/lab4_board.v:9$240 in module hex7seg.
+Removed 1 dead cases from process $proc$../rtl/alu.v:17$28 in module alu.
+Marked 1 switch rules as full_case in process $proc$../rtl/alu.v:17$28 in module alu.
+Removed a total of 1 dead cases.
+
+15.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+15.2.4. Executing PROC_INIT pass (extract init attributes).
+
+15.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+15.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~1 debug messages>
+
+15.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+     1/1: $1\seg[6:0]
+Creating decoders for process `\alu.$proc$../rtl/alu.v:17$28'.
+     1/1: $1\result[31:0]
+
+15.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\hex7seg.\seg' from process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+No latch inferred for signal `\alu.\result' from process `\alu.$proc$../rtl/alu.v:17$28'.
+
+15.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+15.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+15.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+Removing empty process `hex7seg.$proc$../board/lab4_board.v:9$240'.
+Found and cleaned up 1 empty switch in `\alu.$proc$../rtl/alu.v:17$28'.
+Removing empty process `alu.$proc$../rtl/alu.v:17$28'.
+Cleaned up 2 empty switches.
+
+15.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+<suppressed ~2 debug messages>
+
+15.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.4. Executing CHECK pass (checking for obvious problems).
+Checking module hex7seg...
+Checking module lab4_e8_top...
+Checking module alu...
+Found and reported 0 problems.
+
+15.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~3 debug messages>
+
+15.6. Executing OPT pass (performing simple optimizations).
+
+15.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e8_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \lab4_e8_top.
+  Optimizing cells in module \alu.
+Performed a total of 0 changes.
+
+15.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+15.7. Executing FSM pass (extract and optimize FSM).
+
+15.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+15.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+15.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+15.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+15.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+15.8. Executing OPT pass (performing simple optimizations).
+
+15.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e8_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \lab4_e8_top.
+  Optimizing cells in module \alu.
+Performed a total of 0 changes.
+
+15.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+15.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port hex7seg.$auto$mem.cc:351:emit$254 ($auto$proc_rom.cc:155:do_switch$252).
+Removed top 1 bits (of 2) from port B of cell alu.$procmux$259_CMP0 ($eq).
+
+15.10. Executing PEEPOPT pass (run peephole optimizers).
+
+15.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module hex7seg:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module lab4_e8_top:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module alu:
+  creating $macc model for $add$../rtl/alu.v:15$24 ($add).
+  creating $macc model for $add$../rtl/alu.v:15$23 ($add).
+  merging $macc model for $add$../rtl/alu.v:15$23 into $add$../rtl/alu.v:15$24.
+  creating $alu model for $macc $add$../rtl/alu.v:15$24.
+  creating $alu cell for $add$../rtl/alu.v:15$24: $auto$alumacc.cc:578:replace_alu$261
+  created 1 $alu and 0 $macc cells.
+
+15.13. Executing SHARE pass (SAT-based resource sharing).
+
+15.14. Executing OPT pass (performing simple optimizations).
+
+15.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e8_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \lab4_e8_top.
+  Optimizing cells in module \alu.
+Performed a total of 0 changes.
+
+15.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+15.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e8_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+15.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \lab4_e8_top.
+  Optimizing cells in module \alu.
+Performed a total of 0 changes.
+
+15.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 15 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+15.15. Executing MEMORY pass.
+
+15.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+15.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+15.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+15.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+15.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$252'[0] in module `\hex7seg':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$252'[0] in module `\hex7seg':
+    no address FF found.
+
+15.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+15.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+15.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+15.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.17. Executing OPT pass (performing simple optimizations).
+
+15.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+<suppressed ~1 debug messages>
+
+15.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 1 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 15 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+15.17.5. Finished fast OPT passes.
+
+15.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$252 in module \hex7seg:
+  created 16 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+15.19. Executing OPT pass (performing simple optimizations).
+
+15.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lab4_e8_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+15.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][6]$305:
+      Old ports: A=7'1000110, B=7'0100001, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285 [6:2] = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285 [1:0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][5]$302:
+      Old ports: A=7'0001000, B=7'0000011, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283 [2:1] } = { 4'0000 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][4]$299:
+      Old ports: A=7'0000000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$282
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$282 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$282 [6:5] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$282 [3:0] } = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][3]$296:
+      Old ports: A=7'0000010, B=7'1111000, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [2] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [3] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][2]$293:
+      Old ports: A=7'0011001, B=7'0010010, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$279
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$279 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$279 [6:2] = { 3'001 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$279 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][1]$290:
+      Old ports: A=7'0100100, B=7'0110000, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277 [4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277 [6:5] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277 [1:0] } = 5'01000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][0]$287:
+      Old ports: A=7'1000000, B=7'1111001, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [6:1] = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][3][7]$308:
+      Old ports: A=7'0000110, B=7'0001110, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$286
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$286 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$286 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$286 [2:0] } = 6'000110
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$284:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$286, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$a$285 [1:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][3]$b$286 [3] 2'10 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274 [6] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274 [5:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$b$274 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$281:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$282, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$273
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$a$282 [4] 2'00 }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][2]$b$283 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$273 [4:3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$273 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$273 [6:5] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$273 [2:1] } = { 3'000 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][1]$a$273 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$278:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$279, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$271
+      New ports: A={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$279 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$a$279 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][1]$b$280 [1] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$271 [5:3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$271 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$271 [6] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$271 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$b$271 [5] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$275:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276, B=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277, Y=$memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$270
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [0] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$a$276 [0] }, B={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277 [4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][2][0]$b$277 [2] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$270 [6:4] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$270 [2] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$270 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$270 [3] $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$270 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$252$rdmux[0][1][0]$a$270 [0] 1'0 }
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \lab4_e8_top.
+  Optimizing cells in module \alu.
+Performed a total of 12 changes.
+
+15.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 10 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 5 cells.
+
+15.19.6. Executing OPT_SHARE pass.
+
+15.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+15.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+<suppressed ~1 debug messages>
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lab4_e8_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+15.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \lab4_e8_top.
+  Optimizing cells in module \alu.
+Performed a total of 0 changes.
+
+15.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.19.14. Executing OPT_SHARE pass.
+
+15.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+15.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \lab4_e8_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+15.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \hex7seg.
+  Optimizing cells in module \lab4_e8_top.
+  Optimizing cells in module \alu.
+Performed a total of 0 changes.
+
+15.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 10 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.19.22. Executing OPT_SHARE pass.
+
+15.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+
+15.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+15.20. Executing TECHMAP pass (map to technology primitives).
+
+15.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+15.20.2. Continuing TECHMAP pass.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~399 debug messages>
+
+15.21. Executing OPT pass (performing simple optimizations).
+
+15.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+<suppressed ~3 debug messages>
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+<suppressed ~197 debug messages>
+
+15.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 39 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 34 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 32 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 41 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 576 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Computing hashes of 542 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+<suppressed ~102 debug messages>
+Removed a total of 41 cells.
+
+15.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+Removed 46 unused cells and 124 unused wires.
+<suppressed ~48 debug messages>
+
+15.21.5. Finished fast OPT passes.
+
+15.22. Executing ABC pass (technology mapping using ABC).
+
+15.22.1. Summary of detected clock domains:
+  496 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.2. Extracting gate netlist of module `\alu' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.3. Summary of detected clock domains:
+  41 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.3.1. Executed ABC.
+Extracted 496 gates and 563 wires to a netlist network with 67 inputs and 33 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      101
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:      185
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       91
+ABC RESULTS:             ORNOT cells:       37
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:       34
+ABC RESULTS:        internal signals:      463
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+
+15.22.4. Extracting gate netlist of module `\lab4_e8_top' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.5. Summary of detected clock domains:
+  32 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.5.1. Executed ABC.
+Extracted 32 gates and 79 wires to a netlist network with 47 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       47
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+15.22.6. Extracting gate netlist of module `\hex7seg' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.6.1. Executed ABC.
+Extracted 32 gates and 38 wires to a netlist network with 4 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:              NAND cells:       14
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       27
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+Removing global temp directory.
+
+15.23. Executing OPT pass (performing simple optimizations).
+
+15.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module hex7seg.
+Optimizing module lab4_e8_top.
+Optimizing module alu.
+
+15.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 39 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Finding identical cells in module `\lab4_e8_top'.
+Computing hashes of 41 cells of `\lab4_e8_top'.
+Finding duplicate cells in `\lab4_e8_top'.
+Finding identical cells in module `\alu'.
+Computing hashes of 457 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Removed a total of 0 cells.
+
+15.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \hex7seg..
+Finding unused cells or wires in module \lab4_e8_top..
+Finding unused cells or wires in module \alu..
+Removed 0 unused cells and 417 unused wires.
+<suppressed ~6 debug messages>
+
+15.23.5. Finished fast OPT passes.
+
+15.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `lab4_e8_top'. Setting top module to lab4_e8_top.
+
+15.24.1. Analyzing design hierarchy..
+Top module:  \lab4_e8_top
+Used module:     \hex7seg
+Used module:     \alu
+
+15.24.2. Analyzing design hierarchy..
+Top module:  \lab4_e8_top
+Used module:     \hex7seg
+Used module:     \alu
+Removed 0 unused modules.
+
+15.25. Printing statistics.
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+       43 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       39 cells
+        4   $_ANDNOT_
+        6   $_AND_
+        3   $_MUX_
+       14   $_NAND_
+        2   $_NOR_
+        3   $_ORNOT_
+        6   $_OR_
+        1   $_XOR_
+
+=== lab4_e8_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+      235 wire bits
+       18 public wires
+      235 public wire bits
+       13 ports
+      106 port bits
+       32 cells
+       32   $_MUX_
+        9 submodules
+        1   alu
+        8   hex7seg
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      429 wires
+      524 wire bits
+        5 public wires
+      100 public wire bits
+        5 ports
+      100 port bits
+      457 cells
+        3   $_ANDNOT_
+      101   $_AND_
+        1   $_MUX_
+      185   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+       37   $_ORNOT_
+       91   $_OR_
+        2   $_XNOR_
+       34   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      801 lab4_e8_top
+      457 alu
+       39 hex7seg
+
+        +----------Count including submodules.
+        | 
+      719 wires
+     1103 wire bits
+       39 public wires
+      423 public wire bits
+       34 ports
+      294 port bits
+        - memories
+        - memory bits
+        - processes
+      801 cells
+       35   $_ANDNOT_
+      149   $_AND_
+       57   $_MUX_
+      297   $_NAND_
+       18   $_NOR_
+        1   $_NOT_
+       61   $_ORNOT_
+      139   $_OR_
+        2   $_XNOR_
+       42   $_XOR_
+        9 submodules
+        1   alu
+        8   hex7seg
+
+15.26. Executing CHECK pass (checking for obvious problems).
+Checking module hex7seg...
+Checking module lab4_e8_top...
+Checking module alu...
+Found and reported 0 problems.
+
+16. Printing statistics.
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+       43 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       39 cells
+        4   $_ANDNOT_
+        6   $_AND_
+        3   $_MUX_
+       14   $_NAND_
+        2   $_NOR_
+        3   $_ORNOT_
+        6   $_OR_
+        1   $_XOR_
+
+=== lab4_e8_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+      235 wire bits
+       18 public wires
+      235 public wire bits
+       13 ports
+      106 port bits
+       32 cells
+       32   $_MUX_
+        9 submodules
+        1   alu
+        8   hex7seg
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      429 wires
+      524 wire bits
+        5 public wires
+      100 public wire bits
+        5 ports
+      100 port bits
+      457 cells
+        3   $_ANDNOT_
+      101   $_AND_
+        1   $_MUX_
+      185   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+       37   $_ORNOT_
+       91   $_OR_
+        2   $_XNOR_
+       34   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      801 lab4_e8_top
+      457 alu
+       39 hex7seg
+
+        +----------Count including submodules.
+        | 
+      719 wires
+     1103 wire bits
+       39 public wires
+      423 public wire bits
+       34 ports
+      294 port bits
+        - memories
+        - memory bits
+        - processes
+      801 cells
+       35   $_ANDNOT_
+      149   $_AND_
+       57   $_MUX_
+      297   $_NAND_
+       18   $_NOR_
+        1   $_NOT_
+       61   $_ORNOT_
+      139   $_OR_
+        2   $_XNOR_
+       42   $_XOR_
+        9 submodules
+        1   alu
+        8   hex7seg
+
+End of script. Logfile hash: fd336f084e, time: 0.32s, user: 0.32s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 62% 1x abc (0 sec), 12% 16x read_verilog (0 sec), ...
