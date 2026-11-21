@@ -158,3 +158,8 @@
   - **Chỉ đạo 1 (Minh chứng Web):** BẮT BUỘC 100% chụp từ giao diện web thật `edaplayground.com` và cửa sổ sóng EPWave thật qua browser subagent tự động hóa (Hải chỉ đăng nhập một lần, sau đó bot tự chạy và chụp), KHÔNG tự vẽ lại. Đã ghi nhận hủy bỏ ảnh vẽ và chuẩn bị kích hoạt browser subagent tự động chạy web.
   - **Chỉ đạo 2 (Thẻ sinh viên trên Kit):** Làm rõ tại sao Lab 1 cần đặt thẻ SV: Vì Lab 1 là mạch tổ hợp cơ bản (Adder), ngõ ra chỉ nối tới đèn LED xanh (`LEDG`) và LED đỏ (`LEDR`), chưa có bộ giải mã LED 7 đoạn hiển thị số MSSV. Chỉ có Lab 2, Lab 4, HW5 mới hiển thị trực tiếp số `22093` trên LED 7 đoạn. Do đó, với Lab 1 bắt buộc đặt thẻ SV cạnh kit để xác thực chính chủ.
   - **Chỉ đạo 3 (Quy trình Kit ngắn gọn):** Tối giản hóa hướng dẫn thao tác gạt switch và chụp ảnh để Hải thực hiện ngay. Sẵn sàng nhận ảnh nạp vào báo cáo.
+
+* **[21/11/2026 — 21:33] Nạp Thành Công Bitstream Lab 1 Vào Kit DE2-115 Qua `quartus_pgm`:**
+  - Kết nối phần cứng: Nhận diện thành công `USB-Blaster [USB-0]` kết nối chip FPGA Cyclone IV E (JTAG ID `0x020F70DD`).
+  - Lệnh nạp: Đã chạy `quartus_pgm.exe` đổ trực tiếp file [`Lab1.sof`](file:///C:/DSD_Lab/Lab1/output_files/Lab1.sof) vào chip. Kết quả: `Configuration succeeded -- 1 device(s) configured. 0 errors, 0 warnings`.
+  - Mạch 4-bit Ripple Carry Adder đang hoạt động trực tiếp trên kit, sẵn sàng để Hải gạt switch và chụp 2 ảnh minh chứng.
