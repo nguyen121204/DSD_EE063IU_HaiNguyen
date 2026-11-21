@@ -141,3 +141,10 @@
   - Các bài tập khác đã có đầy đủ: HW3 (9 ảnh waveform), HW4 (đầy đủ console log & EPWave waveforms trong `_media`), HW5 (61 ảnh `ex01_wave` đến `ex61_wave`).
   - Phân tích yêu cầu đề bài Lab 1: Thầy Thanh yêu cầu nộp song song kết quả mô phỏng (simulation) và kết quả chạy phần cứng FPGA (DE2-115).
   - Khả năng thực hiện: Toàn bộ code 3 mô hình Verilog của 7 bài Lab 1 đã có đầy đủ tại `C:\DSD_Lab\Lab1`. Có thể chạy tạo ảnh mô phỏng cực nhanh bằng Testbench tự kiểm tra.
+
+* **[21/11/2026 — 21:17] Hải Có Mặt Tại Nhà Cùng Kit DE2-115 — Khởi Động Quy Trình Thực Thi Phần Cứng Lab 1:**
+  - AI đã hoàn thành trước toàn bộ công tác chuẩn bị:
+    1. Bộ 7 ảnh dạng sóng EPWave + Flow Summary + RTL Netlist Viewer lưu tại `02_Labs/Lab1_media/`.
+    2. File báo cáo Word 9 trang [`DSD_Lab1_Report_EEEEIU22093.docx`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab1_Report_EEEEIU22093.docx) và bản PDF hoàn thiện từ A-Z.
+    3. File bitstream nạp FPGA [`C:\DSD_Lab\Lab1\output_files\Lab1.sof`](file:///C:/DSD_Lab/Lab1/output_files/Lab1.sof) (Bộ cộng 4-bit Ripple Carry Adder).
+  - Kế hoạch hành động: Hướng dẫn Hải cắm nguồn kit, kết nối cáp USB-Blaster, nạp file `.sof`, gạt 2 tổ hợp switch ($3+5=8$ và $15+1=16$), chụp 2 tấm ảnh kèm thẻ SV `EEEEIU22093` để AI nhúng vào báo cáo xuất PDF nộp Blackboard.
