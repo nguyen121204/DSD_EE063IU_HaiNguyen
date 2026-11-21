@@ -54,6 +54,7 @@
 
 | Hạng mục / Nhiệm vụ | Deadline | Yêu cầu kỹ thuật | Trạng thái |
 | :--- | :---: | :--- | :---: |
+| **DSD Midterm Project (AMBA Bus)** | **23:59 Thứ Tư (25/11)** | Đồ án 100 điểm thiết kế hệ thống AMBA Protocol Subsystem trên FPGA DE2-115. | 🚨 CẦN TẢI ĐỀ BÀI GẤP |
 | **Nạp Kit DE2-115 tại nhà** | **Tối 19/11** | Nạp file `.sof` Lab 1 & Lab 2, gạt switch/bấm key kiểm tra, chụp 2–3 tấm ảnh rõ nét. | 🟡 Đang thực hiện |
 | **Báo cáo DSD Lab 1 (Nộp lẻ)** | **Trước CN (22/11)** | File Word/PDF nộp độc lập: 7 bài thực hành, bảng chân trị, code 3 models, ảnh kit thật. | 🟡 Chuẩn bị ghép ảnh |
 | **Báo cáo DSD Lab 2 (Nộp lẻ)** | **Trước CN (22/11)** | File Word/PDF nộp độc lập: 6 bài thực hành (7-seg, ALU 4-bit, counter), ảnh kit thật. | 🟡 Chuẩn bị ghép ảnh |
@@ -93,3 +94,9 @@
   - Đã đồng bộ an toàn cả 3 tệp vào thư mục [`02_Labs/`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/).
   - Đã giải nén hoàn chỉnh thư mục [`02_Labs/DSD_Lab5_instructor_solutions/`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab5_instructor_solutions/) chứa toàn bộ mã nguồn Verilog lõi của bộ vi xử lý MIPS (`controller.v`, `maindec.v`, `aludec.v`, `datapath.v`, `mips.v`, `immext.v`, `lab8_top.v`, `lab8_board.v`).
   - Toàn bộ tài liệu và mã nguồn DSD từ **Lab 1 đến Lab 5** hiện đã đầy đủ 100% trên máy tính. Sẵn sàng thực thi toàn diện!
+
+* **[21/11/2026 — 10:10] Đối soát 27 mục Blackboard mới & Báo động Deadline DSD Midterm Project (25/11):**
+  - Quét đối soát 6 bài tập (Assignments) và 21 nội dung bài giảng mới trong 3 ảnh Blackboard.
+  - Đã có đầy đủ 25/27 mục (13 Topic Tutorials, Lecture 9, 11, HW 4B, 6, 7, 8, Practical Guides SVA/UVM, Midterm HW 53 bài).
+  - 🚨 **Báo động Đồ án Giữa kỳ (DSD Midterm Project):** Hạn chót 23:59 Thứ Tư (25/11/2026) — 100 điểm. File đề bài [`DSD Midterm Project.docx`] chưa được tải về máy. Cần ưu tiên tải ngay!
+  - Mục bổ sung: `Student Reference Code Solutions L1, R2, L3` nên tải để lưu trữ bộ code mẫu.
