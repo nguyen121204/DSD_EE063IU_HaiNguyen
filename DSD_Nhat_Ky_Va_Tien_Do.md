@@ -135,3 +135,9 @@
     4. Nạp kit hoàn thiện Session 2 Lab 4 (Exp 6–10).
     5. Xử lý Antenna Lab Session 4 (Hạn 12:00 PM 27/11).
     6. Các bài tập mới giao trên Blackboard: HW 4B, HW 6 (SV), HW 7 (SVA), HW 8 (UVM).
+
+* **[21/11/2026 — 11:48] Đối soát Tình trạng Ảnh Mô phỏng EDA Playground / EPWave cho Lab 1:**
+  - Kết quả kiểm tra: **Lab 1 hiện tại CHƯA CÓ ảnh mô phỏng EDA Playground / EPWave trên máy**.
+  - Các bài tập khác đã có đầy đủ: HW3 (9 ảnh waveform), HW4 (đầy đủ console log & EPWave waveforms trong `_media`), HW5 (61 ảnh `ex01_wave` đến `ex61_wave`).
+  - Phân tích yêu cầu đề bài Lab 1: Thầy Thanh yêu cầu nộp song song kết quả mô phỏng (simulation) và kết quả chạy phần cứng FPGA (DE2-115).
+  - Khả năng thực hiện: Toàn bộ code 3 mô hình Verilog của 7 bài Lab 1 đã có đầy đủ tại `C:\DSD_Lab\Lab1`. Có thể chạy tạo ảnh mô phỏng cực nhanh bằng Testbench tự kiểm tra.
