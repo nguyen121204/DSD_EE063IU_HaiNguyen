@@ -100,3 +100,9 @@
   - Đã có đầy đủ 25/27 mục (13 Topic Tutorials, Lecture 9, 11, HW 4B, 6, 7, 8, Practical Guides SVA/UVM, Midterm HW 53 bài).
   - 🚨 **Báo động Đồ án Giữa kỳ (DSD Midterm Project):** Hạn chót 23:59 Thứ Tư (25/11/2026) — 100 điểm. File đề bài [`DSD Midterm Project.docx`] chưa được tải về máy. Cần ưu tiên tải ngay!
   - Mục bổ sung: `Student Reference Code Solutions L1, R2, L3` nên tải để lưu trữ bộ code mẫu.
+
+* **[21/11/2026 — 10:48] Tiếp nhận & Phân tích Đề bài DSD Midterm Project (100 điểm, Due 25/11):**
+  - Hải đã tải thành công file đề bài chính thức [`DSD_Midterm_Project.docx`](file:///C:/THIS%20PC/My%20PC/DSD/06_Projects_Data/DSD_Midterm_Project_AMBA/DSD_Midterm_Project.docx).
+  - Đã phân tích toàn bộ cấu trúc đồ án AMBA Bus Subsystem (19 topics, 6 levels, 100 điểm).
+  - Mốc Checkpoint 1: Hạn chót nộp bản đặc tả D1 (3–5 trang, timing diagram vẽ tay, block diagram, register map, FSM, test plan, FPGA demo plan) vào **23:59 Thứ Tư (25/11/2026)**.
+  - Đã có đầy đủ tài liệu 13 Topic Tutorials trong `01_Lectures` và code mẫu sinh viên trong `06_Projects_Data`. Sẵn sàng tư vấn chọn Topic tối ưu!
