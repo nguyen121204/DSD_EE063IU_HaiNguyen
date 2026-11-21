@@ -106,3 +106,11 @@
   - Đã phân tích toàn bộ cấu trúc đồ án AMBA Bus Subsystem (19 topics, 6 levels, 100 điểm).
   - Mốc Checkpoint 1: Hạn chót nộp bản đặc tả D1 (3–5 trang, timing diagram vẽ tay, block diagram, register map, FSM, test plan, FPGA demo plan) vào **23:59 Thứ Tư (25/11/2026)**.
   - Đã có đầy đủ tài liệu 13 Topic Tutorials trong `01_Lectures` và code mẫu sinh viên trong `06_Projects_Data`. Sẵn sàng tư vấn chọn Topic tối ưu!
+
+* **[21/11/2026 — 11:10] Hoạch định Chiến lược Chọn Đề tài DSD Midterm Project theo Nhóm 2 Người:**
+  - Hình thức: Nhóm 2 sinh viên thực hiện chung một đề tài trong 19 Topics AMBA.
+  - Định hướng kỹ sư Anten / RF: Đã tư vấn và phân tích sâu các ưu - nhược điểm kỹ thuật giữa các đề tài:
+    + **Topic 7 (Async FIFO & CDC - Level 2):** Khối IP đệm mẫu I/Q giữa ADC cao tần RF và bộ xử lý số, giải quyết bài toán chống lỗi siêu ổn định (Metastability), điểm cộng độ khó Level 2, demo khép kín bằng PLL trên kit DE2-115 (Ứng cử viên số 1).
+    + **Topic 3 (APB SPI Master - Level 1):** Chuẩn giao tiếp công nghiệp điều khiển chip vi ba, bẻ búp sóng anten mảng (Phased Array Beamforming) và nạp cấu hình RFIC.
+    + **Topic 2 (APB UART with FIFOs - Level 1):** Giao tiếp serial PC terminal thông dụng, dễ demo.
+  - Hải đang tiến hành thảo luận với bạn cùng nhóm để thống nhất chốt đề tài đăng ký với Thầy Thanh. AI túc trực sẵn sàng soạn thảo ngay bản đặc tả D1 (3–5 trang chuẩn chỉnh) sau khi nhóm chốt Topic.
