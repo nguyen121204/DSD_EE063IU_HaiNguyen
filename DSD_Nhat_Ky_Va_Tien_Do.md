@@ -114,3 +114,9 @@
     + **Topic 3 (APB SPI Master - Level 1):** Chuẩn giao tiếp công nghiệp điều khiển chip vi ba, bẻ búp sóng anten mảng (Phased Array Beamforming) và nạp cấu hình RFIC.
     + **Topic 2 (APB UART with FIFOs - Level 1):** Giao tiếp serial PC terminal thông dụng, dễ demo.
   - Hải đang tiến hành thảo luận với bạn cùng nhóm để thống nhất chốt đề tài đăng ký với Thầy Thanh. AI túc trực sẵn sàng soạn thảo ngay bản đặc tả D1 (3–5 trang chuẩn chỉnh) sau khi nhóm chốt Topic.
+
+* **[21/11/2026 — 11:35] Xác nhận Chọn Đề tài Tự do & Sẵn sàng Khởi tạo Hồ sơ D1:**
+  - Hải làm rõ quy chế: Việc chọn đề tài thực tế hoàn toàn linh hoạt ("chọn gì cũng được"), không bị giới hạn cứng một nhóm/topic.
+  - Nhóm hoàn toàn chủ động chọn đề tài có lợi thế kỹ thuật và điểm số cao nhất.
+  - Đề xuất chốt dứt khoát **Topic 7: Asynchronous FIFO & Clock-Domain Crossing (CDC)** (Level 2 - Medium, ứng dụng chuẩn cho hệ thống vi ba/anten SDR thu phát mẫu I/Q).
+  - AI túc trực sẵn sàng xuất bản file tài liệu đặc tả **D1 Design Specification (3–5 trang)** đầy đủ sơ đồ khối, bảng thanh ghi APB, FSM và giản đồ timing AMBA.
