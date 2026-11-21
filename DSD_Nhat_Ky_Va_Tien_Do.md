@@ -163,3 +163,8 @@
   - Kết nối phần cứng: Nhận diện thành công `USB-Blaster [USB-0]` kết nối chip FPGA Cyclone IV E (JTAG ID `0x020F70DD`).
   - Lệnh nạp: Đã chạy `quartus_pgm.exe` đổ trực tiếp file [`Lab1.sof`](file:///C:/DSD_Lab/Lab1/output_files/Lab1.sof) vào chip. Kết quả: `Configuration succeeded -- 1 device(s) configured. 0 errors, 0 warnings`.
   - Mạch 4-bit Ripple Carry Adder đang hoạt động trực tiếp trên kit, sẵn sàng để Hải gạt switch và chụp 2 ảnh minh chứng.
+
+* **[21/11/2026 — 21:46] Biên Dịch & Nạp Thành Công Lab 2 (Hiển Thị MSSV `2093` Trên LED 7 Đoạn):**
+  - Khởi tạo dự án Quartus tại `C:\DSD_Lab\Lab2` với mã nguồn `lab2_ex1.v` và ánh xạ chân đầy đủ DE2-115.
+  - Biên dịch thành công bitstream [`C:\DSD_Lab\Lab2\output_files\Lab2.sof`](file:///C:/DSD_Lab/Lab2/output_files/Lab2.sof).
+  - Đã đổ thành công vào kit DE2-115: 4 màn hình LED 7 đoạn `HEX7..HEX4` hiển thị trực tiếp 4 số cuối MSSV `2093`, 2 màn hình `HEX1..HEX0` hiển thị bộ đếm xung nhấn nút `KEY1`. Mạch đang chạy trực tiếp trên kit chờ Hải chụp ảnh.
