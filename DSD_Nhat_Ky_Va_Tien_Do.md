@@ -20,6 +20,11 @@
    * Xung clock hệ thống `CLOCK_50` tần số 50 MHz $\to$ Phải thiết kế bộ chia xung nhịp (Clock Divider/Prescaler) cho các ứng dụng hiển thị mắt người.
 3. **Quy chuẩn nộp báo cáo:**
    * **Nộp riêng lẻ từng Lab ("nộp lẻ nha k có chuyện gộp nha")**: Mỗi bài Lab là một file Word (`.docx`) và PDF (`.pdf`) độc lập hoàn chỉnh, có ảnh minh chứng chạy trên kit DE2-115 thật.
+4. **Quy chuẩn Minh chứng Mô phỏng & Chụp ảnh Kit (BẮT BUỘC 100% ẢNH THẬT):**
+   * **Minh chứng mô phỏng Web:** BẮT BUỘC chụp màn hình trực tiếp từ giao diện website **EDA Playground (edaplayground.com)** và cửa sổ sóng **EPWave** thực tế. Quy trình: AI tự mở trình duyệt webview browser $\to$ Hải đăng nhập 1 lần trên giao diện $\to$ AI tự động dán code `design.sv` và `testbench.sv`, chọn simulator, tích chọn EPWave, bấm Run và tự động chụp toàn bộ màn hình thật lưu vào thư mục. **Tuyệt đối không tự vẽ lại bằng thư viện đồ họa (matplotlib).**
+   * **Minh chứng phần cứng Kit:** 
+     + Bài mạch tổ hợp chỉ có đèn LED (như Lab 1: Adder / Logic Gates): Bắt buộc đặt **thẻ sinh viên `EEEEIU22093` cạnh kit khi chụp** vì mạch chỉ sáng LED xanh/đỏ.
+     + Bài có LED 7 đoạn (Lab 2, Lab 4, HW5): Mạch cấu hình hiển thị trực tiếp MSSV `22093` lên các LED `HEX`.
 
 ---
 
@@ -148,3 +153,8 @@
     2. File báo cáo Word 9 trang [`DSD_Lab1_Report_EEEEIU22093.docx`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab1_Report_EEEEIU22093.docx) và bản PDF hoàn thiện từ A-Z.
     3. File bitstream nạp FPGA [`C:\DSD_Lab\Lab1\output_files\Lab1.sof`](file:///C:/DSD_Lab/Lab1/output_files/Lab1.sof) (Bộ cộng 4-bit Ripple Carry Adder).
   - Kế hoạch hành động: Hướng dẫn Hải cắm nguồn kit, kết nối cáp USB-Blaster, nạp file `.sof`, gạt 2 tổ hợp switch ($3+5=8$ và $15+1=16$), chụp 2 tấm ảnh kèm thẻ SV `EEEEIU22093` để AI nhúng vào báo cáo xuất PDF nộp Blackboard.
+
+* **[21/11/2026 — 21:25] Tiếp Nhận Chỉ Đạo Bắt Buộc Về Quy Chuẩn Ảnh EDA Web & Thao Tác Kit:**
+  - **Chỉ đạo 1 (Minh chứng Web):** BẮT BUỘC 100% chụp từ giao diện web thật `edaplayground.com` và cửa sổ sóng EPWave thật qua browser subagent tự động hóa (Hải chỉ đăng nhập một lần, sau đó bot tự chạy và chụp), KHÔNG tự vẽ lại. Đã ghi nhận hủy bỏ ảnh vẽ và chuẩn bị kích hoạt browser subagent tự động chạy web.
+  - **Chỉ đạo 2 (Thẻ sinh viên trên Kit):** Làm rõ tại sao Lab 1 cần đặt thẻ SV: Vì Lab 1 là mạch tổ hợp cơ bản (Adder), ngõ ra chỉ nối tới đèn LED xanh (`LEDG`) và LED đỏ (`LEDR`), chưa có bộ giải mã LED 7 đoạn hiển thị số MSSV. Chỉ có Lab 2, Lab 4, HW5 mới hiển thị trực tiếp số `22093` trên LED 7 đoạn. Do đó, với Lab 1 bắt buộc đặt thẻ SV cạnh kit để xác thực chính chủ.
+  - **Chỉ đạo 3 (Quy trình Kit ngắn gọn):** Tối giản hóa hướng dẫn thao tác gạt switch và chụp ảnh để Hải thực hiện ngay. Sẵn sàng nhận ảnh nạp vào báo cáo.
