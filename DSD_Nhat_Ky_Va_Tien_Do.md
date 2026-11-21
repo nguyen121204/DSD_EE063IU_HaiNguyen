@@ -1,0 +1,95 @@
+# ⚡ DSD: NHẬT KÝ TIẾN ĐỘ, THÀNH TỰU & HÀNH TRÌNH HỌC TẬP
+## DIGITAL SYSTEM DESIGN & FPGA (EE063IU) — HCMIU
+
+> **Sinh viên:** Nguyễn Hồng Hải Nguyên (Hải) — **MSSV:** `EEEEIU22093`  
+> **Giảng viên:** ThS. Võ Minh Thanh — Bộ môn Kỹ thuật Điện tử, HCMIU  
+> **Nền tảng phần cứng:** Kit Altera DE2-115 (Cyclone IV E `EP4CE115F29C7N`)  
+> **Quy tắc vận hành file:** Tự động cập nhật nối tiếp (APPEND-ONLY) sau mỗi buổi làm việc — Tuyệt đối không xóa dữ liệu cũ, không chờ nhắc.
+
+---
+
+## 🧭 1. TRIẾT LÝ THIẾT KẾ & HÀNH TRÌNH HỌC TẬP DSD CỦA HẢI
+
+1. **Chuẩn mực 3 mô hình Verilog HDL:**
+   * Mỗi mạch logic luôn được phân tích dưới 3 góc độ: **Structural (Mức cổng logic ghép nối)**, **Dataflow (`assign` liên tục)** và **Behavioral (`always` theo hành vi)**.
+   * Quy tắc vàng: Phép gán chặn `=` cho mạch tổ hợp; Phép gán không chặn `<=` cho mạch tuần tự theo xung clock để tránh race condition.
+   * Phòng ngừa triệt để hiện tượng chốt nhớ ngoài ý muốn (**Unintended Latch**) bằng cách luôn có nhánh `else` và `default` trong khối `always @(*)`.
+2. **Làm chủ phần cứng Kit Altera DE2-115:**
+   * Nút nhấn `KEY[3:0]` là loại **Active-LOW** $\to$ Phải đảo trạng thái khi làm tín hiệu Reset tích cực mức cao.
+   * Màn hình LED 7 đoạn là loại **Common-Anode (Active-LOW)** $\to$ Xuất mức 0 để làm sáng thanh LED.
+   * Xung clock hệ thống `CLOCK_50` tần số 50 MHz $\to$ Phải thiết kế bộ chia xung nhịp (Clock Divider/Prescaler) cho các ứng dụng hiển thị mắt người.
+3. **Quy chuẩn nộp báo cáo:**
+   * **Nộp riêng lẻ từng Lab ("nộp lẻ nha k có chuyện gộp nha")**: Mỗi bài Lab là một file Word (`.docx`) và PDF (`.pdf`) độc lập hoàn chỉnh, có ảnh minh chứng chạy trên kit DE2-115 thật.
+
+---
+
+## 🏆 2. TOÀN BỘ THÀNH TỰU DSD ĐÃ HOÀN THÀNH (CHI TIẾT)
+
+* [x] **Homework 1, 2, 3:**
+  - Báo cáo đồ sộ 46 trang PDF [`DSD_HW3_EEEEIU22093.pdf`](file:///C:/THIS%20PC/My%20PC/DSD/DSD_HW3_EEEEIU22093.pdf) + 40 file mã nguồn Verilog 3 mô hình.
+  - Điểm số: **100/100 + 10đ Bonus** (đạt điểm tối đa).
+* [x] **Homework 4 (EDA Playground Package):**
+  - Hoàn thành trọn bộ 8 bài toán thiết kế số cả bằng **Verilog và VHDL**, testbench tự kiểm tra `Errors = 0`.
+* [x] **Homework 5 & Minh chứng FPGA:**
+  - Mã nguồn mạch tuần tự + bộ ảnh chạy thực tế trên Kit Altera DE2-115 kèm thẻ sinh viên EEEEIU22093.
+* [x] **Mã nguồn Lab 1 (Exp 1–7):**
+  - Tại [`C:\DSD_Lab\Lab1`](file:///C:/DSD_Lab/Lab1): Cổng logic, Half/Full Adder, Ripple Carry Adder 4-bit, MUX, Quartus project `.qpf`, bitstream `.sof`.
+* [x] **Mã nguồn Lab 2 (Exp 1–6):**
+  - Tại [`DSD\02_Labs\Lab2_extracted\lab2`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/Lab2_extracted/lab2): Giải mã 7 đoạn, ALU 4-bit, D-FF, Johnson Counter, BCD Counter.
+* [x] **Mã nguồn Lab 3 (HW Exercises):**
+  - Trích xuất toàn bộ 53 bài logic mức cổng & testbenches trong [`DSD_Lab3_Homework_student_files.rar`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab3_Homework_student_files.rar).
+* [x] **Mã nguồn & Ảnh Kit Lab 4:**
+  - Khối Datapath CPU MIPS đơn chu kỳ — Hoàn thành 100% Session 1 (Exp 1–5: `flopenr`, `adder`, `pc_inc`, `imem`, `fetch`) với **17 tấm ảnh kit thật, Flow Summary & RTL Viewer** tại [`DSD\02_Labs\lab4\report_images\`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/lab4/report_images/).
+  - Toàn bộ 10 bài testbench đạt `0 errors -> PASS` trên Icarus Verilog (`sim/run_all.sh`).
+  - Hoàn thành tài liệu chuyên sâu [02_Labs/lab4/README.md](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/lab4/README.md).
+* [x] **Mã nguồn & Đề Lab 5 (Single-Cycle MIPS Microprocessor):**
+  - Đã tải đầy đủ đề bài [`DSD Lab 5_ Single_Cycle_Microprocessor Design_updated_16_11_2026.docx`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD%20Lab%205_%20Single_Cycle_Microprocessor%20Design_updated_16_11_2026.docx).
+  - Đã giải nén bộ code mẫu giảng viên [`02_Labs/DSD_Lab5_instructor_solutions/`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab5_instructor_solutions/) chứa toàn bộ các khối Verilog lõi của vi xử lý MIPS: `controller.v`, `maindec.v`, `aludec.v`, `datapath.v`, `mips.v`, `immext.v`, `lab8_top.v`, `lab8_board.v`.
+* [x] **Khởi tạo Git Repository DSD:**
+  - Đã khởi tạo Git local tại [`C:\THIS PC\My PC\DSD`](file:///C:/THIS%20PC/My%20PC/DSD) với file [README.md](file:///C:/THIS%20PC/My%20PC/DSD/README.md) chuyên nghiệp.
+
+---
+
+## 📋 3. VIỆC PHẢI LÀM TIẾP THEO & MA TRẬN DEADLINE
+
+| Hạng mục / Nhiệm vụ | Deadline | Yêu cầu kỹ thuật | Trạng thái |
+| :--- | :---: | :--- | :---: |
+| **Nạp Kit DE2-115 tại nhà** | **Tối 19/11** | Nạp file `.sof` Lab 1 & Lab 2, gạt switch/bấm key kiểm tra, chụp 2–3 tấm ảnh rõ nét. | 🟡 Đang thực hiện |
+| **Báo cáo DSD Lab 1 (Nộp lẻ)** | **Trước CN (22/11)** | File Word/PDF nộp độc lập: 7 bài thực hành, bảng chân trị, code 3 models, ảnh kit thật. | 🟡 Chuẩn bị ghép ảnh |
+| **Báo cáo DSD Lab 2 (Nộp lẻ)** | **Trước CN (22/11)** | File Word/PDF nộp độc lập: 6 bài thực hành (7-seg, ALU 4-bit, counter), ảnh kit thật. | 🟡 Chuẩn bị ghép ảnh |
+| **Hoàn thành Lab 3 (HW)** | **Trước CN (22/11)** | Mô phỏng 53 bài gate-level + HW5 simulation. | 🟡 Sẵn sàng mã nguồn |
+| **Đẩy Git Repository lên GitHub** | **Trước CN (22/11)** | Cấu trúc repo sạch sẽ, commit từng lab, README chuẩn, đẩy lên GitHub cá nhân. | 🟡 Local git đã sẵn sàng |
+| **Đồ án Final Project FPGA (55%)** | **Cuối tháng 12/2026** | Thiết kế hệ thống AMBA Bus Subsystem trên FPGA DE2-115 (thay thế 100% thi cuối kỳ). | 🕒 Chuẩn bị Checkpoint 1 |
+
+---
+
+## 📜 4. NHẬT KÝ TIẾN ĐỘ TÍCH LŨY (CHRONOLOGICAL ACTION LOG — APPEND ONLY)
+
+* **[16/11/2026 — 22:00] Hoàn thành Lab 4 & Thu thập 10 ảnh kit thật:**
+  - Nạp bitstream khối CPU Datapath xuống kit DE2-115, kiểm tra các thanh ghi và khối ALU.
+  - Lưu trữ 10 tấm ảnh chụp kit thật vào thư mục `lab4/report_images/`.
+* **[19/11/2026 — 14:00] Thống nhất quy chuẩn nộp bài DSD:**
+  - Hải chốt yêu cầu: Phải nộp **riêng lẻ từng Lab (Lab 1 riêng, Lab 2 riêng)**, cấm gộp chung file.
+  - Phải hiểu sâu bản chất từng bài trước khi nộp; hoàn thành trước Chủ Nhật 22/11/2026.
+* **[19/11/2026 — 20:30] Mang Kit DE2-115 về nhà chuẩn bị chụp ảnh:**
+  - Hải mang kit về nhà tối 19/11 để nạp file `.sof` cho Lab 1 và Lab 2, lấy ảnh chụp thực tế hoàn thiện 2 bản báo cáo.
+
+* **[19/11/2026 — 20:55] Hoàn thành & Xác thực Phần cứng DSD Lab 4 (Session 1) trên Kit DE2-115:**
+  - Hoàn thành xuất sắc 5 bài thực hành đầu tiên (Session 1: Instruction Fetch Path) trên Kit Altera DE2-115 FPGA:
+    + Exp 1 (`flopenr`): Thanh ghi PC 32-bit với nạp xung bằng `KEY0`, reset bằng `KEY1`, hiển thị hex `000F`.
+    + Exp 2 (`adder`): Bộ cộng 32-bit không nhớ ($0x12 + 0x36 = 0x48$, $0x72 + 0x36 = 0xA8$).
+    + Exp 3 (`pc_inc`): Datapath tăng địa chỉ lệnh $PC = PC + 4$ tự động 1 Hz và thủ công ($0x04 \to 0x08$ và $0x14 \to 0x18$).
+    + Exp 4 (`imem`): Bộ nhớ ROM lệnh $64 \times 32$-bit nạp file `lab4_prog.dat` qua `$readmemh`, đọc lệnh word 0 (`20080020`) và word 1 (`20090037`).
+    + Exp 5 (`fetch`): Datapath tìm nạp lệnh hoàn chỉnh ($PC \to \text{imem} \to \text{HEX7..0}$), tự động tăng 4 byte mỗi chu kỳ.
+  - Đã thu thập 17 minh chứng ảnh kit DE2-115, Flow Summary và RTL Viewer tại [`02_Labs/lab4/report_images/`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/lab4/report_images/).
+  - Toàn bộ 10 bài testbench đạt `0 errors -> PASS` trên Icarus Verilog (`sim/run_all.sh`).
+  - Hoàn thành tài liệu tổng kết [02_Labs/lab4/README.md](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/lab4/README.md) và cập nhật [README.md](file:///C:/THIS%20PC/My%20PC/DSD/README.md), commit Git `83ab30a`.
+
+* **[21/11/2026 — 10:05] Tiếp nhận, Lưu trữ & Giải nén Toàn bộ Tài nguyên DSD Lab 5:**
+  - Hải đã tải thành công toàn bộ 3 tệp của **Lab 5 (Single-Cycle MIPS Microprocessor Design)**:
+    + Đề bài: [`DSD Lab 5_ Single_Cycle_Microprocessor Design_updated_16_11_2026.docx`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD%20Lab%205_%20Single_Cycle_Microprocessor%20Design_updated_16_11_2026.docx) (596 KB).
+    + Khung code bài làm: `DSD_Lab5_student_files.zip` (593 KB).
+    + Bộ code giải mẫu của Thầy Võ Minh Thanh: `DSD_Lab5_instructor_solutions.zip` (2.22 MB).
+  - Đã đồng bộ an toàn cả 3 tệp vào thư mục [`02_Labs/`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/).
+  - Đã giải nén hoàn chỉnh thư mục [`02_Labs/DSD_Lab5_instructor_solutions/`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab5_instructor_solutions/) chứa toàn bộ mã nguồn Verilog lõi của bộ vi xử lý MIPS (`controller.v`, `maindec.v`, `aludec.v`, `datapath.v`, `mips.v`, `immext.v`, `lab8_top.v`, `lab8_board.v`).
+  - Toàn bộ tài liệu và mã nguồn DSD từ **Lab 1 đến Lab 5** hiện đã đầy đủ 100% trên máy tính. Sẵn sàng thực thi toàn diện!
