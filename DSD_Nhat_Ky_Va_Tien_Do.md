@@ -120,3 +120,18 @@
   - Nhóm hoàn toàn chủ động chọn đề tài có lợi thế kỹ thuật và điểm số cao nhất.
   - Đề xuất chốt dứt khoát **Topic 7: Asynchronous FIFO & Clock-Domain Crossing (CDC)** (Level 2 - Medium, ứng dụng chuẩn cho hệ thống vi ba/anten SDR thu phát mẫu I/Q).
   - AI túc trực sẵn sàng xuất bản file tài liệu đặc tả **D1 Design Specification (3–5 trang)** đầy đủ sơ đồ khối, bảng thanh ghi APB, FSM và giản đồ timing AMBA.
+
+* **[21/11/2026 — 11:40] Kiểm tra Tình trạng Ảnh chụp Kit DE2-115 cho DSD Lab 1:**
+  - Kết quả quét hệ thống: **Chưa có ảnh chụp kit thật cho Lab 1 trên máy**.
+  - Hiện trạng phần cứng: Mã nguồn top-level [`Lab1.v`](file:///C:/DSD_Lab/Lab1/Lab1.v) (mạch 4-bit Ripple Carry Adder nối `SW[3:0]`, `SW[7:4]`, `SW[8]` ra `LEDG[3:0]` và `LEDG[4]`) đã được biên dịch sẵn thành file bitstream [`Lab1.sof`](file:///C:/DSD_Lab/Lab1/output_files/Lab1.sof).
+  - Hướng dẫn thực thi: Chỉ cần mở Quartus Programmer nạp file `Lab1.sof`, gạt công tắc test phép cộng và chụp 2–3 tấm ảnh kèm thẻ sinh viên để đưa vào báo cáo Lab 1.
+
+* **[21/11/2026 — 11:45] Rà soát Danh mục Nhiệm vụ Cần Thực hiện Cuối tuần (Tạm gác Midterm):**
+  - Xác nhận tình trạng ảnh Kit Lab 1: Chưa có trên máy. File `.sof` đã sẵn sàng nạp kit trong 3 phút.
+  - Ma trận công việc cần làm ngay:
+    1. Soạn thảo Báo cáo DSD Lab 1 (`DSD_Lab1_Report_EEEEIU22093.docx` nộp riêng lẻ vào cổng `DSD Lab 1 Report Submission` trên Blackboard).
+    2. Soạn thảo Báo cáo DSD Lab 2 (`DSD_Lab2_Report_EEEEIU22093.docx` nộp riêng lẻ).
+    3. Hoàn tất nộp DSD Lab 3 Home Work (53 bài gate-level).
+    4. Nạp kit hoàn thiện Session 2 Lab 4 (Exp 6–10).
+    5. Xử lý Antenna Lab Session 4 (Hạn 12:00 PM 27/11).
+    6. Các bài tập mới giao trên Blackboard: HW 4B, HW 6 (SV), HW 7 (SVA), HW 8 (UVM).
