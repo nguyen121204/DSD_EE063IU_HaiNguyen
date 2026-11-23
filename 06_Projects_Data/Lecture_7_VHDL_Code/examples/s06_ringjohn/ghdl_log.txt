@@ -1,0 +1,12 @@
+ring = 0100  john = 0011
+ring = 1000  john = 0111
+ring = 0001  john = 1111
+ring = 0010  john = 1110
+ring = 0100  john = 1100
+ring = 1000  john = 1000
+ring = 0001  john = 0000
+ring = 0010  john = 0001
+ring = 0100  john = 0011
+ring = 1000  john = 0111
+Errors = 0
+simulation finished @116ns

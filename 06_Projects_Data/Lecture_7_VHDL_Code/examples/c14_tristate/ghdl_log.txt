@@ -1,0 +1,7 @@
+a = 1100  b = 1010  en_a en_b = 00  y = ZZZZ  PASS
+a = 1100  b = 1010  en_a en_b = 01  y = 1010  PASS
+a = 1100  b = 1010  en_a en_b = 10  y = 1100  PASS
+a = 1100  b = 1010  en_a en_b = 11  y = 1XX0  PASS
+checked 1024 input combinations
+Errors = 0
+simulation finished @10240ns

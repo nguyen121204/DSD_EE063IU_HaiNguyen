@@ -1,0 +1,18 @@
+inputs 0000 : PASS
+inputs 0001 : PASS
+inputs 0010 : PASS
+inputs 0011 : PASS
+inputs 0100 : PASS
+inputs 0101 : PASS
+inputs 0110 : PASS
+inputs 0111 : PASS
+inputs 1000 : PASS
+inputs 1001 : PASS
+inputs 1010 : PASS
+inputs 1011 : PASS
+inputs 1100 : PASS
+inputs 1101 : PASS
+inputs 1110 : PASS
+inputs 1111 : PASS
+Errors = 0
+simulation finished @160ns

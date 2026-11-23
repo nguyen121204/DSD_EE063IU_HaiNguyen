@@ -1,0 +1,7 @@
+VCD info: dumpfile test_ext.vcd opened for output.
+test_ext: 22 instructions checked, 0 errors -> PASS
+registers at the end (non-zero):
+  $8 = 00008001
+  $9 = 000080f1
+  $11 = 0000000f
+tb/tb_top.v:47: $finish called at 245000 (1ps)

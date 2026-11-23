@@ -1,0 +1,7 @@
+VCD info: dumpfile prog_d_branch.vcd opened for output.
+prog_d_branch: 46 instructions checked, 0 errors -> PASS
+registers at the end (non-zero):
+  $8 = 00000037
+  $9 = 0000000b
+  $10 = 0000000b
+tb/tb_top.v:47: $finish called at 485000 (1ps)

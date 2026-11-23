@@ -1,0 +1,12 @@
+a = 0000  b = 0000  cin = 0  cout s = 0 0000  PASS
+a = 0000  b = 0000  cin = 1  cout s = 0 0001  PASS
+a = 0011  b = 0100  cin = 0  cout s = 0 0111  PASS
+a = 0101  b = 1010  cin = 1  cout s = 1 0000  PASS
+a = 0111  b = 1001  cin = 0  cout s = 1 0000  PASS
+a = 1010  b = 0101  cin = 0  cout s = 0 1111  PASS
+a = 1100  b = 1100  cin = 1  cout s = 1 1001  PASS
+a = 1111  b = 0001  cin = 0  cout s = 1 0000  PASS
+a = 1111  b = 1111  cin = 1  cout s = 1 1111  PASS
+checked 512 input combinations
+Errors = 0
+simulation finished @5120ns

@@ -1,0 +1,28 @@
+ns RYG = 001  ew RYG = 100
+ns RYG = 001  ew RYG = 100
+ns RYG = 010  ew RYG = 100
+ns RYG = 010  ew RYG = 100
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 010
+ns RYG = 100  ew RYG = 010
+ns RYG = 001  ew RYG = 100
+ns RYG = 001  ew RYG = 100
+ns RYG = 001  ew RYG = 100
+ns RYG = 001  ew RYG = 100
+ns RYG = 010  ew RYG = 100
+ns RYG = 010  ew RYG = 100
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 001
+ns RYG = 100  ew RYG = 010
+ns RYG = 100  ew RYG = 010
+ns RYG = 001  ew RYG = 100
+ns RYG = 001  ew RYG = 100
+ns RYG = 001  ew RYG = 100
+ns RYG = 001  ew RYG = 100
+Errors = 0
+simulation finished @276ns

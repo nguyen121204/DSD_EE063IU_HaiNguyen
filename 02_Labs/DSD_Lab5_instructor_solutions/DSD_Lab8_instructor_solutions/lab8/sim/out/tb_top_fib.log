@@ -1,0 +1,10 @@
+VCD info: dumpfile fib.vcd opened for output.
+fib: 119 instructions checked, 0 errors -> PASS
+registers at the end (non-zero):
+  $8 = 000003db
+  $9 = 0000063d
+  $10 = 0000063d
+  $11 = 00000040
+  $12 = 00000040
+  $16 = 000003db
+tb/tb_top.v:47: $finish called at 1215000 (1ps)

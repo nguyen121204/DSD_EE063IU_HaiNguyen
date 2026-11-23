@@ -1,0 +1,8 @@
+VCD info: dumpfile dump.vcd opened for output.
+ s1 s0 | i3 i2 i1 i0 | y_str y_df y_beh
+  0  0 |  1  0  1  0 |   0    0    0
+  0  1 |  1  0  1  0 |   1    1    1
+  1  0 |  1  0  1  0 |   0    0    0
+  1  1 |  1  0  1  0 |   1    1    1
+Exhaustive test of 64 cases: Errors = 0
+testbench.sv:24: $finish called at 104000 (1ps)

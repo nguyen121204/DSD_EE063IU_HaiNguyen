@@ -1,0 +1,12 @@
+a = 0  b = 0  gt eq lt = 010  PASS
+a = 0  b = 15  gt eq lt = 001  PASS
+a = 3  b = 5  gt eq lt = 001  PASS
+a = 5  b = 3  gt eq lt = 100  PASS
+a = 7  b = 7  gt eq lt = 010  PASS
+a = 9  b = 10  gt eq lt = 001  PASS
+a = 10  b = 9  gt eq lt = 100  PASS
+a = 15  b = 0  gt eq lt = 100  PASS
+a = 15  b = 15  gt eq lt = 010  PASS
+checked 256 input combinations
+Errors = 0
+simulation finished @2560ns

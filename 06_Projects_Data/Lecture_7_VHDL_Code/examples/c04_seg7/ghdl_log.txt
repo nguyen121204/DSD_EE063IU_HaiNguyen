@@ -1,0 +1,19 @@
+bcd = 0000  abcdefg = 1111110  PASS
+bcd = 0001  abcdefg = 0110000  PASS
+bcd = 0010  abcdefg = 1101101  PASS
+bcd = 0011  abcdefg = 1111001  PASS
+bcd = 0100  abcdefg = 0110011  PASS
+bcd = 0101  abcdefg = 1011011  PASS
+bcd = 0110  abcdefg = 1011111  PASS
+bcd = 0111  abcdefg = 1110000  PASS
+bcd = 1000  abcdefg = 1111111  PASS
+bcd = 1001  abcdefg = 1111011  PASS
+bcd = 1010  abcdefg = 0000000  PASS
+bcd = 1011  abcdefg = 0000000  PASS
+bcd = 1100  abcdefg = 0000000  PASS
+bcd = 1101  abcdefg = 0000000  PASS
+bcd = 1110  abcdefg = 0000000  PASS
+bcd = 1111  abcdefg = 0000000  PASS
+checked 16 input combinations
+Errors = 0
+simulation finished @160ns

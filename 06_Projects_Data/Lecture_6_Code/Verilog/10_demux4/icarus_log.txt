@@ -1,0 +1,12 @@
+VCD info: dumpfile dump.vcd opened for output.
+ d s1 s0 | str y3..y0 | df y3..y0 | beh y3..y0 | check
+ 0  0  0 |    0000   |   0000   |    0000    | PASS
+ 0  0  1 |    0000   |   0000   |    0000    | PASS
+ 0  1  0 |    0000   |   0000   |    0000    | PASS
+ 0  1  1 |    0000   |   0000   |    0000    | PASS
+ 1  0  0 |    0001   |   0001   |    0001    | PASS
+ 1  0  1 |    0010   |   0010   |    0010    | PASS
+ 1  1  0 |    0100   |   0100   |    0100    | PASS
+ 1  1  1 |    1000   |   1000   |    1000    | PASS
+Errors = 0
+testbench.sv:20: $finish called at 80000 (1ps)

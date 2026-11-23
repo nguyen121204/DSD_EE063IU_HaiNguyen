@@ -1,0 +1,11 @@
+VCD info: dumpfile prog_c_mem.vcd opened for output.
+prog_c_mem: 11 instructions checked, 0 errors -> PASS
+registers at the end (non-zero):
+  $8 = 00000070
+  $16 = 00000021
+  $17 = 00000021
+  $18 = 00000063
+  $19 = 00000021
+  $20 = 00000063
+  $21 = 00000084
+tb/tb_top.v:47: $finish called at 135000 (1ps)

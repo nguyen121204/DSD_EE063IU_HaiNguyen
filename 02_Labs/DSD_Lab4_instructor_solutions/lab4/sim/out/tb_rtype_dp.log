@@ -1,0 +1,11 @@
+VCD info: dumpfile rtype_dp.vcd opened for output.
+ok    op=000  R[16] = R[8] op R[9] = 00000020
+ok    op=001  R[16] = R[8] op R[9] = 00000037
+ok    op=010  R[17] = R[8] op R[9] = 00000057
+ok    op=110  R[18] = R[8] op R[9] = ffffffe9
+ok    op=111  R[20] = R[18] op R[17] = 00000001
+ok    op=111  R[20] = R[17] op R[18] = 00000000
+ok    op=110  R[21] = R[16] op R[16] = 00000000
+ok    op=010  R[0] = R[8] op R[9] = 00000000
+rtype_dp: 0 errors -> PASS
+tb/tb_rtype_dp.v:40: $finish called at 201000 (1ps)

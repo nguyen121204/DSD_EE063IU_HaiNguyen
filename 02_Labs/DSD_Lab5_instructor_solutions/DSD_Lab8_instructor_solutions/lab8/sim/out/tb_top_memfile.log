@@ -1,0 +1,9 @@
+VCD info: dumpfile memfile.vcd opened for output.
+memfile: 16 instructions checked, 0 errors -> PASS
+registers at the end (non-zero):
+  $2 = 00000007
+  $3 = 0000000c
+  $4 = 00000001
+  $5 = 0000000b
+  $7 = 00000007
+tb/tb_top.v:47: $finish called at 185000 (1ps)

@@ -1,0 +1,19 @@
+bin = 0000  gray = 0000  |  gin = 0000  bout = 0000  PASS
+bin = 0001  gray = 0001  |  gin = 0001  bout = 0001  PASS
+bin = 0010  gray = 0011  |  gin = 0011  bout = 0010  PASS
+bin = 0011  gray = 0010  |  gin = 0010  bout = 0011  PASS
+bin = 0100  gray = 0110  |  gin = 0110  bout = 0100  PASS
+bin = 0101  gray = 0111  |  gin = 0111  bout = 0101  PASS
+bin = 0110  gray = 0101  |  gin = 0101  bout = 0110  PASS
+bin = 0111  gray = 0100  |  gin = 0100  bout = 0111  PASS
+bin = 1000  gray = 1100  |  gin = 1100  bout = 1000  PASS
+bin = 1001  gray = 1101  |  gin = 1101  bout = 1001  PASS
+bin = 1010  gray = 1111  |  gin = 1111  bout = 1010  PASS
+bin = 1011  gray = 1110  |  gin = 1110  bout = 1011  PASS
+bin = 1100  gray = 1010  |  gin = 1010  bout = 1100  PASS
+bin = 1101  gray = 1011  |  gin = 1011  bout = 1101  PASS
+bin = 1110  gray = 1001  |  gin = 1001  bout = 1110  PASS
+bin = 1111  gray = 1000  |  gin = 1000  bout = 1111  PASS
+checked 256 input combinations
+Errors = 0
+simulation finished @2560ns

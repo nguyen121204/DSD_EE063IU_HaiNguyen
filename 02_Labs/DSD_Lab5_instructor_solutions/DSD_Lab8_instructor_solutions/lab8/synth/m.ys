@@ -1,0 +1,6 @@
+read_verilog -sv /home/claude/l8/rtl/imem.v
+hierarchy -top imem
+proc
+opt_clean
+select -list t:$meminit* t:$mem*
+dump t:$meminit_v2 t:$meminit

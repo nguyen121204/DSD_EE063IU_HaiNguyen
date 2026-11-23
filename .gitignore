@@ -74,3 +74,10 @@ desktop.ini
 *.exe
 *.rar
 99_Temp_Scripts_Backups/
+
+
+# Oversized ZIP archives (> 100 MB GitHub limit) & FPGA bitstreams
+*.sof
+*.pof
+03_HW_Exercises/HW5_EEEEIU22093_NguyenHongHaiNguyen.zip
+03_HW_Exercises/HW5_NguyenHongHaiNguyen_EEEEIU22093_FULL.zip

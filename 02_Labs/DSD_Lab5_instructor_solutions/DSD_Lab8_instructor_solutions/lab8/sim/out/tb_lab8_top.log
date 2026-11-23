@@ -1,0 +1,13 @@
+VCD info: dumpfile lab8_top.vcd opened for output.
+ok    PC after reset = 00000000
+ok    PC after 1 step = 00000004
+ok    PC after 3 steps = 0000000c
+ok    display R[7] (= 3) = 00000003
+ok    PASS LED = 00000001
+ok    display mem[84] = 00000007
+ok    halted LED = 00000001
+ok    display $s0 = 000003db
+ok    display mem[60] = 00000262
+ok    HEX0 shows 2 = 00000024
+lab8_top: 0 errors -> PASS
+tb/tb_lab8_top.v:45: $finish called at 6232000 (1ps)

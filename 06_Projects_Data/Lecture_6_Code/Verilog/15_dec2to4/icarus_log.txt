@@ -1,0 +1,8 @@
+VCD info: dumpfile dump.vcd opened for output.
+ a1 a0 | str d3..d0 | df d3..d0 | beh d3..d0 | check
+  0  0 |    0001   |   0001   |    0001    | PASS
+  0  1 |    0010   |   0010   |    0010    | PASS
+  1  0 |    0100   |   0100   |    0100    | PASS
+  1  1 |    1000   |   1000   |    1000    | PASS
+Errors = 0
+testbench.sv:20: $finish called at 40000 (1ps)

@@ -1,0 +1,13 @@
+VCD info: dumpfile prog_b_alu.vcd opened for output.
+prog_b_alu: 11 instructions checked, 0 errors -> PASS
+registers at the end (non-zero):
+  $8 = 00000020
+  $9 = 00000037
+  $16 = 00000020
+  $17 = 00000037
+  $18 = 00000057
+  $19 = ffffffe9
+  $20 = 00000001
+  $22 = ffffffe0
+  $23 = 00000037
+tb/tb_top.v:47: $finish called at 135000 (1ps)

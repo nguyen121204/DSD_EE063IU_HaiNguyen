@@ -1,0 +1,8 @@
+gcd(48, 18) = 6  after 5 clocks  PASS
+gcd(17, 5) = 1  after 7 clocks  PASS
+gcd(100, 75) = 25  after 4 clocks  PASS
+gcd(255, 85) = 85  after 3 clocks  PASS
+gcd(7, 7) = 7  after 1 clocks  PASS
+gcd(144, 60) = 12  after 6 clocks  PASS
+Errors = 0
+simulation finished @390ns

@@ -1,0 +1,11 @@
+VCD info: dumpfile lab6_prog1.vcd opened for output.
+lab6_prog1: 11 instructions checked, 0 errors -> PASS
+registers at the end (non-zero):
+  $17 = 00000033
+  $18 = 00000055
+  $19 = 00000022
+  $20 = 00000077
+  $21 = 00000077
+  $22 = 00000033
+  $30 = 00000010
+tb/tb_top.v:47: $finish called at 135000 (1ps)

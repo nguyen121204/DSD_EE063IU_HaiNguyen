@@ -1,0 +1,4 @@
+read_verilog -sv /home/claude/l8/rtl/mux2.v /home/claude/l8/rtl/adder.v /home/claude/l8/rtl/sl2.v /home/claude/l8/rtl/signext.v /home/claude/l8/rtl/flopenr.v /home/claude/l8/rtl/regfile.v /home/claude/l8/rtl/alu.v /home/claude/l8/rtl/aludec.v /home/claude/l8/rtl/maindec.v /home/claude/l8/rtl/controller.v /home/claude/l8/rtl/datapath.v /home/claude/l8/rtl/mips.v /home/claude/l8/rtl/imem.v /home/claude/l8/rtl/dmem.v /home/claude/l8/board/lab8_board.v /home/claude/l8/board/lab8_top.v
+hierarchy -top lab8_top
+synth -top lab8_top -flatten
+stat

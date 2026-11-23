@@ -1,0 +1,2583 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `e10.ys' --
+
+1. Executing Verilog-2005 frontend: ../rtl/mux2.v
+Parsing Verilog input from `../rtl/mux2.v' to AST representation.
+Generating RTLIL representation for module `\mux2'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../rtl/adder.v
+Parsing Verilog input from `../rtl/adder.v' to AST representation.
+Generating RTLIL representation for module `\adder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: ../rtl/sl2.v
+Parsing Verilog input from `../rtl/sl2.v' to AST representation.
+Generating RTLIL representation for module `\sl2'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: ../rtl/signext.v
+Parsing Verilog input from `../rtl/signext.v' to AST representation.
+Generating RTLIL representation for module `\signext'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: ../rtl/flopenr.v
+Parsing Verilog input from `../rtl/flopenr.v' to AST representation.
+Generating RTLIL representation for module `\flopenr'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ../rtl/regfile.v
+Parsing Verilog input from `../rtl/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: ../rtl/alu.v
+Parsing Verilog input from `../rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: ../rtl/imem.v
+Parsing Verilog input from `../rtl/imem.v' to AST representation.
+Generating RTLIL representation for module `\imem'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: ../rtl/dmem.v
+Parsing Verilog input from `../rtl/dmem.v' to AST representation.
+Generating RTLIL representation for module `\dmem'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: ../rtl/pc_inc.v
+Parsing Verilog input from `../rtl/pc_inc.v' to AST representation.
+Generating RTLIL representation for module `\pc_inc'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: ../rtl/fetch.v
+Parsing Verilog input from `../rtl/fetch.v' to AST representation.
+Generating RTLIL representation for module `\fetch'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: ../rtl/rtype_dp.v
+Parsing Verilog input from `../rtl/rtype_dp.v' to AST representation.
+Generating RTLIL representation for module `\rtype_dp'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: ../board/lab4_board.v
+Parsing Verilog input from `../board/lab4_board.v' to AST representation.
+Generating RTLIL representation for module `\hex7seg'.
+Generating RTLIL representation for module `\tick_gen'.
+Generating RTLIL representation for module `\key_pulse'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: ../board/lab4_e10_top.v
+Parsing Verilog input from `../board/lab4_e10_top.v' to AST representation.
+Generating RTLIL representation for module `\lab4_e10_top'.
+Successfully finished Verilog frontend.
+
+15. Executing SYNTH pass.
+
+15.1. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1.1. Analyzing design hierarchy..
+Top module:  \lab4_e10_top
+Used module:     \hex7seg
+Used module:     \rtype_dp
+Used module:         \mux2
+Used module:         \alu
+Used module:         \regfile
+Used module:     \key_pulse
+Parameter 1 (\WIDTH) = 32
+
+15.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mux2'.
+Parameter 1 (\WIDTH) = 32
+Generating RTLIL representation for module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+
+15.1.3. Analyzing design hierarchy..
+Top module:  \lab4_e10_top
+Used module:     \hex7seg
+Used module:     \rtype_dp
+Used module:         $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+Used module:         \alu
+Used module:         \regfile
+Used module:     \key_pulse
+
+15.1.4. Analyzing design hierarchy..
+Top module:  \lab4_e10_top
+Used module:     \hex7seg
+Used module:     \rtype_dp
+Used module:         $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+Used module:         \alu
+Used module:         \regfile
+Used module:     \key_pulse
+Removing unused module `\tick_gen'.
+Removing unused module `\fetch'.
+Removing unused module `\pc_inc'.
+Removing unused module `\dmem'.
+Removing unused module `\imem'.
+Removing unused module `\flopenr'.
+Removing unused module `\signext'.
+Removing unused module `\sl2'.
+Removing unused module `\adder'.
+Removing unused module `\mux2'.
+Removed 10 unused modules.
+
+15.2. Executing PROC pass (convert processes to netlists).
+
+15.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+15.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$../rtl/alu.v:17$28 in module alu.
+Marked 1 switch rules as full_case in process $proc$../rtl/alu.v:17$28 in module alu.
+Marked 1 switch rules as full_case in process $proc$../rtl/regfile.v:15$5 in module regfile.
+Marked 1 switch rules as full_case in process $proc$../board/lab4_board.v:37$245 in module key_pulse.
+Marked 1 switch rules as full_case in process $proc$../board/lab4_board.v:9$240 in module hex7seg.
+Removed a total of 1 dead cases.
+
+15.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 5 assignments to connections.
+
+15.2.4. Executing PROC_INIT pass (extract init attributes).
+
+15.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+
+15.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~2 debug messages>
+
+15.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\alu.$proc$../rtl/alu.v:17$28'.
+     1/1: $1\result[31:0]
+Creating decoders for process `\regfile.$proc$../rtl/regfile.v:15$5'.
+     1/3: $1$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$11
+     2/3: $1$memwr$\rf$../rtl/regfile.v:16$4_DATA[31:0]$10
+     3/3: $1$memwr$\rf$../rtl/regfile.v:16$4_ADDR[4:0]$9
+Creating decoders for process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+     1/1: { $0\s1[0:0] $0\s2[0:0] $0\s3[0:0] }
+Creating decoders for process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+     1/1: $1\seg[6:0]
+
+15.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\alu.\result' from process `\alu.$proc$../rtl/alu.v:17$28'.
+No latch inferred for signal `\hex7seg.\seg' from process `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+
+15.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\regfile.$memwr$\rf$../rtl/regfile.v:16$4_ADDR' using process `\regfile.$proc$../rtl/regfile.v:15$5'.
+  created $dff cell `$procdff$271' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\rf$../rtl/regfile.v:16$4_DATA' using process `\regfile.$proc$../rtl/regfile.v:15$5'.
+  created $dff cell `$procdff$272' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\rf$../rtl/regfile.v:16$4_EN' using process `\regfile.$proc$../rtl/regfile.v:15$5'.
+  created $dff cell `$procdff$273' with positive edge clock.
+Creating register for signal `\key_pulse.\s1' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$278' with positive edge clock and positive level reset.
+Creating register for signal `\key_pulse.\s2' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$283' with positive edge clock and positive level reset.
+Creating register for signal `\key_pulse.\s3' using process `\key_pulse.$proc$../board/lab4_board.v:37$245'.
+  created $adff cell `$procdff$288' with positive edge clock and positive level reset.
+
+15.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+15.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\alu.$proc$../rtl/alu.v:17$28'.
+Removing empty process `alu.$proc$../rtl/alu.v:17$28'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$../rtl/regfile.v:15$5'.
+Removing empty process `regfile.$proc$../rtl/regfile.v:15$5'.
+Removing empty process `key_pulse.$proc$../board/lab4_board.v:37$245'.
+Found and cleaned up 1 empty switch in `\hex7seg.$proc$../board/lab4_board.v:9$240'.
+Removing empty process `hex7seg.$proc$../board/lab4_board.v:9$240'.
+Cleaned up 3 empty switches.
+
+15.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+<suppressed ~2 debug messages>
+Optimizing module regfile.
+<suppressed ~3 debug messages>
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.4. Executing CHECK pass (checking for obvious problems).
+Checking module alu...
+Checking module regfile...
+Checking module rtype_dp...
+Checking module lab4_e10_top...
+Checking module key_pulse...
+Checking module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000...
+Checking module hex7seg...
+Found and reported 0 problems.
+
+15.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 7 unused cells and 38 unused wires.
+<suppressed ~12 debug messages>
+
+15.6. Executing OPT pass (performing simple optimizations).
+
+15.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 6 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 1 cells.
+
+15.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+15.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+    Consolidated identical input bits for $mux cell $procmux$262:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0]
+      New connections: $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [31:1] = { $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] $0$memwr$\rf$../rtl/regfile.v:16$4_EN[31:0]$8 [0] }
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+Performed a total of 1 changes.
+
+15.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+15.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+15.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+Performed a total of 0 changes.
+
+15.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+15.7. Executing FSM pass (extract and optimize FSM).
+
+15.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+15.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+15.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+15.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+15.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+15.8. Executing OPT pass (performing simple optimizations).
+
+15.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+15.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+Performed a total of 0 changes.
+
+15.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+15.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell alu.$procmux$259_CMP0 ($eq).
+Removed top 28 address bits (of 32) from memory init port hex7seg.$auto$mem.cc:351:emit$255 ($auto$proc_rom.cc:155:do_switch$253).
+
+15.10. Executing PEEPOPT pass (run peephole optimizers).
+
+15.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module alu:
+  creating $macc model for $add$../rtl/alu.v:15$24 ($add).
+  creating $macc model for $add$../rtl/alu.v:15$23 ($add).
+  merging $macc model for $add$../rtl/alu.v:15$23 into $add$../rtl/alu.v:15$24.
+  creating $alu model for $macc $add$../rtl/alu.v:15$24.
+  creating $alu cell for $add$../rtl/alu.v:15$24: $auto$alumacc.cc:578:replace_alu$290
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module regfile:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module rtype_dp:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module lab4_e10_top:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module key_pulse:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module hex7seg:
+  created 0 $alu and 0 $macc cells.
+
+15.13. Executing SHARE pass (SAT-based resource sharing).
+Found 3 cells in module regfile that may be considered for resource sharing.
+  Analyzing resource sharing options for $memrd$\rf$../rtl/regfile.v:17$13 ($memrd):
+    Found 1 activation_patterns using ctrl signal $ne$../rtl/regfile.v:17$12_Y.
+    Found 2 candidates: $memrd$\rf$../rtl/regfile.v:18$16 $memrd$\rf$../rtl/regfile.v:19$19
+    Analyzing resource sharing with $memrd$\rf$../rtl/regfile.v:18$16 ($memrd):
+      Found 1 activation_patterns using ctrl signal $ne$../rtl/regfile.v:18$15_Y.
+      Activation pattern for cell $memrd$\rf$../rtl/regfile.v:17$13: $ne$../rtl/regfile.v:17$12_Y = 1'1
+      Activation pattern for cell $memrd$\rf$../rtl/regfile.v:18$16: $ne$../rtl/regfile.v:18$15_Y = 1'1
+      Size of SAT problem: 2 cells, 30 variables, 59 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $ne$../rtl/regfile.v:18$15_Y $ne$../rtl/regfile.v:17$12_Y } = 2'11
+    Analyzing resource sharing with $memrd$\rf$../rtl/regfile.v:19$19 ($memrd):
+      Found 1 activation_patterns using ctrl signal $ne$../rtl/regfile.v:19$18_Y.
+      Activation pattern for cell $memrd$\rf$../rtl/regfile.v:17$13: $ne$../rtl/regfile.v:17$12_Y = 1'1
+      Activation pattern for cell $memrd$\rf$../rtl/regfile.v:19$19: $ne$../rtl/regfile.v:19$18_Y = 1'1
+      Size of SAT problem: 2 cells, 30 variables, 59 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $ne$../rtl/regfile.v:19$18_Y $ne$../rtl/regfile.v:17$12_Y } = 2'11
+  Analyzing resource sharing options for $memrd$\rf$../rtl/regfile.v:18$16 ($memrd):
+    Found 1 activation_patterns using ctrl signal $ne$../rtl/regfile.v:18$15_Y.
+    Found 1 candidates: $memrd$\rf$../rtl/regfile.v:19$19
+    Analyzing resource sharing with $memrd$\rf$../rtl/regfile.v:19$19 ($memrd):
+      Found 1 activation_patterns using ctrl signal $ne$../rtl/regfile.v:19$18_Y.
+      Activation pattern for cell $memrd$\rf$../rtl/regfile.v:18$16: $ne$../rtl/regfile.v:18$15_Y = 1'1
+      Activation pattern for cell $memrd$\rf$../rtl/regfile.v:19$19: $ne$../rtl/regfile.v:19$18_Y = 1'1
+      Size of SAT problem: 2 cells, 30 variables, 59 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $ne$../rtl/regfile.v:19$18_Y $ne$../rtl/regfile.v:18$15_Y } = 2'11
+  Analyzing resource sharing options for $memrd$\rf$../rtl/regfile.v:19$19 ($memrd):
+    Found 1 activation_patterns using ctrl signal $ne$../rtl/regfile.v:19$18_Y.
+    No candidates found.
+
+15.14. Executing OPT pass (performing simple optimizations).
+
+15.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+15.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+Performed a total of 0 changes.
+
+15.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 16 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+15.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+15.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+Performed a total of 0 changes.
+
+15.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 15 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 13 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 2 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+15.15. Executing MEMORY pass.
+
+15.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+15.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+15.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing regfile.rf write port 0.
+
+15.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+15.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\rf'[0] in module `\regfile':
+    no output FF found.
+Checking read port `\rf'[1] in module `\regfile':
+    no output FF found.
+Checking read port `\rf'[2] in module `\regfile':
+    no output FF found.
+Checking read port address `\rf'[0] in module `\regfile':
+    no address FF found.
+Checking read port address `\rf'[1] in module `\regfile':
+    no address FF found.
+Checking read port address `\rf'[2] in module `\regfile':
+    no address FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$253'[0] in module `\hex7seg':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$253'[0] in module `\hex7seg':
+    no address FF found.
+
+15.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory regfile.rf by address:
+
+15.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+15.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+15.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.17. Executing OPT pass (performing simple optimizations).
+
+15.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+<suppressed ~1 debug messages>
+Optimizing module regfile.
+<suppressed ~3 debug messages>
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 15 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 7 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 1 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 1 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+15.17.5. Finished fast OPT passes.
+
+15.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \rf in module \regfile:
+  created 32 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 93 $mux cells.
+  write interface: 32 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$253 in module \hex7seg:
+  created 16 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+15.19. Executing OPT pass (performing simple optimizations).
+
+15.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+<suppressed ~10 debug messages>
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 248 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~185 debug messages>
+
+15.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][6]$927:
+      Old ports: A=7'1000110, B=7'0100001, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907 [6:2] = { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907 [1:0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][5]$924:
+      Old ports: A=7'0001000, B=7'0000011, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905 [6:4] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905 [2:1] } = { 4'0000 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][4]$921:
+      Old ports: A=7'0000000, B=7'0010000, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$a$904
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$a$904 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$a$904 [6:5] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$a$904 [3:0] } = 6'000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][3]$918:
+      Old ports: A=7'0000010, B=7'1111000, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [6:4] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [2] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [3] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][2]$915:
+      Old ports: A=7'0011001, B=7'0010010, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$a$901
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$a$901 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$a$901 [6:2] = { 3'001 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$a$901 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][1]$912:
+      Old ports: A=7'0100100, B=7'0110000, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899 [4] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899 [6:5] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899 [1:0] } = 5'01000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][0]$909:
+      Old ports: A=7'1000000, B=7'1111001, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [6:1] = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [0] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [0] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][3][7]$930:
+      Old ports: A=7'0000110, B=7'0001110, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$b$908
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$b$908 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$b$908 [6:4] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$b$908 [2:0] } = 6'000110
+  Optimizing cells in module \hex7seg.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$906:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907, B=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$b$908, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$a$907 [1:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][3]$b$908 [3] 2'10 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896 [6] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896 [5:4] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$b$896 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$903:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$a$904, B=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$a$895
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$a$904 [4] 2'00 }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][2]$b$905 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$a$895 [4:3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$a$895 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$a$895 [6:5] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$a$895 [2:1] } = { 3'000 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][1]$a$895 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$900:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$a$901, B=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$b$893
+      New ports: A={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$a$901 [0] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$a$901 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][1]$b$902 [1] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$b$893 [5:3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$b$893 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$b$893 [6] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$b$893 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$b$893 [5] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$897:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898, B=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899, Y=$memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$a$892
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [0] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$a$898 [0] }, B={ 2'01 $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899 [4] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][2][0]$b$899 [2] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$a$892 [6:4] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$a$892 [2] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$a$892 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$a$892 [3] $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$a$892 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$253$rdmux[0][1][0]$a$892 [0] 1'0 }
+  Optimizing cells in module \hex7seg.
+Performed a total of 12 changes.
+
+15.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 248 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 15 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 10 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+15.19.6. Executing OPT_SHARE pass.
+
+15.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 0 unused cells and 154 unused wires.
+<suppressed ~2 debug messages>
+
+15.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+<suppressed ~1 debug messages>
+
+15.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~186 debug messages>
+
+15.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+Performed a total of 0 changes.
+
+15.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 248 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.19.14. Executing OPT_SHARE pass.
+
+15.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\rf[0]$301 ($dff) from module regfile (D = \wd3, Q = \rf[0]).
+Adding EN signal on $memory\rf[1]$303 ($dff) from module regfile (D = \wd3, Q = \rf[1]).
+Adding EN signal on $memory\rf[2]$305 ($dff) from module regfile (D = \wd3, Q = \rf[2]).
+Adding EN signal on $memory\rf[3]$307 ($dff) from module regfile (D = \wd3, Q = \rf[3]).
+Adding EN signal on $memory\rf[4]$309 ($dff) from module regfile (D = \wd3, Q = \rf[4]).
+Adding EN signal on $memory\rf[5]$311 ($dff) from module regfile (D = \wd3, Q = \rf[5]).
+Adding EN signal on $memory\rf[6]$313 ($dff) from module regfile (D = \wd3, Q = \rf[6]).
+Adding EN signal on $memory\rf[7]$315 ($dff) from module regfile (D = \wd3, Q = \rf[7]).
+Adding EN signal on $memory\rf[8]$317 ($dff) from module regfile (D = \wd3, Q = \rf[8]).
+Adding EN signal on $memory\rf[9]$319 ($dff) from module regfile (D = \wd3, Q = \rf[9]).
+Adding EN signal on $memory\rf[10]$321 ($dff) from module regfile (D = \wd3, Q = \rf[10]).
+Adding EN signal on $memory\rf[11]$323 ($dff) from module regfile (D = \wd3, Q = \rf[11]).
+Adding EN signal on $memory\rf[12]$325 ($dff) from module regfile (D = \wd3, Q = \rf[12]).
+Adding EN signal on $memory\rf[13]$327 ($dff) from module regfile (D = \wd3, Q = \rf[13]).
+Adding EN signal on $memory\rf[14]$329 ($dff) from module regfile (D = \wd3, Q = \rf[14]).
+Adding EN signal on $memory\rf[15]$331 ($dff) from module regfile (D = \wd3, Q = \rf[15]).
+Adding EN signal on $memory\rf[16]$333 ($dff) from module regfile (D = \wd3, Q = \rf[16]).
+Adding EN signal on $memory\rf[17]$335 ($dff) from module regfile (D = \wd3, Q = \rf[17]).
+Adding EN signal on $memory\rf[18]$337 ($dff) from module regfile (D = \wd3, Q = \rf[18]).
+Adding EN signal on $memory\rf[19]$339 ($dff) from module regfile (D = \wd3, Q = \rf[19]).
+Adding EN signal on $memory\rf[20]$341 ($dff) from module regfile (D = \wd3, Q = \rf[20]).
+Adding EN signal on $memory\rf[21]$343 ($dff) from module regfile (D = \wd3, Q = \rf[21]).
+Adding EN signal on $memory\rf[22]$345 ($dff) from module regfile (D = \wd3, Q = \rf[22]).
+Adding EN signal on $memory\rf[23]$347 ($dff) from module regfile (D = \wd3, Q = \rf[23]).
+Adding EN signal on $memory\rf[24]$349 ($dff) from module regfile (D = \wd3, Q = \rf[24]).
+Adding EN signal on $memory\rf[25]$351 ($dff) from module regfile (D = \wd3, Q = \rf[25]).
+Adding EN signal on $memory\rf[26]$353 ($dff) from module regfile (D = \wd3, Q = \rf[26]).
+Adding EN signal on $memory\rf[27]$355 ($dff) from module regfile (D = \wd3, Q = \rf[27]).
+Adding EN signal on $memory\rf[28]$357 ($dff) from module regfile (D = \wd3, Q = \rf[28]).
+Adding EN signal on $memory\rf[29]$359 ($dff) from module regfile (D = \wd3, Q = \rf[29]).
+Adding EN signal on $memory\rf[30]$361 ($dff) from module regfile (D = \wd3, Q = \rf[30]).
+Adding EN signal on $memory\rf[31]$363 ($dff) from module regfile (D = \wd3, Q = \rf[31]).
+
+15.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 32 unused cells and 33 unused wires.
+<suppressed ~34 debug messages>
+
+15.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rtype_dp..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lab4_e10_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \key_pulse..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \hex7seg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~122 debug messages>
+
+15.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \rtype_dp.
+  Optimizing cells in module \lab4_e10_top.
+  Optimizing cells in module \key_pulse.
+  Optimizing cells in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+  Optimizing cells in module \hex7seg.
+Performed a total of 0 changes.
+
+15.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 14 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 216 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 1 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 9 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 0 cells.
+
+15.19.22. Executing OPT_SHARE pass.
+
+15.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+
+15.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+15.20. Executing TECHMAP pass (map to technology primitives).
+
+15.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+15.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~621 debug messages>
+
+15.21. Executing OPT pass (performing simple optimizations).
+
+15.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+<suppressed ~197 debug messages>
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+<suppressed ~3 debug messages>
+
+15.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 576 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Computing hashes of 542 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+<suppressed ~102 debug messages>
+Finding identical cells in module `\regfile'.
+Computing hashes of 4193 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 32 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 39 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 34 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Computing hashes of 32 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+<suppressed ~21 debug messages>
+Removed a total of 41 cells.
+
+15.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 46 unused cells and 127 unused wires.
+<suppressed ~49 debug messages>
+
+15.21.5. Finished fast OPT passes.
+
+15.22. Executing ABC pass (technology mapping using ABC).
+
+15.22.1. Summary of detected clock domains:
+  127 cells in clk=\clk, en=$memory\rf$wren[31][0][0]$y$885, arst={ }, srst={ }
+  40 cells in clk=\clk, en=$memory\rf$wren[30][0][0]$y$879, arst={ }, srst={ }
+  313 cells in clk=\clk, en=$memory\rf$wren[29][0][0]$y$873, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\rf$wren[28][0][0]$y$867, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\rf$wren[27][0][0]$y$859, arst={ }, srst={ }
+  46 cells in clk=\clk, en=$memory\rf$wren[26][0][0]$y$853, arst={ }, srst={ }
+  220 cells in clk=\clk, en=$memory\rf$wren[25][0][0]$y$847, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\rf$wren[24][0][0]$y$841, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\rf$wren[23][0][0]$y$831, arst={ }, srst={ }
+  40 cells in clk=\clk, en=$memory\rf$wren[22][0][0]$y$825, arst={ }, srst={ }
+  499 cells in clk=\clk, en=$memory\rf$wren[21][0][0]$y$819, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\rf$wren[20][0][0]$y$813, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\rf$wren[19][0][0]$y$805, arst={ }, srst={ }
+  43 cells in clk=\clk, en=$memory\rf$wren[18][0][0]$y$799, arst={ }, srst={ }
+  220 cells in clk=\clk, en=$memory\rf$wren[17][0][0]$y$793, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\rf$wren[16][0][0]$y$787, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\rf$wren[15][0][0]$y$775, arst={ }, srst={ }
+  40 cells in clk=\clk, en=$memory\rf$wren[14][0][0]$y$769, arst={ }, srst={ }
+  313 cells in clk=\clk, en=$memory\rf$wren[13][0][0]$y$763, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\rf$wren[12][0][0]$y$757, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\rf$wren[11][0][0]$y$749, arst={ }, srst={ }
+  49 cells in clk=\clk, en=$memory\rf$wren[10][0][0]$y$743, arst={ }, srst={ }
+  220 cells in clk=\clk, en=$memory\rf$wren[9][0][0]$y$737, arst={ }, srst={ }
+  38 cells in clk=\clk, en=$memory\rf$wren[8][0][0]$y$731, arst={ }, srst={ }
+  127 cells in clk=\clk, en=$memory\rf$wren[7][0][0]$y$719, arst={ }, srst={ }
+  40 cells in clk=\clk, en=$memory\rf$wren[6][0][0]$y$713, arst={ }, srst={ }
+  406 cells in clk=\clk, en=$memory\rf$wren[5][0][0]$y$707, arst={ }, srst={ }
+  41 cells in clk=\clk, en=$memory\rf$wren[4][0][0]$y$701, arst={ }, srst={ }
+  128 cells in clk=\clk, en=$memory\rf$wren[3][0][0]$y$691, arst={ }, srst={ }
+  45 cells in clk=\clk, en=$memory\rf$wren[2][0][0]$y$683, arst={ }, srst={ }
+  330 cells in clk=\clk, en=$memory\rf$wren[1][0][0]$y$673, arst={ }, srst={ }
+  39 cells in clk=\clk, en=$memory\rf$wren[0][0][0]$y$663, arst={ }, srst={ }
+
+15.22.2. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[31][0][0]$y$885
+
+15.22.2.1. Executed ABC.
+Extracted 95 gates and 163 wires to a netlist network with 68 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.3. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[30][0][0]$y$879
+
+15.22.3.1. Executed ABC.
+Extracted 8 gates and 22 wires to a netlist network with 14 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        6
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.4. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[29][0][0]$y$873
+
+15.22.4.1. Executed ABC.
+Extracted 281 gates and 541 wires to a netlist network with 260 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      188
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:              NAND cells:      186
+ABC RESULTS:                OR cells:       93
+ABC RESULTS:             ORNOT cells:       93
+ABC RESULTS:        internal signals:      187
+ABC RESULTS:           input signals:      260
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.5. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[28][0][0]$y$867
+
+15.22.5.1. Executed ABC.
+Extracted 7 gates and 17 wires to a netlist network with 10 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+15.22.6. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[27][0][0]$y$859
+
+15.22.6.1. Executed ABC.
+Extracted 95 gates and 163 wires to a netlist network with 68 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.7. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[26][0][0]$y$853
+
+15.22.7.1. Executed ABC.
+Extracted 14 gates and 40 wires to a netlist network with 26 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.7.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:              NAND cells:        9
+ABC RESULTS:               NOR cells:        6
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:        internal signals:       10
+ABC RESULTS:           input signals:       26
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.8. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[25][0][0]$y$847
+
+15.22.8.1. Executed ABC.
+Extracted 188 gates and 352 wires to a netlist network with 164 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.8.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:      186
+ABC RESULTS:        internal signals:       94
+ABC RESULTS:           input signals:      164
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.9. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[24][0][0]$y$841
+
+15.22.9.1. Executed ABC.
+Extracted 7 gates and 16 wires to a netlist network with 9 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+15.22.10. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[23][0][0]$y$831
+
+15.22.10.1. Executed ABC.
+Extracted 95 gates and 163 wires to a netlist network with 68 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.10.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.11. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[22][0][0]$y$825
+
+15.22.11.1. Executed ABC.
+Extracted 8 gates and 22 wires to a netlist network with 14 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        6
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.12. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[21][0][0]$y$819
+
+15.22.12.1. Executed ABC.
+Extracted 467 gates and 919 wires to a netlist network with 452 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.12.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      281
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:              NAND cells:      465
+ABC RESULTS:               NOR cells:      186
+ABC RESULTS:                OR cells:       93
+ABC RESULTS:             ORNOT cells:       93
+ABC RESULTS:        internal signals:      373
+ABC RESULTS:           input signals:      452
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.13. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[20][0][0]$y$813
+
+15.22.13.1. Executed ABC.
+Extracted 7 gates and 17 wires to a netlist network with 10 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.13.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+15.22.14. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[19][0][0]$y$805
+
+15.22.14.1. Executed ABC.
+Extracted 95 gates and 163 wires to a netlist network with 68 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.15. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[18][0][0]$y$799
+
+15.22.15.1. Executed ABC.
+Extracted 11 gates and 31 wires to a netlist network with 20 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.15.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.16. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[17][0][0]$y$793
+
+15.22.16.1. Executed ABC.
+Extracted 188 gates and 352 wires to a netlist network with 164 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:      186
+ABC RESULTS:        internal signals:       94
+ABC RESULTS:           input signals:      164
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.17. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[16][0][0]$y$787
+
+15.22.17.1. Executed ABC.
+Extracted 6 gates and 15 wires to a netlist network with 9 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.17.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+15.22.18. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[15][0][0]$y$775
+
+15.22.18.1. Executed ABC.
+Extracted 95 gates and 163 wires to a netlist network with 68 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.18.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.19. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[14][0][0]$y$769
+
+15.22.19.1. Executed ABC.
+Extracted 8 gates and 22 wires to a netlist network with 14 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        6
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.20. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[13][0][0]$y$763
+
+15.22.20.1. Executed ABC.
+Extracted 281 gates and 541 wires to a netlist network with 260 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.20.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      188
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:              NAND cells:      186
+ABC RESULTS:                OR cells:       93
+ABC RESULTS:             ORNOT cells:       93
+ABC RESULTS:        internal signals:      187
+ABC RESULTS:           input signals:      260
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.21. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[12][0][0]$y$757
+
+15.22.21.1. Executed ABC.
+Extracted 7 gates and 17 wires to a netlist network with 10 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.21.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+15.22.22. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[11][0][0]$y$749
+
+15.22.22.1. Executed ABC.
+Extracted 95 gates and 163 wires to a netlist network with 68 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.22.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.23. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[10][0][0]$y$743
+
+15.22.23.1. Executed ABC.
+Extracted 17 gates and 49 wires to a netlist network with 32 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.23.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        6
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:              NAND cells:       12
+ABC RESULTS:               NOR cells:        6
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:        internal signals:       13
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.24. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[9][0][0]$y$737
+
+15.22.24.1. Executed ABC.
+Extracted 188 gates and 352 wires to a netlist network with 164 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.24.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:      186
+ABC RESULTS:        internal signals:       94
+ABC RESULTS:           input signals:      164
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.25. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[8][0][0]$y$731
+
+15.22.25.1. Executed ABC.
+Extracted 6 gates and 15 wires to a netlist network with 9 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.25.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+15.22.26. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[7][0][0]$y$719
+
+15.22.26.1. Executed ABC.
+Extracted 95 gates and 163 wires to a netlist network with 68 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.26.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.27. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[6][0][0]$y$713
+
+15.22.27.1. Executed ABC.
+Extracted 8 gates and 22 wires to a netlist network with 14 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        6
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+15.22.28. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[5][0][0]$y$707
+
+15.22.28.1. Executed ABC.
+Extracted 374 gates and 730 wires to a netlist network with 356 inputs and 94 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.28.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      188
+ABC RESULTS:            ANDNOT cells:       93
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:              NAND cells:      186
+ABC RESULTS:               NOR cells:       93
+ABC RESULTS:                OR cells:       93
+ABC RESULTS:             ORNOT cells:      186
+ABC RESULTS:        internal signals:      280
+ABC RESULTS:           input signals:      356
+ABC RESULTS:          output signals:       94
+Removing temp directory.
+
+15.22.29. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[4][0][0]$y$701
+
+15.22.29.1. Executed ABC.
+Extracted 9 gates and 19 wires to a netlist network with 10 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.29.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+15.22.30. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[3][0][0]$y$691
+
+15.22.30.1. Executed ABC.
+Extracted 96 gates and 165 wires to a netlist network with 69 inputs and 95 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.30.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:       93
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       69
+ABC RESULTS:          output signals:       95
+Removing temp directory.
+
+15.22.31. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[2][0][0]$y$683
+
+15.22.31.1. Executed ABC.
+Extracted 13 gates and 34 wires to a netlist network with 21 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.31.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+15.22.32. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[1][0][0]$y$673
+
+15.22.32.1. Executed ABC.
+Extracted 298 gates and 569 wires to a netlist network with 270 inputs and 192 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.32.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       98
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:               MUX cells:      186
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        6
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:      107
+ABC RESULTS:           input signals:      270
+ABC RESULTS:          output signals:      192
+Removing temp directory.
+
+15.22.33. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\rf$wren[0][0][0]$y$663
+
+15.22.34. Summary of detected clock domains:
+  496 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.34.1. Executed ABC.
+Extracted 7 gates and 17 wires to a netlist network with 10 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.34.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+15.22.35. Extracting gate netlist of module `\alu' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.36. Summary of detected clock domains:
+  32 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.36.1. Executed ABC.
+Extracted 496 gates and 563 wires to a netlist network with 67 inputs and 33 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       99
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:      187
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       90
+ABC RESULTS:             ORNOT cells:       36
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               XOR cells:       35
+ABC RESULTS:        internal signals:      463
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+
+15.22.37. Extracting gate netlist of module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.38. Summary of detected clock domains:
+  32 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.38.1. Executed ABC.
+Extracted 32 gates and 97 wires to a netlist network with 65 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.38.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       65
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+15.22.39. Extracting gate netlist of module `\hex7seg' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.40. Summary of detected clock domains:
+  12 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.40.1. Executed ABC.
+Extracted 32 gates and 38 wires to a netlist network with 4 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.40.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:       15
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       27
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+15.22.41. Extracting gate netlist of module `\lab4_e10_top' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.42. Summary of detected clock domains:
+  5 cells in clk=\clk, en={ }, arst=!\rst_n, srst={ }
+
+15.22.42.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.42.2. Re-integrating ABC results.
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+15.22.43. Extracting gate netlist of module `\key_pulse' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by !\rst_n
+
+15.22.44. Summary of detected clock domains:
+  3 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+15.22.44.1. Executed ABC.
+Extracted 2 gates and 4 wires to a netlist network with 2 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+15.22.44.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+15.22.45. Extracting gate netlist of module `\rtype_dp' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+15.22.45.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+15.23. Executing OPT pass (performing simple optimizations).
+
+15.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module regfile.
+Optimizing module rtype_dp.
+Optimizing module lab4_e10_top.
+Optimizing module key_pulse.
+Optimizing module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000.
+Optimizing module hex7seg.
+
+15.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 456 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\regfile'.
+Computing hashes of 6305 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+Computing hashes of 6278 cells of `\regfile'.
+Finding duplicate cells in `\regfile'.
+<suppressed ~81 debug messages>
+Finding identical cells in module `\rtype_dp'.
+Computing hashes of 3 cells of `\rtype_dp'.
+Finding duplicate cells in `\rtype_dp'.
+Finding identical cells in module `\lab4_e10_top'.
+Computing hashes of 12 cells of `\lab4_e10_top'.
+Finding duplicate cells in `\lab4_e10_top'.
+Finding identical cells in module `\key_pulse'.
+Computing hashes of 5 cells of `\key_pulse'.
+Finding duplicate cells in `\key_pulse'.
+Finding identical cells in module `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Computing hashes of 32 cells of `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding duplicate cells in `$paramod\mux2\WIDTH=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\hex7seg'.
+Computing hashes of 41 cells of `\hex7seg'.
+Finding duplicate cells in `\hex7seg'.
+Removed a total of 27 cells.
+
+15.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \rtype_dp..
+Finding unused cells or wires in module \lab4_e10_top..
+Finding unused cells or wires in module \key_pulse..
+Finding unused cells or wires in module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \hex7seg..
+Removed 0 unused cells and 3619 unused wires.
+<suppressed ~9 debug messages>
+
+15.23.5. Finished fast OPT passes.
+
+15.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `lab4_e10_top'. Setting top module to lab4_e10_top.
+
+15.24.1. Analyzing design hierarchy..
+Top module:  \lab4_e10_top
+Used module:     \hex7seg
+Used module:     \rtype_dp
+Used module:         $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+Used module:         \alu
+Used module:         \regfile
+Used module:     \key_pulse
+
+15.24.2. Analyzing design hierarchy..
+Top module:  \lab4_e10_top
+Used module:     \hex7seg
+Used module:     \rtype_dp
+Used module:         $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+Used module:         \alu
+Used module:         \regfile
+Used module:     \key_pulse
+Removed 0 unused modules.
+
+15.25. Printing statistics.
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      428 wires
+      523 wire bits
+        5 public wires
+      100 public wire bits
+        5 ports
+      100 port bits
+      456 cells
+        3   $_ANDNOT_
+       99   $_AND_
+        1   $_MUX_
+      187   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+       36   $_ORNOT_
+       90   $_OR_
+        2   $_XNOR_
+       35   $_XOR_
+
+=== regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5200 wires
+     6332 wire bits
+       42 public wires
+     1174 public wire bits
+       10 ports
+      150 port bits
+     6278 cells
+      111   $_ANDNOT_
+     1000   $_AND_
+     1024   $_DFFE_PP_
+     1920   $_MUX_
+     1059   $_NAND_
+      304   $_NOR_
+        5   $_NOT_
+      480   $_ORNOT_
+      375   $_OR_
+
+=== rtype_dp ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+      214 wire bits
+       14 public wires
+      214 public wire bits
+       13 ports
+      182 port bits
+        3 submodules
+        1   $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+        1   alu
+        1   regfile
+
+=== lab4_e10_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       22 wires
+      270 wire bits
+       21 public wires
+      269 public wire bits
+       13 ports
+      106 port bits
+        1 cells
+        1   $_OR_
+       11 submodules
+        8   hex7seg
+        2   key_pulse
+        1   rtype_dp
+
+=== key_pulse ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+        8 wire bits
+        8 public wires
+        8 public wire bits
+        5 ports
+        5 port bits
+        5 cells
+        1   $_ANDNOT_
+        3   $_DFF_PN1_
+        1   $_NOT_
+
+=== $paramod\mux2\WIDTH=s32'00000000000000000000000000100000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       97 wire bits
+        4 public wires
+       97 public wire bits
+        4 ports
+       97 port bits
+       32 cells
+       32   $_MUX_
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+       45 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       41 cells
+        2   $_ANDNOT_
+        8   $_AND_
+        2   $_MUX_
+       15   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+        7   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     7105 lab4_e10_top
+       41 hex7seg
+        5 key_pulse
+       32   $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+      456   alu
+     6278   regfile
+
+        +----------Count including submodules.
+        | 
+     5972 wires
+     7812 wire bits
+      118 public wires
+     1958 public wire bits
+       71 ports
+      733 port bits
+        - memories
+        - memory bits
+        - processes
+     7105 cells
+      132   $_ANDNOT_
+     1163   $_AND_
+     1024   $_DFFE_PP_
+        6   $_DFF_PN1_
+     1969   $_MUX_
+     1366   $_NAND_
+      322   $_NOR_
+       16   $_NOT_
+      548   $_ORNOT_
+      522   $_OR_
+        2   $_XNOR_
+       35   $_XOR_
+       11 submodules
+        8   hex7seg
+        2   key_pulse
+        1   rtype_dp
+
+15.26. Executing CHECK pass (checking for obvious problems).
+Checking module alu...
+Checking module regfile...
+Checking module rtype_dp...
+Checking module lab4_e10_top...
+Checking module key_pulse...
+Checking module $paramod\mux2\WIDTH=s32'00000000000000000000000000100000...
+Checking module hex7seg...
+Found and reported 0 problems.
+
+16. Printing statistics.
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      428 wires
+      523 wire bits
+        5 public wires
+      100 public wire bits
+        5 ports
+      100 port bits
+      456 cells
+        3   $_ANDNOT_
+       99   $_AND_
+        1   $_MUX_
+      187   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+       36   $_ORNOT_
+       90   $_OR_
+        2   $_XNOR_
+       35   $_XOR_
+
+=== regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5200 wires
+     6332 wire bits
+       42 public wires
+     1174 public wire bits
+       10 ports
+      150 port bits
+     6278 cells
+      111   $_ANDNOT_
+     1000   $_AND_
+     1024   $_DFFE_PP_
+     1920   $_MUX_
+     1059   $_NAND_
+      304   $_NOR_
+        5   $_NOT_
+      480   $_ORNOT_
+      375   $_OR_
+
+=== rtype_dp ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+      214 wire bits
+       14 public wires
+      214 public wire bits
+       13 ports
+      182 port bits
+        3 submodules
+        1   $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+        1   alu
+        1   regfile
+
+=== lab4_e10_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       22 wires
+      270 wire bits
+       21 public wires
+      269 public wire bits
+       13 ports
+      106 port bits
+        1 cells
+        1   $_OR_
+       11 submodules
+        8   hex7seg
+        2   key_pulse
+        1   rtype_dp
+
+=== key_pulse ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+        8 wire bits
+        8 public wires
+        8 public wire bits
+        5 ports
+        5 port bits
+        5 cells
+        1   $_ANDNOT_
+        3   $_DFF_PN1_
+        1   $_NOT_
+
+=== $paramod\mux2\WIDTH=s32'00000000000000000000000000100000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       97 wire bits
+        4 public wires
+       97 public wire bits
+        4 ports
+       97 port bits
+       32 cells
+       32   $_MUX_
+
+=== hex7seg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+       45 wire bits
+        2 public wires
+       11 public wire bits
+        2 ports
+       11 port bits
+       41 cells
+        2   $_ANDNOT_
+        8   $_AND_
+        2   $_MUX_
+       15   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+        7   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     7105 lab4_e10_top
+       41 hex7seg
+        5 key_pulse
+       32   $paramod\mux2\WIDTH=s32'00000000000000000000000000100000
+      456   alu
+     6278   regfile
+
+        +----------Count including submodules.
+        | 
+     5972 wires
+     7812 wire bits
+      118 public wires
+     1958 public wire bits
+       71 ports
+      733 port bits
+        - memories
+        - memory bits
+        - processes
+     7105 cells
+      132   $_ANDNOT_
+     1163   $_AND_
+     1024   $_DFFE_PP_
+        6   $_DFF_PN1_
+     1969   $_MUX_
+     1366   $_NAND_
+      322   $_NOR_
+       16   $_NOT_
+      548   $_ORNOT_
+      522   $_OR_
+        2   $_XNOR_
+       35   $_XOR_
+       11 submodules
+        8   hex7seg
+        2   key_pulse
+        1   rtype_dp
+
+End of script. Logfile hash: bf363c54ae, time: 2.50s, user: 2.50s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 86% 1x abc (2 sec), 2% 18x opt_clean (0 sec), ...

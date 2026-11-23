@@ -1,0 +1,11 @@
+a b cin = 000  cout s = 00  PASS
+a b cin = 001  cout s = 01  PASS
+a b cin = 010  cout s = 01  PASS
+a b cin = 011  cout s = 10  PASS
+a b cin = 100  cout s = 01  PASS
+a b cin = 101  cout s = 10  PASS
+a b cin = 110  cout s = 10  PASS
+a b cin = 111  cout s = 11  PASS
+checked 8 input combinations
+Errors = 0
+simulation finished @80ns

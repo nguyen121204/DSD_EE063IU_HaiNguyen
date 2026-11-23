@@ -1,0 +1,17 @@
+VCD info: dumpfile fetch.vcd opened for output.
+  0  reset=1 en=1  pc=00000000  instr=20080020
+  1  reset=1 en=1  pc=00000000  instr=20080020
+  2  reset=0 en=1  pc=00000004  instr=20090037
+  3  reset=0 en=1  pc=00000008  instr=01098024
+  4  reset=0 en=1  pc=0000000c  instr=01098025
+  5  reset=0 en=1  pc=00000010  instr=ac100004
+  6  reset=0 en=0  pc=00000010  instr=ac100004
+  7  reset=0 en=0  pc=00000010  instr=ac100004
+  8  reset=0 en=1  pc=00000014  instr=ac080008
+  9  reset=0 en=1  pc=00000018  instr=01098820
+ 10  reset=0 en=1  pc=0000001c  instr=01099022
+ 11  reset=0 en=1  pc=00000020  instr=12320009
+ 12  reset=0 en=1  pc=00000024  instr=8c110004
+fetch: 0 errors -> PASS
+tb/tb_fetch.v:25: $finish called at 140000 (1ps)
+ 13  reset=0 en=1  pc=00000028  instr=32320048

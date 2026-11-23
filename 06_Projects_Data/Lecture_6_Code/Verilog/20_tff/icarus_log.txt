@@ -1,0 +1,16 @@
+VCD info: dumpfile dump.vcd opened for output.
+ time  t | q(str) q(df) q(beh) | expected | check
+  26  0 |   0      0     0    |    0     | PASS
+  36  0 |   0      0     0    |    0     | PASS
+  46  1 |   1      1     1    |    1     | PASS
+  56  1 |   0      0     0    |    0     | PASS
+  66  0 |   0      0     0    |    0     | PASS
+  76  1 |   1      1     1    |    1     | PASS
+  86  1 |   0      0     0    |    0     | PASS
+  96  1 |   1      1     1    |    1     | PASS
+ 106  1 |   0      0     0    |    0     | PASS
+ 116  0 |   0      0     0    |    0     | PASS
+ 126  1 |   1      1     1    |    1     | PASS
+ 136  1 |   0      0     0    |    0     | PASS
+Errors = 0
+testbench.sv:26: $finish called at 136000 (1ps)

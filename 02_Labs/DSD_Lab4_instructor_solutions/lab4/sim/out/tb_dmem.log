@@ -1,0 +1,9 @@
+VCD info: dumpfile dmem.vcd opened for output.
+ok    mem[4] = 00000000
+ok    mem[4] = 00000037
+ok    mem[8] = 00000020
+ok    mem[252] = cafef00d
+ok    mem[5] = 00000037
+ok    mem[8] = 00000020
+dmem: 0 errors -> PASS
+tb/tb_dmem.v:30: $finish called at 1414000 (1ps)
