@@ -81,3 +81,7 @@ desktop.ini
 *.pof
 03_HW_Exercises/HW5_EEEEIU22093_NguyenHongHaiNguyen.zip
 03_HW_Exercises/HW5_NguyenHongHaiNguyen_EEEEIU22093_FULL.zip
+
+# Word temp lock files & non-author reference file
+~$*
+03_HW_Exercises/DSD_HW3_EEEEIU23023.pdf

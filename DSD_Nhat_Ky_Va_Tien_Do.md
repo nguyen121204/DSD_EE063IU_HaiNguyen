@@ -300,3 +300,13 @@
     2. `lab6_multicycle_board_mem84_0007_DONE.jpg`: Kiểm tra RAM `Mem[84]` (`SW7=1`, `word 21`) → **`00000007`**, `LEDR9` (DONE) sáng, FSM state `S6` (`LEDR[3:0]=0110`) + thẻ SV.
     3. `lab6_multicycle_board_reg7_0007_DONE.jpg`: Dừng CPU (`SW9=0`), kiểm tra thanh ghi `$7` (`sel=011, addr=7`) → **`00000007`**, `LEDR9` (DONE) sáng + thẻ SV.
   - **HOÀN TẤT 100% PHẦN CỨNG DE2-115 CHO TẤT CẢ 6/6 LAB (LAB 1 → LAB 6) + MIDTERM PROJECT TOPIC 7!**
+
+
+* **[23/11/2026 — 20:52] Đẩy Thành Công 100% Kho Lưu Trữ Môn DSD Lên GitHub (`nguyen121204/DSD_EE063IU_HaiNguyen`):**
+  - Đã lọc sạch 2 file backup zip >100 MB khỏi lịch sử Git (giữ nguyên vẹn trên ổ cứng), chuẩn hóa `.gitignore`, gom sạch 28 commits toàn bộ **Lab 1 → Lab 6 + Lab 3 HW (58/58 EDA) + Midterm Project Topic 7 (DE2-115 + SignalTap II + D1 & Final Report)** và cấu hình `gh auth` + `origin`.
+  - Push thành công 100% lên nhánh `main` (`commit 70893a5`): https://github.com/nguyen121204/DSD_EE063IU_HaiNguyen
+
+
+* **[23/11/2026 — 20:58] Hoàn Thành Báo Cáo DSD Lab 6 (Multi-Cycle MIPS) & Làm Sạch Đẩy Lên GitHub:**
+  - Xuất bản báo cáo chính thức **Lab 6 (5 trang, 0.83 MB)**: [`DSD_Lab6_Report_EEEEIU22093.pdf`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab6_Report_EEEEIU22093.pdf) & [`.docx`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab6_Report_EEEEIU22093.docx) (đủ bảng 12 trạng thái FSM `maindec`, so sánh Single-Cycle Lab 5 `5,645 LEs` vs Multi-Cycle Lab 6 `5,016 LEs (-24.2% LUTs)`, log sim 62 chu kỳ `CPI = 3.875`, và đủ 3 ảnh kit DE2-115 thật kèm thẻ SV).
+  - Gỡ 2 file rác (`~$D_HW5...docx` & `DSD_HW3_EEEEIU23023.pdf`) khỏi GitHub và đẩy đồng bộ lên https://github.com/nguyen121204/DSD_EE063IU_HaiNguyen! **TRỌN BỘ 6/6 BÁO CÁO LAB (LAB 1 → LAB 6) ĐÃ HOÀN TẤT 100%!**
