@@ -310,3 +310,27 @@
 * **[23/11/2026 — 20:58] Hoàn Thành Báo Cáo DSD Lab 6 (Multi-Cycle MIPS) & Làm Sạch Đẩy Lên GitHub:**
   - Xuất bản báo cáo chính thức **Lab 6 (5 trang, 0.83 MB)**: [`DSD_Lab6_Report_EEEEIU22093.pdf`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab6_Report_EEEEIU22093.pdf) & [`.docx`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab6_Report_EEEEIU22093.docx) (đủ bảng 12 trạng thái FSM `maindec`, so sánh Single-Cycle Lab 5 `5,645 LEs` vs Multi-Cycle Lab 6 `5,016 LEs (-24.2% LUTs)`, log sim 62 chu kỳ `CPI = 3.875`, và đủ 3 ảnh kit DE2-115 thật kèm thẻ SV).
   - Gỡ 2 file rác (`~$D_HW5...docx` & `DSD_HW3_EEEEIU23023.pdf`) khỏi GitHub và đẩy đồng bộ lên https://github.com/nguyen121204/DSD_EE063IU_HaiNguyen! **TRỌN BỘ 6/6 BÁO CÁO LAB (LAB 1 → LAB 6) ĐÃ HOÀN TẤT 100%!**
+
+
+* **[24/11/2026 — 20:51] Hoàn Thiện Số Liệu Slide 11 & Rút Gọn Script Thuyết Trình Topic 7 (Phần Của Hải: Slides 7–11 + Q&A):**
+  - Cung cấp chính xác bộ thông số Quartus Prime 20.1 để điền Slide 11 (`668 LEs`, `356 registers`, `Fmax 88.9 / 92.0 MHz`) và hướng dẫn mở project [`t7_async_fifo_de2_115.qpf`](file:///C:/DSD_Lab/T7_async_fifo/board/de2_115/t7_async_fifo_de2_115.qpf) chụp ảnh *Compilation Report -> Flow Summary*.
+  - Biên tập rút gọn ~45% kịch bản thuyết trình tiếng Anh phần của Hải (**Slides 7–11**: APB4 registers, Random 20k-word test, Bug Hunt B1b, Step 6/7 sync FIFO, DE2-115 live demo 5 bước) + bộ trả lời nhanh 1 câu cho 7 câu Q&A trọng tâm. Sẵn sàng thuyết trình & nộp Midterm Project trước hạn **23:59 Thứ Tư 25/11/2026**.
+
+
+* **[25/11/2026 — 22:05] CHÍNH THỨC HOÀN THÀNH & NỘP BLACKBOARD ĐỒ ÁN GIỮA KỲ DSD MIDTERM PROJECT — TOPIC 7 (TRƯỚC HẠN 23:59!):**
+  - Đã biên dịch sạch lại bản Quartus không SignalTap (`668 LEs`, `356 registers`, `512 memory bits`, `Fmax 88.90 / 92.02 MHz`, `37 sync chains`), chụp ảnh `Flow Summary` chuẩn khớp 100% chèn Slide 11, soát đủ 12/12 slide Canva của nhóm.
+  - Đã đóng gói trọn bộ `DSD_Midterm_Project_T7_Code_FPGA_EEEEIU22093.zip` (72 files: 15 RTL `.v`, 12 testbenches/SVA, logs Steps 1–7 + 5 seeds + Bug Hunt, Quartus project + `.sof` sạch 668 LEs + SignalTap `.stp`).
+  - Đã đính kèm đầy đủ 3 tệp lên cổng Blackboard `DSD Midterm Project` (100 điểm, hạn 23:59 Thứ Tư 25/11/2026): `D1_Design_Specification.pdf`, `Final_Report.pdf`, và `Code_FPGA.zip`.
+  - Đã tổ chức gọn toàn bộ tệp nộp Blackboard (`Lab 1 → Lab 6`, `Lab 3 HW`, `Midterm Project`) vào thư mục ngăn nắp `Downloads/DSD_Nop_Blackboard_EEEEIU22093/`.
+
+
+* **[30/11/2026 — 09:41] HOÀN THÀNH 100% LAB 7 (5-STAGE PIPELINED MIPS PROCESSOR) TRÊN KIT DE2-115 + XUẤT BÁO CÁO PDF (TRỌN BỘ 7/7 LAB CẢ HỌC KỲ!):**
+  - Tiếp nhận đề [`DSD_Lab_7_Manual_Pipelined_MIPS_FPGA_v2.docx`](file:///C:/THIS%20PC/My%20PC/DSD/DSD_Lab_7_Manual_Pipelined_MIPS_FPGA_v2.docx) & gói code [`DSD_Lab_Pipelined_MIPS_code.zip`](file:///C:/THIS%20PC/My%20PC/DSD/DSD_Lab_Pipelined_MIPS_code.zip), tự viết wrapper `top_de2_115.v` đầy đủ 32-bit HEX7..0 + đèn báo Hazard (`StallD, FlushE, FlushD, ForwardAE/BE, ForwardAD/BD, DONE`).
+  - **Bắt & xử lý thành công lỗi tổng hợp phần cứng thực tế (Silicon Debugging):** Phát hiện Quartus 20.1 tự động suy diễn M9K đồng bộ (`4,096 memory bits`) cho `regfile_dbg` & `dmem_dbg` gây lệch trễ 1 nhịp pipeline → khắc phục triệt để bằng `(* ramstyle = "logic" *)` + `AUTO_RAM_RECOGNITION OFF` (`4,584 LEs`, `2,972 registers`, `0 memory bits`).
+  - Chạy thật trên kit DE2-115 tại lớp **PASS 100% sau 25 chu kỳ (`0x19` — nhanh gấp 2.48× Lab 6)**, lưu đủ 3 ảnh kit tại [`02_Labs/Lab7_media/`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/Lab7_media): `DONE + PCF=0000004C + FlushD`, `Mem[84] = 00000007`, và `$7 = 00000007`.
+  - Xuất bản báo cáo chính thức **Lab 7**: [`DSD_Lab7_Report_EEEEIU22093.pdf`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab7_Report_EEEEIU22093.pdf) & [`.docx`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/DSD_Lab7_Report_EEEEIU22093.docx) (đồng bộ sẵn vào `Downloads/DSD_Nop_Blackboard_EEEEIU22093/09_Lab7/`).
+
+
+* **[30/11/2026 — 09:56] Hoàn Thiện Bảng Mô Phỏng `Ex 1 → Ex 13` Cho Lab 7 & Quy Hoạch Lại Toàn Bộ Thư Mục Môn DSD Gọn Đẹp Theo Từng Lab + Đồng Bộ GitHub:**
+  - Cập nhật Báo cáo Lab 7 ([`DSD_Lab7_Report_EEEEIU22093.pdf`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/Lab7_Pipelined_MIPS/DSD_Lab7_Report_EEEEIU22093.pdf), 5 trang, 0.89 MB) bổ sung đầy đủ bảng xác thực mô phỏng Icarus Verilog cho toàn bộ **13 bài (`Ex 1 → Ex 13`)** và đồng bộ ra `Downloads/DSD_Nop_Blackboard_EEEEIU22093/09_Lab7/`.
+  - Sắp xếp gọn gàng toàn bộ `02_Labs/` thành 8 thư mục rành mạch (`00_Shared_Resources`, `Lab1_Combinational_Logic` → `Lab7_Pipelined_MIPS`), gom toàn bộ tài liệu Midterm Project vào `06_Projects_Data/Midterm_Project_Topic7/`, dọn script/bản trùng vào `99_Temp_Scripts_Backups/`, cập nhật `README.md` và đẩy đồng bộ 100% lên GitHub (`nguyen121204/DSD_EE063IU_HaiNguyen`).
