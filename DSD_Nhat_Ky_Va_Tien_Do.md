@@ -334,3 +334,42 @@
 * **[30/11/2026 — 09:56] Hoàn Thiện Bảng Mô Phỏng `Ex 1 → Ex 13` Cho Lab 7 & Quy Hoạch Lại Toàn Bộ Thư Mục Môn DSD Gọn Đẹp Theo Từng Lab + Đồng Bộ GitHub:**
   - Cập nhật Báo cáo Lab 7 ([`DSD_Lab7_Report_EEEEIU22093.pdf`](file:///C:/THIS%20PC/My%20PC/DSD/02_Labs/Lab7_Pipelined_MIPS/DSD_Lab7_Report_EEEEIU22093.pdf), 5 trang, 0.89 MB) bổ sung đầy đủ bảng xác thực mô phỏng Icarus Verilog cho toàn bộ **13 bài (`Ex 1 → Ex 13`)** và đồng bộ ra `Downloads/DSD_Nop_Blackboard_EEEEIU22093/09_Lab7/`.
   - Sắp xếp gọn gàng toàn bộ `02_Labs/` thành 8 thư mục rành mạch (`00_Shared_Resources`, `Lab1_Combinational_Logic` → `Lab7_Pipelined_MIPS`), gom toàn bộ tài liệu Midterm Project vào `06_Projects_Data/Midterm_Project_Topic7/`, dọn script/bản trùng vào `99_Temp_Scripts_Backups/`, cập nhật `README.md` và đẩy đồng bộ 100% lên GitHub (`nguyen121204/DSD_EE063IU_HaiNguyen`).
+
+
+* **[30/11/2026 — 10:35] Dọn Sạch `C:\DSD_Lab` + `02_Labs` & Xuất Bản Sổ Ghi Chú Cá Nhân Toàn Bộ Lab 1–7 + Project Topic 7:**
+  - Sắp xếp gọn `C:\DSD_Lab` và `02_Labs` sao cho ngoài cùng mỗi thư mục Lab chỉ còn đúng file Word (`.docx`) & PDF (`.pdf`), toàn bộ code/script/archive gom vào thư mục con (`Quartus_Code/`, `_Scripts_Temp/`).
+  - Xuất bản cuốn sổ ghi chú cá nhân đầy đủ lý thuyết, số liệu DE2-115 và **hướng dẫn bấm chi tiết từng Exercise (đối chiếu từ RTL `.v` thật)** tại [`04_Exams_Notes/So_Ghi_Chu_DSD_Lab1_den_Lab7_va_Project_HaiNguyen.md`](file:///C:/THIS%20PC/My%20PC/DSD/04_Exams_Notes/So_Ghi_Chu_DSD_Lab1_den_Lab7_va_Project_HaiNguyen.md) (bản sao tại [`C:\DSD_Lab\So_Ghi_Chu_DSD_Lab1_den_Lab7_va_Project_HaiNguyen.md`](file:///C:/DSD_Lab/So_Ghi_Chu_DSD_Lab1_den_Lab7_va_Project_HaiNguyen.md)), đồng bộ GitHub (`commit d32307d`).
+
+* **[30/11/2026 — 12:01] Rà Soát `GEMINI.md` Mới & Mục Tiêu Tuần 30/11 – 06/12/2026 Của Môn DSD:**
+  - Đọc đầy đủ [`GEMINI.md`](file:///C:/THIS%20PC/My%20PC/DSD/GEMINI.md), [`DSD_Nhat_Ky_Va_Tien_Do.md`](file:///C:/THIS%20PC/My%20PC/DSD/DSD_Nhat_Ky_Va_Tien_Do.md), [`README.md`](file:///C:/THIS%20PC/My%20PC/DSD/README.md) và phần DSD trong [`Bang_Theo_Doi_Tien_Do_Va_Deadline_Fall2026.md`](file:///C:/THIS%20PC/My%20PC/General_Reports_And_Others/Bang_Theo_Doi_Tien_Do_Va_Deadline_Fall2026.md).
+  - Xác nhận: Trong tuần **30/11 – 06/12/2026**, môn DSD **không có deadline cấp bách nào** (vì đã hoàn tất 100% 7/7 Lab DE2-115, Lab 3 HW, Midterm Project Topic 7 và GitHub). Trọng tâm tuần này chỉ là theo dõi cổng Blackboard để nộp các báo cáo lẻ đã làm sẵn, canh lịch 4 bài HW lý thuyết (`HW 4B, 6, 7, 8`) nếu Thầy giao hạn, và chuẩn bị sẵn sàng cho **Đồ án cuối kỳ FPGA AMBA Bus (55% — cuối tháng 12)**.
+
+
+* **[30/11/2026 — 12:08] KÍCH HOẠT MỐC MỚI — KIỂM TRA TRỰC TIẾP LAB 1–7 VỚI THẦY VÕ MINH THÀNH (THỨ NĂM 03/12/2026):**
+  - **Bối cảnh:** Trong giờ điểm danh sáng 30/11, Hải báo đã hoàn thành tới Lab 6 (thực tế đã xong sạch 7/7 Lab trên DE2-115), Thầy chưa tin và hẹn **Thứ Năm (03/12/2026)** kiểm tra trực tiếp.
+  - **Mục tiêu nước rút 3 ngày (`T2 30/11 → T4 02/12`):** Ôn nắm chắc 100% kiến trúc, code Verilog, thao tác nạp & bấm kit DE2-115, và bộ câu hỏi vấn đáp xoáy sâu của **cả 7 Lab (Lab 1 → Lab 7)** để kiểm tra hôm Thứ Năm thuyết phục Thầy tuyệt đối:
+    + **Ngày 1 (T2 — 30/11):** Lab 1, Lab 2, Lab 3 (Tổ hợp, ALU Z/C/V/N, Clock Enable, 2-FF Sync/Edge, Moore vs Mealy `1011`, Traffic Light, ROM/RAM).
+    + **Ngày 2 (T3 — 01/12):** Lab 4 & Lab 5 (10 khối CPU MIPS + Single-Cycle Datapath/Control + `bne`/`ori`).
+    + **Ngày 3 (T4 — 02/12):** Lab 6 & Lab 7 (Multi-Cycle 12-state Moore FSM `62 cycles` + 5-Stage Pipelined `hazard.v` `25 cycles` + thực chiến lỗi M9K `ramstyle=logic`) + Mock Viva tổng duyệt cả 7 Lab.
+
+
+---
+### [14/12/2026 — 09:18] Chuẩn bị Demo DE2-115, Quét Blackboard & Ghi chú nhắc việc
+- **Bộ nạp nhanh & mở nhanh Quartus:** Tạo 14 file `.cdf` tại `C:\DSD_Lab\_Quick_Flash_CDF`, 14 shortcut `.qpf` tại `C:\DSD_Lab\_Quick_Open_QPF`, và cập nhật `quartus2.qreg` để Quartus hiển thị đủ 14 project trong `Recent Projects`.
+- **Test trực tiếp DE2-115:** Đã nạp và test thành công trên kit: Lab 1 (`0110`), Lab 2 Ex1 (`2093`), Ex2 (`3 5 0 8`), Ex4 (`MM:SS`), Ex5 (Knight Rider + LFSR), Lab 3 Ex2 (`1011` Moore/Mealy).
+- **Cheat Sheet vấn đáp siêu dễ hiểu:** Đã tạo bản Word gọn gàng tại `Cheat_Sheet_Van_Dap_DE2_115_Lab1_den_Lab7_HaiNguyen.docx` (lưu cả `04_Exams_Notes` và `Downloads`).
+- **Quét Blackboard (14/12/2026):** Đã xuất báo cáo `Blackboard_Sweep_Deadlines_14_12_2026.md` (DSD còn: nộp `Lab 3 HW`, làm `Lab 8 Pipelined RISC-V`, `Final Project RISC-V SoC`, `HW 4B/6/7/8/9`, và nộp link GitHub).
+- **Nhắc việc khi về nhà:** Nhắc Hải **đưa hình vào** (bổ sung ảnh chứng cứ/báo cáo còn thiếu).
+
+---
+### [Cập Nhật 2026-12-17 09:48] — Quy Định Phòng Thi Final DSD
+- **Tài liệu được phép mang vào phòng thi:** Thầy Thanh cho phép mang tối đa **10 tờ note viết tay (handwritten)**.
+- **Lưu ý ôn tập:** Chuẩn bị dàn ý 10 tờ viết tay phủ trọn `DSD_Final_Exam_Review_with_Solutions.docx` và 3 đề thi thử `Variant A / B / C` trong `04_Exams_Notes/`.
+
+
+---
+### [19/12/2026 — 21:28] Hoàn thành Lab 8 (Pipelined RISC-V) — Báo cáo Word/PDF & Push đủ 8/8 Lab lên GitHub
+- **Quartus DE2-115 (`lab8_riscv.sof`):** `5,681 LEs (5%)`, `3,580 Regs (3%)`, `90 memory bits (<1%)` (đã thêm `(* ramstyle = "logic" *)` + `AUTO_RAM_RECOGNITION OFF`), test trực tiếp trên kit DE2-115 sáng đèn `LEDR[9]` (`DONE`).
+- **Mô phỏng:** `26/26 PASS` (directed) + `200/200 PASS` (randomized, `11,294 instructions`, `avg CPI = 1.112`).
+- **Báo cáo Word & PDF:** Đã xuất `DSD_Lab8_Report_EEEEIU22093.docx` và `.pdf` vào `02_Labs/Lab8_Pipelined_RISCV/`, `C:\DSD_Lab\Lab8\`, và `Downloads\DSD_Nop_Blackboard_EEEEIU22093\`.
+- **GitHub (`DSD_EE063IU_HaiNguyen`):** Đã push đủ **8/8 bài Lab** lên nhánh `main` (sẵn sàng nộp link cho mục `GitHub-Based Management of DSD Laboratory Experiments` trên Blackboard).
