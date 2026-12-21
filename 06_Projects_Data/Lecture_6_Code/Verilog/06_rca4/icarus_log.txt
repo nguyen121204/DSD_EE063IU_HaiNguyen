@@ -1,8 +1,0 @@
-VCD info: dumpfile dump.vcd opened for output.
-   a    b  cin |  str   df  beh
-   5    3   0  |    8    8    8
-   9    7   1  |   17   17   17
-  15   15   1  |   31   31   31
-  12    2   0  |   14   14   14
-Exhaustive test of 512 cases: Errors = 0
-testbench.sv:21: $finish called at 552000 (1ps)

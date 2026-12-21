@@ -1,8 +1,0 @@
-VCD info: dumpfile dump.vcd opened for output.
- d3 d2 d1 d0 | str df beh | check
-  0  0  0  1 |  00  00  00  | PASS
-  0  0  1  0 |  01  01  01  | PASS
-  0  1  0  0 |  10  10  10  | PASS
-  1  0  0  0 |  11  11  11  | PASS
-Errors = 0
-testbench.sv:19: $finish called at 40000 (1ps)

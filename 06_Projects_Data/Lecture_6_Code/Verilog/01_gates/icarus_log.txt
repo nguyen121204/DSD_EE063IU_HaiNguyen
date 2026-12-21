@@ -1,8 +1,0 @@
-VCD info: dumpfile dump.vcd opened for output.
- a b | AND OR NOT NAND NOR XOR XNOR | check
- 0 0 |  0   0   1   1    1   0    1  | PASS
- 0 1 |  0   1   1   1    0   1    0  | PASS
- 1 0 |  0   1   0   1    0   1    0  | PASS
- 1 1 |  1   1   0   0    0   0    1  | PASS
-Errors = 0
-testbench.sv:21: $finish called at 40000 (1ps)

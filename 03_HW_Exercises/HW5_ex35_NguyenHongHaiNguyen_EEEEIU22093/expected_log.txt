@@ -1,8 +1,0 @@
-# Checked 500 vectors: 0 errors
-#   time |   a +   b + ci | 9-bit result
-# 510 ns | 255 + 255 + 1 | {co,sum} gate=511 df=511 bh=511                 
-# 520 ns | 128 + 127 + 1 | {co,sum} gate=256 df=256 bh=256                 
-# 530 ns |  10 +  20 + 1 | {co,sum} gate= 31 df= 31 bh= 31                 
-# RESULT: 0 mismatches -> PASS
-# ** Note: $finish    : testbench.sv(37)
-#    Time: 530 ns  Iteration: 0  Instance: /tb

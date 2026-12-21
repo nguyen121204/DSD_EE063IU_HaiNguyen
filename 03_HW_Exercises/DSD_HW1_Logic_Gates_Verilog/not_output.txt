@@ -1,6 +1,0 @@
-===== NOT Gate Simulation =====
- a | y
- 0 | 1
- 1 | 0
-===== End of Simulation =====
-not_gate_tb.v:18: $finish called at 20000 (1ps)

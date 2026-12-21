@@ -1,6 +1,0 @@
-inputs 00 : PASS
-inputs 01 : PASS
-inputs 10 : PASS
-inputs 11 : PASS
-Errors = 0
-simulation finished @40ns

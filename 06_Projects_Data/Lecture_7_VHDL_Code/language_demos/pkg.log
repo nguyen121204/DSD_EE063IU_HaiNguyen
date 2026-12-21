@@ -1,2 +1,0 @@
-parity(x"0F") = 0   parity(x"07") = 1
-after swap: x = 07  y = 0F

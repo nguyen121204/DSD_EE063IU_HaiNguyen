@@ -1,8 +1,0 @@
-#   time | t i | o_gate o_df o_bh | check
-#  10 ns | 0 0 |   0      0    0   |       OK
-#  20 ns | 0 1 |   1      1    1   |       OK
-#  30 ns | 1 0 |   z      z    z   |       OK
-#  40 ns | 1 1 |   z      z    z   |       OK
-# RESULT: 0 mismatches -> PASS
-# ** Note: $finish    : testbench.sv(24)
-#    Time: 70 ns  Iteration: 0  Instance: /tb

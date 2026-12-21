@@ -1,9 +1,0 @@
-# Checked 500 vectors: 0 errors
-#   time |   a +   b | results (co, sum)
-# 510 ns | 100 +  50 | co,sum: gate=0,150 df=0,150 bh=0,150                 
-# 520 ns | 200 + 100 | co,sum: gate=1, 44 df=1, 44 bh=1, 44                 
-# 530 ns | 255 +   1 | co,sum: gate=1,  0 df=1,  0 bh=1,  0                 
-# 540 ns | 128 + 128 | co,sum: gate=1,  0 df=1,  0 bh=1,  0                 
-# RESULT: 0 mismatches -> PASS
-# ** Note: $finish    : testbench.sv(37)
-#    Time: 540 ns  Iteration: 0  Instance: /tb

@@ -1,8 +1,0 @@
-0 ns: y_fast = U  y_slow = U
-2 ns: y_fast = 0  y_slow = U
-4 ns: y_fast = 0  y_slow = 0
-23 ns: y_fast = 1  y_slow = 0
-27 ns: y_fast = 1  y_slow = 1
-42 ns: y_fast = 0  y_slow = 1
-44 ns: y_fast = 0  y_slow = 0
-simulation finished @60ns

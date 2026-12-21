@@ -1,9 +1,0 @@
-# Exhaustive check of 4096 products: 0 errors
-#   time |   a x  b | gate  df    bh   (hex)
-# 4106 ns | 214 x 11 | 2354  2354  2354  (932)
-# 4116 ns | 255 x 15 | 3825  3825  3825  (ef1)
-# 4126 ns | 100 x  3 |  300   300   300  (12c)
-# 4136 ns |  17 x  0 |    0     0     0  (000)
-# RESULT: 0 mismatches -> PASS
-# ** Note: $finish    : testbench.sv(31)
-#    Time: 4136 ns  Iteration: 0  Instance: /tb

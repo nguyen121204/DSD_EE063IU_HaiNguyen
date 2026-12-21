@@ -1,8 +1,0 @@
-# Checked 500 vectors: 0 errors
-#   time | inputs | a+b (oper=0) or a-c (oper=1)
-# 510 ns | oper=0 a= 50 b= 25 c=  8 | gate= 75 df= 75 bh= 75                 
-# 520 ns | oper=1 a= 50 b= 25 c=  8 | gate= 42 df= 42 bh= 42                 
-# 530 ns | oper=1 a=  5 b= 25 c=  9 | gate=252 df=252 bh=252     (-4 mod 256)
-# RESULT: 0 mismatches -> PASS
-# ** Note: $finish    : testbench.sv(34)
-#    Time: 530 ns  Iteration: 0  Instance: /tb

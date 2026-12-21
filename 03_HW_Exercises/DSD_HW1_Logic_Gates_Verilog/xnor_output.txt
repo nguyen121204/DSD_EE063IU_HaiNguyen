@@ -1,8 +1,0 @@
-===== XNOR Gate Simulation =====
- a b | y
- 0 0 | 1
- 0 1 | 0
- 1 0 | 0
- 1 1 | 1
-===== End of Simulation =====
-xnor_gate_tb.v:20: $finish called at 40000 (1ps)
