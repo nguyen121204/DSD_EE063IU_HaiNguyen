@@ -1,4 +1,4 @@
-# Digital System Design Laboratory (EE063IU / EE117IU) — DE2-115 FPGA
+# EE117IU — Digital System Design Laboratory (DE2-115 FPGA)
 
 **Student:** Nguyen Hong Hai Nguyen (`EEEEIU22093`)  
 **Instructor:** Vo Minh Thanh, M.Eng — School of Electrical Engineering, HCMIU (VNU-HCMC)  
@@ -6,10 +6,10 @@
 
 ---
 
-## Repository Structure (`02_Labs/` — All 8/8 Labs Complete)
+## Laboratory Experiments (`Labs/` — 8/8 Complete)
 
 ```text
-02_Labs/
+Labs/
 ├── 00_Shared_Resources/          # DE2-115 pin assignments & shared library
 ├── Lab1_Combinational_Logic/     # Basic Gates, HA/FA, 4-bit RCA, MUX (DE2-115 + Report)
 ├── Lab2_Arithmetic_Sequential/   # 7-Seg MSSV 2093, 4-bit ALU, Stopwatch, LFSR (DE2-115 + Report)
