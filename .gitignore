@@ -10,3 +10,5 @@ db/
 incremental_db/
 *.qws
 *.bak
+*.docx
+*.doc
